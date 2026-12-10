@@ -27,7 +27,6 @@
       line-height: 1.45;
     }
 
-    /* Encabezado institucional con banner de fondo */
     header {
       background:
         linear-gradient(120deg, rgba(12, 45, 72, 0.86) 0%, rgba(20, 93, 160, 0.78) 65%, rgba(29, 112, 184, 0.84) 100%),
@@ -74,7 +73,6 @@
       font-size: 0.95rem;
     }
 
-    /* Navegación por pestañas y enlace externo al inventario */
     nav {
       background: var(--blanco);
       border-bottom: 1px solid var(--borde);
@@ -116,7 +114,6 @@
       margin-left: auto;
     }
 
-    /* Contenedor principal */
     main {
       max-width: 1180px;
       margin: 22px auto;
@@ -179,7 +176,6 @@
     }
     tr:nth-child(even) { background: #f8fbfe; }
 
-    /* Agenda visual */
     .agenda-item {
       display: flex;
       flex-wrap: wrap;
@@ -217,7 +213,6 @@
     }
     .btn-secundario:hover { background: #dcebfa; }
 
-    /* Formulario táctil */
     .campo { margin-bottom: 16px; }
     .campo label.titulo-campo {
       display: block;
@@ -269,6 +264,14 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
+    }
+    .panel-nuevo {
+      background: #f8fbfe;
+      border: 1px solid #c9d9ea;
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 10px;
+      display: none;
     }
     .btn-enviar {
       background: var(--verde);
@@ -323,7 +326,6 @@
   </nav>
 
   <main>
-    <!-- PESTAÑA 1: INICIO INSTITUCIONAL -->
     <section id="inicio" class="seccion activa">
       <div class="card">
         <h2>Presentación institucional</h2>
@@ -392,10 +394,9 @@
       </div>
     </section>
 
-    <!-- PESTAÑA 2: AGENDA VISUAL -->
     <section id="agenda" class="seccion">
       <div class="card">
-        <h2>Agenda del Laboratorio (Próximos 30 días)</h2>
+        <h2>Agenda del Laboratorio (Próximos 45 días)</h2>
         <button class="btn-secundario" id="btnActualizarAgenda" type="button">Actualizar agenda</button>
         <div id="listaAgenda">
           <p style="color: var(--muted);">Cargando reservas del calendario...</p>
@@ -403,52 +404,62 @@
       </div>
     </section>
 
-    <!-- PESTAÑA 3: FORMULARIO TÁCTIL DE PEDIDOS -->
     <section id="pedido" class="seccion">
       <div class="card">
         <h2>Pedido de Materiales y Espacios</h2>
         <p style="color: var(--muted);">
-          Completá tus datos y seleccioná fecha, horas y grupos con un toque. El pedido se guarda en la planilla de 2027 y se agenda en el calendario.
+          Si ya estás <strong>ACTIVO</strong>, seleccioná tu nombre y completá solo el pedido. Si sos nuevo o de otra asignatura, elegí el ingreso de alta para quedar registrado como <em>PENDIENTE</em>.
         </p>
 
         <form id="formPedido">
-          <div class="grid-2">
-            <div class="campo">
-              <label class="titulo-campo" for="cedula">Cédula de identidad *</label>
-              <input type="text" id="cedula" required placeholder="Ej.: 4.567.890-1" />
-            </div>
-            <div class="campo">
-              <label class="titulo-campo" for="nombreCompleto">Nombre y apellido *</label>
-              <input type="text" id="nombreCompleto" required placeholder="Ej.: Pérez, María" />
-            </div>
+          <div class="campo">
+            <label class="titulo-campo" for="docenteActivo">Docente registrado (ACTIVO) *</label>
+            <select id="docenteActivo" required>
+              <option value="">Cargando docentes activos...</option>
+              <option value="__NUEVO__">Soy docente nuevo / No estoy en la lista (solicitar alta)</option>
+            </select>
           </div>
 
-          <div class="grid-2">
-            <div class="campo">
-              <label class="titulo-campo" for="correo">Correo electrónico *</label>
-              <input type="email" id="correo" required placeholder="docente@ejemplo.edu.uy" />
+          <div class="panel-nuevo" id="panelNuevoDocente">
+            <p style="margin: 0 0 10px 0; font-size: 0.9rem; color: var(--azul-oscuro);">
+              <strong>Registro de nuevo solicitante:</strong> tu alta quedará en estado <em>PENDIENTE</em> hasta que el laboratorio la active.
+            </p>
+            <div class="grid-2">
+              <div class="campo">
+                <label class="titulo-campo" for="cedula">Cédula de identidad *</label>
+                <input type="text" id="cedula" placeholder="Ej.: 4.567.890-1" />
+              </div>
+              <div class="campo">
+                <label class="titulo-campo" for="nombreCompleto">Nombre y apellido *</label>
+                <input type="text" id="nombreCompleto" placeholder="Ej.: Pérez, María" />
+              </div>
             </div>
-            <div class="campo">
-              <label class="titulo-campo" for="telefono">Teléfono de contacto *</label>
-              <input type="tel" id="telefono" required placeholder="Ej.: 099 123 456" />
+            <div class="grid-2">
+              <div class="campo">
+                <label class="titulo-campo" for="correo">Correo electrónico *</label>
+                <input type="email" id="correo" placeholder="docente@ejemplo.edu.uy" />
+              </div>
+              <div class="campo">
+                <label class="titulo-campo" for="telefono">Teléfono de contacto *</label>
+                <input type="tel" id="telefono" placeholder="Ej.: 099 123 456" />
+              </div>
             </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="campo">
-              <label class="titulo-campo" for="asignatura">Asignatura *</label>
-              <select id="asignatura" required>
-                <option value="">Seleccioná una asignatura...</option>
-                <option value="Ciencias">Ciencias</option>
-                <option value="Física">Física</option>
-                <option value="Química">Química</option>
-                <option value="Biología">Biología</option>
-                <option value="Otra asignatura">Otra asignatura / Escuela invitada</option>
-              </select>
-            </div>
-            <div class="campo" id="campoOtraAsig" style="display: none;">
-              <label class="titulo-campo" for="otraAsignatura">Especificá asignatura o institución</label>
-              <input type="text" id="otraAsignatura" placeholder="Ej.: Educación Visual / Escuela N.º ..." />
+            <div class="grid-2">
+              <div class="campo">
+                <label class="titulo-campo" for="asignatura">Asignatura *</label>
+                <select id="asignatura">
+                  <option value="">Seleccioná una asignatura...</option>
+                  <option value="Ciencias">Ciencias</option>
+                  <option value="Física">Física</option>
+                  <option value="Química">Química</option>
+                  <option value="Biología">Biología</option>
+                  <option value="Otra asignatura">Otra asignatura / Escuela invitada</option>
+                </select>
+              </div>
+              <div class="campo" id="campoOtraAsig" style="display: none;">
+                <label class="titulo-campo" for="otraAsignatura">Especificá asignatura o institución</label>
+                <input type="text" id="otraAsignatura" placeholder="Ej.: Educación Visual / Escuela N.º ..." />
+              </div>
             </div>
           </div>
 
@@ -489,9 +500,18 @@
             </select>
           </div>
 
+          <div class="campo" id="campoSelectorTv" style="display: none;">
+            <label class="titulo-campo" for="tvElegida">Tele móvil del pasillo (hay 2 disponibles en total)</label>
+            <select id="tvElegida">
+              <option value="">Asignar cualquiera libre (TV 1 o TV 2)</option>
+              <option value="TV 1">TV 1</option>
+              <option value="TV 2">TV 2</option>
+            </select>
+          </div>
+
           <div class="campo">
             <label class="titulo-campo" for="materiales">Lista de materiales (especificá cantidades) *</label>
-            <textarea id="materiales" required placeholder="Ej.: 2 balanzas digitales, 4 vasos de bohemia de 250 mL, o TV 1..."></textarea>
+            <textarea id="materiales" required placeholder="Ej.: 2 balanzas digitales, 4 vasos de bohemia de 250 mL, o TV para salón..."></textarea>
           </div>
 
           <button class="btn-enviar" id="btnEnviarPedido" type="submit">Enviar y agendar pedido</button>
@@ -505,7 +525,6 @@
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxYwSza01O8kOLhCmOs3HIF0ebW1FQ4-soI7k_YCYNp4-FW_5e7JbMZFrSzc-6CtLid4w/exec";
 
-    // Navegación entre pestañas
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("activa"));
@@ -513,17 +532,64 @@
         btn.classList.add("activa");
         document.getElementById(btn.dataset.tab).classList.add("activa");
         if (btn.dataset.tab === "agenda") cargarAgenda();
+        if (btn.dataset.tab === "pedido") cargarDocentesActivos();
       });
     });
 
-    // Asignatura "Otra"
+    const selDocente = document.getElementById("docenteActivo");
+    const panelNuevo = document.getElementById("panelNuevoDocente");
     const selAsig = document.getElementById("asignatura");
+    const selEspacio = document.getElementById("espacio");
+
+    function actualizarVisibilidadNuevoDocente() {
+      const esNuevo = selDocente.value === "__NUEVO__";
+      panelNuevo.style.display = esNuevo ? "block" : "none";
+      ["cedula", "nombreCompleto", "correo", "telefono", "asignatura"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.required = esNuevo;
+      });
+    }
+
+    selDocente.addEventListener("change", actualizarVisibilidadNuevoDocente);
+
     selAsig.addEventListener("change", () => {
       document.getElementById("campoOtraAsig").style.display =
         selAsig.value === "Otra asignatura" ? "block" : "none";
     });
 
-    // Botones táctiles de horas (matutino + vespertino)
+    selEspacio.addEventListener("change", () => {
+      document.getElementById("campoSelectorTv").style.display =
+        selEspacio.value.includes("TV") ? "block" : "none";
+    });
+
+    function cargarDocentesActivos() {
+      const actual = selDocente.value;
+      fetch(`${SCRIPT_URL}?action=docentes`)
+        .then(r => r.json())
+        .then(data => {
+          selDocente.innerHTML = '<option value="">Seleccioná tu nombre...</option>';
+          if (data.ok && Array.isArray(data.docentes)) {
+            data.docentes.forEach(d => {
+              const op = document.createElement("option");
+              op.value = d.nombre;
+              op.textContent = d.asignatura ? `${d.nombre} (${d.asignatura})` : d.nombre;
+              selDocente.appendChild(op);
+            });
+          }
+          const opNuevo = document.createElement("option");
+          opNuevo.value = "__NUEVO__";
+          opNuevo.textContent = "Soy docente nuevo / No estoy en la lista (solicitar alta)";
+          selDocente.appendChild(opNuevo);
+
+          if (actual) selDocente.value = actual;
+          actualizarVisibilidadNuevoDocente();
+        })
+        .catch(() => {
+          selDocente.innerHTML = '<option value="__NUEVO__">Completar datos (modo ingreso directo)</option>';
+          actualizarVisibilidadNuevoDocente();
+        });
+    }
+
     const horasRapidas = [
       "07:00", "07:40", "08:25", "09:15", "10:05", "10:45", "11:30", "12:10",
       "12:50", "13:30", "14:15", "15:05", "15:55", "16:35", "17:15", "18:00", "18:40", "19:20"
@@ -557,7 +623,6 @@
       chipsFin.appendChild(bFin);
     });
 
-    // Chips táctiles de grupos (con notación 1° EMS)
     const gruposLista = [
       "1° EMS 1", "1° EMS 2",
       "7°1", "7°2", "7°3", "7°4", "7°5", "7°6", "7°7", "7°8", "7°9",
@@ -584,7 +649,6 @@
       chipsGrupos.appendChild(chip);
     });
 
-    // Cargar agenda desde Apps Script
     function cargarAgenda() {
       const cont = document.getElementById("listaAgenda");
       cont.innerHTML = '<p style="color: var(--muted);">Consultando calendario...</p>';
@@ -597,7 +661,7 @@
             return;
           }
           if (!data.eventos || !data.eventos.length) {
-            cont.innerHTML = '<p style="color: var(--muted);">No hay reservas registradas en los próximos 30 días.</p>';
+            cont.innerHTML = '<p style="color: var(--muted);">No hay reservas registradas en los próximos 45 días.</p>';
             return;
           }
           cont.innerHTML = data.eventos.map(ev => {
@@ -606,7 +670,8 @@
             return `
               <div class="agenda-item ${claseExtra}">
                 <div>
-                  <span class="badge">${ev.fechaTexto}</span><br />
+                  <span class="badge">${ev.fechaTexto}</span>
+                  ${ev.docente ? `<strong>· ${ev.docente}</strong>` : ""}<br />
                   <small>${ev.detalle || "Reserva de laboratorio"}</small>
                 </div>
                 <div><strong>${ev.horaInicio} – ${ev.horaFin}</strong></div>
@@ -621,12 +686,12 @@
 
     document.getElementById("btnActualizarAgenda").addEventListener("click", cargarAgenda);
 
-    // Envío real del formulario al Apps Script
     document.getElementById("formPedido").addEventListener("submit", async e => {
       e.preventDefault();
       const btn = document.getElementById("btnEnviarPedido");
       const box = document.getElementById("resumenPedido");
 
+      const esNuevo = selDocente.value === "__NUEVO__";
       const gruposArr = [...gruposSeleccionados];
       const ext = document.getElementById("grupoExterno").value.trim();
       if (ext) gruposArr.push(ext);
@@ -636,16 +701,18 @@
         : selAsig.value;
 
       const payload = {
-        cedula: document.getElementById("cedula").value.trim(),
-        nombreCompleto: document.getElementById("nombreCompleto").value.trim(),
-        correo: document.getElementById("correo").value.trim(),
-        telefono: document.getElementById("telefono").value.trim(),
-        asignatura: asigFinal,
+        modoDocente: esNuevo ? "nuevo" : "registrado",
+        cedula: esNuevo ? document.getElementById("cedula").value.trim() : "",
+        nombreCompleto: esNuevo ? document.getElementById("nombreCompleto").value.trim() : selDocente.value,
+        correo: esNuevo ? document.getElementById("correo").value.trim() : "",
+        telefono: esNuevo ? document.getElementById("telefono").value.trim() : "",
+        asignatura: esNuevo ? asigFinal : "",
         fechaUso: document.getElementById("fechaUso").value,
         horaInicio: inputInicio.value,
         horaFin: inputFin.value,
         grupos: gruposArr.join(", "),
-        espacio: document.getElementById("espacio").value,
+        espacio: selEspacio.value,
+        tvElegida: document.getElementById("tvElegida").value,
         materiales: document.getElementById("materiales").value.trim()
       };
 
@@ -655,7 +722,6 @@
       box.classList.remove("error");
 
       try {
-        // text/plain evita preflight CORS en Apps Script y permite leer JSON
         const resp = await fetch(SCRIPT_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -672,6 +738,8 @@
           chipsInicio.querySelectorAll(".chip").forEach(c => c.classList.remove("seleccionado"));
           chipsFin.querySelectorAll(".chip").forEach(c => c.classList.remove("seleccionado"));
           document.getElementById("campoOtraAsig").style.display = "none";
+          document.getElementById("campoSelectorTv").style.display = "none";
+          actualizarVisibilidadNuevoDocente();
         } else {
           box.classList.add("error");
           box.innerHTML = `<strong>Atención:</strong> ${res.error || "No se pudo registrar el pedido."}`;
@@ -679,12 +747,14 @@
       } catch (err) {
         box.style.display = "block";
         box.classList.add("error");
-        box.innerHTML = "<strong>Error de conexión:</strong> no se pudo comunicar con el servidor de pedidos. Verificá que la Web App esté publicada para <em>Cualquier persona</em>.";
+        box.innerHTML = "<strong>Error de conexión:</strong> no se pudo comunicar con el servidor de pedidos.";
       } finally {
         btn.disabled = false;
         btn.textContent = "Enviar y agendar pedido";
       }
     });
+
+    cargarDocentesActivos();
   </script>
 </body>
 </html>
