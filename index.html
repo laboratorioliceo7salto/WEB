@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratorio de Ciencias — Liceo N.º 7 Salto, Uruguay</title>
+  <style>
+    :root {
+      --azul: #145da0;
+      --azul-oscuro: #0c2d48;
+      --rojo: #c62828;
+      --amarillo: #f9a825;
+      --verde: #2e7d32;
+      --fondo: #f4f6f9;
+      --blanco: #ffffff;
+      --texto: #1e293b;
+      --muted: #556070;
+      --borde: #d8e0e8;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.45;
+    }
+
+    /* Encabezado institucional */
+    header {
+      background: linear-gradient(120deg, var(--azul-oscuro) 0%, var(--azul) 65%, #1d70b8 100%);
+      color: var(--blanco);
+      padding: 20px;
+      border-bottom: 5px solid var(--amarillo);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+    .logo-box {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: var(--blanco);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid var(--rojo);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+    .header-texto h1 {
+      margin: 0 0 4px 0;
+      font-size: clamp(1.2rem, 2.5vw, 1.85rem);
+      letter-spacing: 0.3px;
+    }
+    .header-texto p {
+      margin: 0;
+      color: #e6f0fa;
+      font-size: 0.95rem;
+    }
+
+    /* Navegación por pestañas */
+    nav {
+      background: var(--blanco);
+      border-bottom: 1px solid var(--borde);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 8px 16px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--texto);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: #eef4fa; color: var(--azul); }
+    .tab-btn.activa {
+      background: var(--azul);
+      color: var(--blanco);
+    }
+
+    /* Contenedor principal */
+    main {
+      max-width: 1180px;
+      margin: 22px auto;
+      padding: 0 16px 40px;
+    }
+    .seccion { display: none; }
+    .seccion.activa { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(12, 45, 72, 0.04);
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      margin: 0 0 10px 0;
+      font-size: 1.2rem;
+      color: var(--azul-oscuro);
+      border-left: 4px solid var(--rojo);
+      padding-left: 10px;
+    }
+    .card h3 {
+      margin: 14px 0 6px 0;
+      font-size: 1rem;
+      color: var(--azul);
+    }
+    .aviso-48h {
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      border-left: 5px solid var(--amarillo);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--blanco);
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--borde);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--azul-oscuro);
+      color: var(--blanco);
+      position: sticky;
+      top: 52px;
+      z-index: 10;
+    }
+    tr:nth-child(even) { background: #f8fbfe; }
+
+    /* Agenda visual */
+    .agenda-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--borde);
+      border-left: 5px solid var(--verde);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #fbfdff;
+    }
+    .agenda-item.tv { border-left-color: var(--azul); }
+    .agenda-item.bio { border-left-color: var(--rojo); }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #e3f2fd;
+      color: var(--azul-oscuro);
+    }
+
+    /* Formulario táctil */
+    .campo { margin-bottom: 16px; }
+    .campo label.titulo-campo {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #b8c4d0;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: var(--blanco);
+    }
+    textarea { min-height: 95px; resize: vertical; }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      border: 1px solid #b8c4d0;
+      background: #f8fafc;
+      color: var(--texto);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.12s ease;
+    }
+    .chip:hover { border-color: var(--azul); background: #edf5fc; }
+    .chip.seleccionado {
+      background: var(--azul);
+      color: var(--blanco);
+      border-color: var(--azul-oscuro);
+    }
+    .horas-fila {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .btn-enviar {
+      background: var(--verde);
+      color: var(--blanco);
+      border: none;
+      padding: 13px 22px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-enviar:hover { background: #236327; }
+    .resumen-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #eef6ff;
+      border: 1px solid #b6d4f5;
+      display: none;
+    }
+
+    /* Inventario */
+    .controles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .controles input, .controles select {
+      width: auto;
+      min-width: 220px;
+    }
+    .col-desc { max-width: 340px; line-height: 1.35; }
+    .col-img { width: 275px; text-align: center; }
+    .img-thumb {
+      width: 260px;
+      height: 195px;
+      object-fit: contain;
+      background: var(--blanco);
+      border-radius: 6px;
+      cursor: zoom-in;
+      border: 1px solid #cbd5e1;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .img-thumb:hover {
+      transform: scale(1.02);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.14);
+    }
+    .sin-img { color: var(--muted); font-size: 0.82rem; }
+
+    /* Modal de imagen */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.84);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      gap: 10px;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal.abierto { display: flex; }
+    .modal img {
+      max-width: 92vw;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 6px;
+      background: var(--blanco);
+      padding: 8px;
+      cursor: zoom-out;
+    }
+    .modal-titulo {
+      color: var(--blanco);
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .modal-cerrar {
+      background: var(--blanco);
+      color: var(--texto);
+      border: none;
+      border-radius: 6px;
+      padding: 7px 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo-box">
+        <img src="LOGO.jpg" alt="Escudo Liceo N.º 7 B.º Artigas Salto" onerror="this.style.display='none'" />
+      </div>
+      <div class="header-texto">
+        <h1>LABORATORIO DE CIENCIAS LICEO 7 - SALTO - URUGUAY</h1>
+        <p>Barrio Artigas, Salto · Gestión de espacios, materiales experimentales y consulta docente</p>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-inner">
+      <button class="tab-btn activa" data-tab="inicio" type="button">Inicio</button>
+      <button class="tab-btn" data-tab="agenda" type="button">Agenda</button>
+      <button class="tab-btn" data-tab="pedido" type="button">Pedir Materiales</button>
+      <button class="tab-btn" data-tab="inventario" type="button">Inventario</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- PESTAÑA 1: INICIO INSTITUCIONAL -->
+    <section id="inicio" class="seccion activa">
+      <div class="card">
+        <h2>Presentación institucional</h2>
+        <p>
+          El <strong>Laboratorio de Ciencias del Liceo N.º 7 (B.º Artigas, Salto, Uruguay)</strong> acompaña el trabajo práctico
+          y experimental de estudiantes y docentes de Ciencias, Física, Química y Biología, así como actividades puntuales
+          autorizadas con otras asignaturas o instituciones invitadas de la zona.
+        </p>
+        <p>
+          Nuestra institución cuenta con <strong>[AÑOS] años</strong> desde su inauguración <em>(completar con el dato exacto de la nota de LR21)</em>.
+          La dirección institucional está integrada por la <strong>Directora Cecilia Urroz</strong> y la <strong>Subdirectora Karina Pintos</strong>.
+        </p>
+        <div class="aviso-48h">
+          <strong>Recordatorio reglamentario:</strong> los pedidos de materiales y espacios deben realizarse con al menos
+          <strong>48 horas de antelación</strong> y verificando previamente la disponibilidad en la pestaña <strong>Agenda</strong>.
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Horarios de ayudantes preparadores</h2>
+          <h3>Turno Matutino — Prof. Ernesto Medeiros</h3>
+          <table>
+            <thead>
+              <tr><th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>7:00 a 13:00</td>
+                <td>7:00 a 13:00</td>
+                <td>7:00 a 10:00</td>
+                <td>7:00 a 12:30</td>
+                <td>7:00 a 10:30</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Turno Vespertino — Profa. Laura Vega</h3>
+          <table>
+            <thead>
+              <tr><th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>12:30 a 17:30</td>
+                <td>12:30 a 17:30</td>
+                <td>13:00 a 18:00</td>
+                <td>12:15 a 16:15</td>
+                <td>10:30 a 15:30</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>Horas de apoyo y referencia</h2>
+          <p><strong>Apoyo en Física:</strong> Jueves de 11:30 a 12:30.</p>
+          <p><strong>Apoyo en Biología:</strong> Miércoles de 16:00 a 17:00.</p>
+          <p style="color: var(--muted); font-size: 0.9rem;">
+            Las fotografías de sectores del laboratorio se incorporarán priorizando la seguridad y el resguardo de la imagen de los estudiantes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 2: AGENDA VISUAL -->
+    <section id="agenda" class="seccion">
+      <div class="card">
+        <h2>Agenda del Laboratorio</h2>
+        <p style="color: var(--muted);">
+          Vista previa de reservas (en la Etapa 2 se sincronizará en vivo con el calendario del laboratorio y tu planilla).
+        </p>
+        <div class="agenda-item">
+          <div>
+            <strong>Ejemplo — Laboratorio de Física y Química</strong> · <span class="badge">7°1, 7°2</span><br />
+            <small>Balanzas y material de medición</small>
+          </div>
+          <div><strong>12:10 – 16:30</strong></div>
+        </div>
+        <div class="agenda-item tv">
+          <div>
+            <strong>Ejemplo — Salón de clase (uso de la TV - Pasillo del Laboratorio)</strong> · <span class="badge">8°5</span><br />
+            <small>Equipo TV 1</small>
+          </div>
+          <div><strong>16:35 – 19:20</strong></div>
+        </div>
+        <div class="agenda-item bio">
+          <div>
+            <strong>Ejemplo — Laboratorio de Biología</strong> · <span class="badge">7°5</span><br />
+            <small>Lupa binocular</small>
+          </div>
+          <div><strong>12:10 – 13:30</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: FORMULARIO TÁCTIL DE PEDIDOS -->
+    <section id="pedido" class="seccion">
+      <div class="card">
+        <h2>Pedido de Materiales y Espacios</h2>
+        <p style="color: var(--muted);">
+          Completá tus datos y seleccioná fecha, horas y grupos con un toque. En la Etapa 2 este envío impactará directamente en la planilla y el calendario.
+        </p>
+
+        <form id="formPedido">
+          <div class="grid-2">
+            <div class="campo">
+              <label class="titulo-campo" for="cedula">Cédula de identidad *</label>
+              <input type="text" id="cedula" required placeholder="Ej.: 4.567.890-1" />
+            </div>
+            <div class="campo">
+              <label class="titulo-campo" for="nombreCompleto">Nombre y apellido *</label>
+              <input type="text" id="nombreCompleto" required placeholder="Ej.: Pérez, María" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="campo">
+              <label class="titulo-campo" for="correo">Correo electrónico *</label>
+              <input type="email" id="correo" required placeholder="docente@ejemplo.edu.uy" />
+            </div>
+            <div class="campo">
+              <label class="titulo-campo" for="telefono">Teléfono de contacto *</label>
+              <input type="tel" id="telefono" required placeholder="Ej.: 099 123 456" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="campo">
+              <label class="titulo-campo" for="asignatura">Asignatura *</label>
+              <select id="asignatura" required>
+                <option value="">Seleccioná una asignatura...</option>
+                <option value="Ciencias">Ciencias</option>
+                <option value="Física">Física</option>
+                <option value="Química">Química</option>
+                <option value="Biología">Biología</option>
+                <option value="Otra asignatura">Otra asignatura / Escuela invitada</option>
+              </select>
+            </div>
+            <div class="campo" id="campoOtraAsig" style="display: none;">
+              <label class="titulo-campo" for="otraAsignatura">Especificá asignatura o institución</label>
+              <input type="text" id="otraAsignatura" placeholder="Ej.: Educación Visual / Escuela N.º ..." />
+            </div>
+          </div>
+
+          <div class="campo">
+            <label class="titulo-campo" for="fechaUso">Fecha a utilizar *</label>
+            <input type="date" id="fechaUso" required />
+          </div>
+
+          <div class="horas-fila campo">
+            <div>
+              <label class="titulo-campo" for="horaInicio">Hora de inicio *</label>
+              <input type="time" id="horaInicio" required />
+              <div class="chips-wrap" id="chipsInicio" style="margin-top: 8px;"></div>
+            </div>
+            <div>
+              <label class="titulo-campo" for="horaFin">Hora final *</label>
+              <input type="time" id="horaFin" required />
+              <div class="chips-wrap" id="chipsFin" style="margin-top: 8px;"></div>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label class="titulo-campo">Grupos (podés tocar uno o varios)</label>
+            <div class="chips-wrap" id="chipsGrupos"></div>
+            <div style="margin-top: 10px;">
+              <input type="text" id="grupoExterno" placeholder="Si es visita de otra escuela o grupo no listado, escribilo acá..." />
+            </div>
+          </div>
+
+          <div class="campo">
+            <label class="titulo-campo" for="espacio">Espacio a utilizar *</label>
+            <select id="espacio" required>
+              <option value="">Seleccioná un espacio...</option>
+              <option value="LABORATORIO DE FÍSICA Y QUÍMICA">LABORATORIO DE FÍSICA Y QUÍMICA</option>
+              <option value="LABORATORIO DE BIOLOGÍA">LABORATORIO DE BIOLOGÍA</option>
+              <option value="SALÓN DE CLASE (con materiales de Laboratorio de Ciencias)">SALÓN DE CLASE (con materiales de Laboratorio de Ciencias)</option>
+              <option value="SALÓN DE CLASE (uso de la TV - Pasillo del Laboratorio)">SALÓN DE CLASE (uso de la TV - Pasillo del Laboratorio)</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label class="titulo-campo" for="materiales">Lista de materiales (especificá cantidades) *</label>
+            <textarea id="materiales" required placeholder="Ej.: 2 balanzas digitales, 4 vasos de bohemia de 250 mL, o TV 1..."></textarea>
+          </div>
+
+          <button class="btn-enviar" type="submit">Preparar pedido (Etapa 1)</button>
+        </form>
+
+        <div class="resumen-box" id="resumenPedido"></div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 4: INVENTARIO -->
+    <section id="inventario" class="seccion">
+      <div class="card">
+        <h2>Inventario del Laboratorio</h2>
+        <div class="controles">
+          <input type="search" id="buscador" placeholder="Buscar por nombre o descripción..." />
+          <select id="filtroAsignatura">
+            <option value="">Todas las asignaturas</option>
+          </select>
+          <select id="filtroTipo">
+            <option value="">Todos los tipos</option>
+          </select>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th class="col-desc">Descripción</th>
+              <th>Tipo de material</th>
+              <th>Asignatura</th>
+              <th>Cantidad disponible</th>
+              <th>Estado</th>
+              <th class="col-img">Imagen</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpoTabla">
+            <tr><td colspan="7">Cargando inventario...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modalImg" onclick="cerrarModal(event)">
+    <div class="modal-titulo" id="modalTitulo"></div>
+    <img id="modalImgSrc" src="" alt="Vista ampliada" onclick="cerrarImagen()" />
+    <button class="modal-cerrar" type="button" onclick="cerrarImagen()">Cerrar (Esc)</button>
+  </div>
+
+  <script>
+    // Navegación entre pestañas
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("activa"));
+        document.querySelectorAll(".seccion").forEach(s => s.classList.remove("activa"));
+        btn.classList.add("activa");
+        document.getElementById(btn.dataset.tab).classList.add("activa");
+      });
+    });
+
+    // Asignatura "Otra"
+    const selAsig = document.getElementById("asignatura");
+    selAsig.addEventListener("change", () => {
+      document.getElementById("campoOtraAsig").style.display =
+        selAsig.value === "Otra asignatura" ? "block" : "none";
+    });
+
+    // Botones táctiles de horas (matutino + vespertino)
+    const horasRapidas = [
+      "07:00", "07:40", "08:25", "09:15", "10:05", "10:45", "11:30", "12:10",
+      "12:50", "13:30", "14:15", "15:05", "15:55", "16:35", "17:15", "18:00", "18:40", "19:20"
+    ];
+    const chipsInicio = document.getElementById("chipsInicio");
+    const chipsFin = document.getElementById("chipsFin");
+    const inputInicio = document.getElementById("horaInicio");
+    const inputFin = document.getElementById("horaFin");
+
+    horasRapidas.forEach(h => {
+      const bIni = document.createElement("button");
+      bIni.type = "button";
+      bIni.className = "chip";
+      bIni.textContent = h;
+      bIni.addEventListener("click", () => {
+        inputInicio.value = h;
+        chipsInicio.querySelectorAll(".chip").forEach(c => c.classList.remove("seleccionado"));
+        bIni.classList.add("seleccionado");
+      });
+      chipsInicio.appendChild(bIni);
+
+      const bFin = document.createElement("button");
+      bFin.type = "button";
+      bFin.className = "chip";
+      bFin.textContent = h;
+      bFin.addEventListener("click", () => {
+        inputFin.value = h;
+        chipsFin.querySelectorAll(".chip").forEach(c => c.classList.remove("seleccionado"));
+        bFin.classList.add("seleccionado");
+      });
+      chipsFin.appendChild(bFin);
+    });
+
+    // Chips táctiles de grupos (con notación 1° EMS)
+    const gruposLista = [
+      "1° EMS 1", "1° EMS 2",
+      "7°1", "7°2", "7°3", "7°4", "7°5", "7°6", "7°7", "7°8", "7°9",
+      "8°1", "8°2", "8°3", "8°4", "8°5", "8°6", "8°7",
+      "9°1", "9°2", "9°3", "9°4", "9°5", "9°6", "9°7"
+    ];
+    const chipsGrupos = document.getElementById("chipsGrupos");
+    const gruposSeleccionados = new Set();
+
+    gruposLista.forEach(g => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "chip";
+      chip.textContent = g;
+      chip.addEventListener("click", () => {
+        if (gruposSeleccionados.has(g)) {
+          gruposSeleccionados.delete(g);
+          chip.classList.remove("seleccionado");
+        } else {
+          gruposSeleccionados.add(g);
+          chip.classList.add("seleccionado");
+        }
+      });
+      chipsGrupos.appendChild(chip);
+    });
+
+    // Vista previa del pedido en Etapa 1
+    document.getElementById("formPedido").addEventListener("submit", e => {
+      e.preventDefault();
+      const gruposArr = [...gruposSeleccionados];
+      const ext = document.getElementById("grupoExterno").value.trim();
+      if (ext) gruposArr.push(ext);
+      const asigFinal = selAsig.value === "Otra asignatura"
+        ? (document.getElementById("otraAsignatura").value.trim() || "Otra asignatura")
+        : selAsig.value;
+
+      const box = document.getElementById("resumenPedido");
+      box.style.display = "block";
+      box.innerHTML = `
+        <strong>Vista previa del pedido (Etapa 1):</strong><br />
+        Cédula: ${document.getElementById("cedula").value} · Docente: ${document.getElementById("nombreCompleto").value}<br />
+        Correo: ${document.getElementById("correo").value} · Teléfono: ${document.getElementById("telefono").value}<br />
+        Asignatura: ${asigFinal} · Fecha: ${document.getElementById("fechaUso").value} (${inputInicio.value} a ${inputFin.value})<br />
+        Grupos: ${gruposArr.join(", ") || "No especificado"} · Espacio: ${document.getElementById("espacio").value}<br />
+        Materiales: ${document.getElementById("materiales").value}
+      `;
+    });
+
+    // Inventario conectado al CSV
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSlrk4Yh-nDBkkc_J9Fj_0qilrXP1LKxyZdUDtgt1RkTF3P8jMGNkTo3UD49QMykrUQ8eoLn8SC0jpn/pub?gid=1722036675&single=true&output=csv";
+    let datos = [];
+
+    function parseCSV(texto) {
+      const filas = [];
+      let fila = [], valor = "", entreComillas = false;
+      for (let i = 0; i < texto.length; i++) {
+        const ch = texto[i], sig = texto[i + 1];
+        if (ch === '"' && entreComillas && sig === '"') { valor += '"'; i++; }
+        else if (ch === '"') { entreComillas = !entreComillas; }
+        else if (ch === ',' && !entreComillas) { fila.push(valor.trim()); valor = ""; }
+        else if ((ch === '\n' || ch === '\r') && !entreComillas) {
+          if (ch === '\r' && sig === '\n') i++;
+          fila.push(valor.trim());
+          if (fila.some(c => c !== "")) filas.push(fila);
+          fila = []; valor = "";
+        } else { valor += ch; }
+      }
+      if (valor.length || fila.length) { fila.push(valor.trim()); filas.push(fila); }
+      return filas;
+    }
+
+    function ampliarImagen(src, titulo) {
+      document.getElementById("modalImgSrc").src = src;
+      document.getElementById("modalTitulo").textContent = titulo || "";
+      document.getElementById("modalImg").classList.add("abierto");
+    }
+
+    function cerrarImagen() {
+      const modal = document.getElementById("modalImg");
+      modal.classList.remove("abierto");
+      document.getElementById("modalImgSrc").src = "";
+    }
+
+    function cerrarModal(evento) {
+      if (evento.target.id === "modalImg") cerrarImagen();
+    }
+
+    document.addEventListener("keydown", evento => {
+      if (evento.key === "Escape") cerrarImagen();
+    });
+
+    function llenarFiltros() {
+      const asigSel = document.getElementById("filtroAsignatura");
+      const tipoSel = document.getElementById("filtroTipo");
+      const asignaturas = [...new Set(datos.map(d => d.asignatura).filter(Boolean))].sort();
+      const tipos = [...new Set(datos.map(d => d.tipo).filter(Boolean))].sort();
+      asignaturas.forEach(a => { const op = document.createElement("option"); op.value = a; op.textContent = a; asigSel.appendChild(op); });
+      tipos.forEach(t => { const op = document.createElement("option"); op.value = t; op.textContent = t; tipoSel.appendChild(op); });
+    }
+
+    function renderizar() {
+      const q = document.getElementById("buscador").value.toLowerCase();
+      const asig = document.getElementById("filtroAsignatura").value;
+      const tipo = document.getElementById("filtroTipo").value;
+      const tbody = document.getElementById("cuerpoTabla");
+
+      const filtrados = datos.filter(item => {
+        const coincideTexto = !q || item.nombre.toLowerCase().includes(q) || item.descripcion.toLowerCase().includes(q);
+        const coincideAsig = !asig || item.asignatura === asig;
+        const coincideTipo = !tipo || item.tipo === tipo;
+        return coincideTexto && coincideAsig && coincideTipo;
+      });
+
+      if (!filtrados.length) {
+        tbody.innerHTML = '<tr><td colspan="7">No hay materiales que coincidan con el filtro.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtrados.map(item => {
+        const cant = item.cantidad === "" ? "0" : item.cantidad;
+        const nombreEscapado = item.nombre.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+        const imgHtml = item.imagen
+          ? `<img class="img-thumb" src="${item.imagen}" alt="${nombreEscapado}" onclick="ampliarImagen('${item.imagen}', '${nombreEscapado}')" onerror="this.outerHTML='<span class=sin-img>Sin foto</span>'" />`
+          : '<span class="sin-img">Sin foto</span>';
+        return `
+          <tr>
+            <td><strong>${item.nombre}</strong></td>
+            <td class="col-desc">${item.descripcion}</td>
+            <td>${item.tipo}</td>
+            <td>${item.asignatura}</td>
+            <td>${cant}</td>
+            <td>${item.estado}</td>
+            <td class="col-img">${imgHtml}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    fetch(CSV_URL)
+      .then(res => res.text())
+      .then(texto => {
+        const filas = parseCSV(texto).slice(1);
+        datos = filas.map(c => ({
+          nombre: c[0] || "",
+          descripcion: c[1] || "",
+          tipo: c[2] || "",
+          asignatura: c[3] || "",
+          cantidad: c[4] || "",
+          estado: c[5] || "",
+          imagen: c[6] || ""
+        })).filter(d => d.nombre !== "");
+        llenarFiltros();
+        renderizar();
+      })
+      .catch(() => {
+        document.getElementById("cuerpoTabla").innerHTML = '<tr><td colspan="7">Error al cargar el CSV. Revisá el enlace publicado.</td></tr>';
+      });
+
+    document.getElementById("buscador").addEventListener("input", renderizar);
+    document.getElementById("filtroAsignatura").addEventListener("change", renderizar);
+    document.getElementById("filtroTipo").addEventListener("change", renderizar);
+  </script>
+</body>
+</html>
