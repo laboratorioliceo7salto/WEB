@@ -204,6 +204,18 @@
       background: #e3f2fd;
       color: var(--azul-oscuro);
     }
+    .btn-secundario {
+      background: #eef4fa;
+      color: var(--azul-oscuro);
+      border: 1px solid #b6d4f5;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+    .btn-secundario:hover { background: #dcebfa; }
 
     /* Formulario táctil */
     .campo { margin-bottom: 16px; }
@@ -269,13 +281,20 @@
       cursor: pointer;
     }
     .btn-enviar:hover { background: #236327; }
+    .btn-enviar:disabled { opacity: 0.65; cursor: not-allowed; }
     .resumen-box {
       margin-top: 16px;
       padding: 14px;
       border-radius: 8px;
-      background: #eef6ff;
-      border: 1px solid #b6d4f5;
+      background: #e8f5e9;
+      border: 1px solid #a5d6a7;
+      color: #1b5e20;
       display: none;
+    }
+    .resumen-box.error {
+      background: #ffebee;
+      border-color: #ef9a9a;
+      color: #b71c1c;
     }
   </style>
 </head>
@@ -297,7 +316,6 @@
       <button class="tab-btn activa" data-tab="inicio" type="button">Inicio</button>
       <button class="tab-btn" data-tab="agenda" type="button">Agenda</button>
       <button class="tab-btn" data-tab="pedido" type="button">Pedir Materiales</button>
-      <!-- Ajustá la URL si tu repositorio de inventario se llama WEB_DOCENTES -->
       <a class="nav-link-externo" href="https://laboratorioliceo7salto.github.io/WEB-DOCENTE/" target="_blank" rel="noopener noreferrer">
         Inventario (WEB-DOCENTE) ↗
       </a>
@@ -377,30 +395,10 @@
     <!-- PESTAÑA 2: AGENDA VISUAL -->
     <section id="agenda" class="seccion">
       <div class="card">
-        <h2>Agenda del Laboratorio</h2>
-        <p style="color: var(--muted);">
-          Vista previa de reservas (en la Etapa 2 se sincronizará en vivo con el calendario del laboratorio y tu planilla).
-        </p>
-        <div class="agenda-item">
-          <div>
-            <strong>Ejemplo — Laboratorio de Física y Química</strong> · <span class="badge">7°1, 7°2</span><br />
-            <small>Balanzas y material de medición</small>
-          </div>
-          <div><strong>12:10 – 16:30</strong></div>
-        </div>
-        <div class="agenda-item tv">
-          <div>
-            <strong>Ejemplo — Salón de clase (uso de la TV - Pasillo del Laboratorio)</strong> · <span class="badge">8°5</span><br />
-            <small>Equipo TV 1</small>
-          </div>
-          <div><strong>16:35 – 19:20</strong></div>
-        </div>
-        <div class="agenda-item bio">
-          <div>
-            <strong>Ejemplo — Laboratorio de Biología</strong> · <span class="badge">7°5</span><br />
-            <small>Lupa binocular</small>
-          </div>
-          <div><strong>12:10 – 13:30</strong></div>
+        <h2>Agenda del Laboratorio (Próximos 30 días)</h2>
+        <button class="btn-secundario" id="btnActualizarAgenda" type="button">Actualizar agenda</button>
+        <div id="listaAgenda">
+          <p style="color: var(--muted);">Cargando reservas del calendario...</p>
         </div>
       </div>
     </section>
@@ -410,7 +408,7 @@
       <div class="card">
         <h2>Pedido de Materiales y Espacios</h2>
         <p style="color: var(--muted);">
-          Completá tus datos y seleccioná fecha, horas y grupos con un toque. En la Etapa 2 este envío impactará directamente en la planilla y el calendario.
+          Completá tus datos y seleccioná fecha, horas y grupos con un toque. El pedido se guarda en la planilla de 2027 y se agenda en el calendario.
         </p>
 
         <form id="formPedido">
@@ -496,7 +494,7 @@
             <textarea id="materiales" required placeholder="Ej.: 2 balanzas digitales, 4 vasos de bohemia de 250 mL, o TV 1..."></textarea>
           </div>
 
-          <button class="btn-enviar" type="submit">Preparar pedido (Etapa 1)</button>
+          <button class="btn-enviar" id="btnEnviarPedido" type="submit">Enviar y agendar pedido</button>
         </form>
 
         <div class="resumen-box" id="resumenPedido"></div>
@@ -505,21 +503,27 @@
   </main>
 
   <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxYwSza01O8kOLhCmOs3HIF0ebW1FQ4-soI7k_YCYNp4-FW_5e7JbMZFrSzc-6CtLid4w/exec";
+
+    // Navegación entre pestañas
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("activa"));
         document.querySelectorAll(".seccion").forEach(s => s.classList.remove("activa"));
         btn.classList.add("activa");
         document.getElementById(btn.dataset.tab).classList.add("activa");
+        if (btn.dataset.tab === "agenda") cargarAgenda();
       });
     });
 
+    // Asignatura "Otra"
     const selAsig = document.getElementById("asignatura");
     selAsig.addEventListener("change", () => {
       document.getElementById("campoOtraAsig").style.display =
         selAsig.value === "Otra asignatura" ? "block" : "none";
     });
 
+    // Botones táctiles de horas (matutino + vespertino)
     const horasRapidas = [
       "07:00", "07:40", "08:25", "09:15", "10:05", "10:45", "11:30", "12:10",
       "12:50", "13:30", "14:15", "15:05", "15:55", "16:35", "17:15", "18:00", "18:40", "19:20"
@@ -553,6 +557,7 @@
       chipsFin.appendChild(bFin);
     });
 
+    // Chips táctiles de grupos (con notación 1° EMS)
     const gruposLista = [
       "1° EMS 1", "1° EMS 2",
       "7°1", "7°2", "7°3", "7°4", "7°5", "7°6", "7°7", "7°8", "7°9",
@@ -579,25 +584,106 @@
       chipsGrupos.appendChild(chip);
     });
 
-    document.getElementById("formPedido").addEventListener("submit", e => {
+    // Cargar agenda desde Apps Script
+    function cargarAgenda() {
+      const cont = document.getElementById("listaAgenda");
+      cont.innerHTML = '<p style="color: var(--muted);">Consultando calendario...</p>';
+
+      fetch(SCRIPT_URL)
+        .then(r => r.json())
+        .then(data => {
+          if (!data.ok) {
+            cont.innerHTML = `<p style="color: var(--rojo);">No se pudo leer la agenda: ${data.error || "Error"}</p>`;
+            return;
+          }
+          if (!data.eventos || !data.eventos.length) {
+            cont.innerHTML = '<p style="color: var(--muted);">No hay reservas registradas en los próximos 30 días.</p>';
+            return;
+          }
+          cont.innerHTML = data.eventos.map(ev => {
+            const detLower = (ev.detalle || "").toLowerCase();
+            const claseExtra = detLower.includes("tv") ? "tv" : (detLower.includes("biología") ? "bio" : "");
+            return `
+              <div class="agenda-item ${claseExtra}">
+                <div>
+                  <span class="badge">${ev.fechaTexto}</span><br />
+                  <small>${ev.detalle || "Reserva de laboratorio"}</small>
+                </div>
+                <div><strong>${ev.horaInicio} – ${ev.horaFin}</strong></div>
+              </div>
+            `;
+          }).join("");
+        })
+        .catch(() => {
+          cont.innerHTML = '<p style="color: var(--muted);">No se pudo conectar con la agenda en este momento.</p>';
+        });
+    }
+
+    document.getElementById("btnActualizarAgenda").addEventListener("click", cargarAgenda);
+
+    // Envío real del formulario al Apps Script
+    document.getElementById("formPedido").addEventListener("submit", async e => {
       e.preventDefault();
+      const btn = document.getElementById("btnEnviarPedido");
+      const box = document.getElementById("resumenPedido");
+
       const gruposArr = [...gruposSeleccionados];
       const ext = document.getElementById("grupoExterno").value.trim();
       if (ext) gruposArr.push(ext);
+
       const asigFinal = selAsig.value === "Otra asignatura"
         ? (document.getElementById("otraAsignatura").value.trim() || "Otra asignatura")
         : selAsig.value;
 
-      const box = document.getElementById("resumenPedido");
-      box.style.display = "block";
-      box.innerHTML = `
-        <strong>Vista previa del pedido (Etapa 1):</strong><br />
-        Cédula: ${document.getElementById("cedula").value} · Docente: ${document.getElementById("nombreCompleto").value}<br />
-        Correo: ${document.getElementById("correo").value} · Teléfono: ${document.getElementById("telefono").value}<br />
-        Asignatura: ${asigFinal} · Fecha: ${document.getElementById("fechaUso").value} (${inputInicio.value} a ${inputFin.value})<br />
-        Grupos: ${gruposArr.join(", ") || "No especificado"} · Espacio: ${document.getElementById("espacio").value}<br />
-        Materiales: ${document.getElementById("materiales").value}
-      `;
+      const payload = {
+        cedula: document.getElementById("cedula").value.trim(),
+        nombreCompleto: document.getElementById("nombreCompleto").value.trim(),
+        correo: document.getElementById("correo").value.trim(),
+        telefono: document.getElementById("telefono").value.trim(),
+        asignatura: asigFinal,
+        fechaUso: document.getElementById("fechaUso").value,
+        horaInicio: inputInicio.value,
+        horaFin: inputFin.value,
+        grupos: gruposArr.join(", "),
+        espacio: document.getElementById("espacio").value,
+        materiales: document.getElementById("materiales").value.trim()
+      };
+
+      btn.disabled = true;
+      btn.textContent = "Enviando y agendando...";
+      box.style.display = "none";
+      box.classList.remove("error");
+
+      try {
+        // text/plain evita preflight CORS en Apps Script y permite leer JSON
+        const resp = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const res = await resp.json();
+
+        box.style.display = "block";
+        if (res.ok) {
+          box.innerHTML = `<strong>¡Listo!</strong> ${res.mensaje || "Pedido guardado en la planilla y agendado en el calendario."}`;
+          document.getElementById("formPedido").reset();
+          gruposSeleccionados.clear();
+          chipsGrupos.querySelectorAll(".chip").forEach(c => c.classList.remove("seleccionado"));
+          chipsInicio.querySelectorAll(".chip").forEach(c => c.classList.remove("seleccionado"));
+          chipsFin.querySelectorAll(".chip").forEach(c => c.classList.remove("seleccionado"));
+          document.getElementById("campoOtraAsig").style.display = "none";
+        } else {
+          box.classList.add("error");
+          box.innerHTML = `<strong>Atención:</strong> ${res.error || "No se pudo registrar el pedido."}`;
+        }
+      } catch (err) {
+        box.style.display = "block";
+        box.classList.add("error");
+        box.innerHTML = "<strong>Error de conexión:</strong> no se pudo comunicar con el servidor de pedidos. Verificá que la Web App esté publicada para <em>Cualquier persona</em>.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Enviar y agendar pedido";
+      }
     });
   </script>
 </body>
