@@ -273,6 +273,15 @@
       margin-top: 10px;
       display: none;
     }
+    .aviso-tv {
+      background: #f4f8fc;
+      border: 1px solid #c5d9ee;
+      border-left: 4px solid var(--azul);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
     .btn-enviar {
       background: var(--verde);
       color: var(--blanco);
@@ -332,7 +341,7 @@
         <p>
           El <strong>Laboratorio de Ciencias del Liceo N.º 7 (B.º Artigas, Salto, Uruguay)</strong> acompaña el trabajo práctico
           y experimental de estudiantes y docentes de Ciencias, Física, Química y Biología, así como actividades puntuales
-          autorizadas con otras asignaturas o instituciones invitadas de la zona.
+          autorizadas con otras asignaturas (por ejemplo, Música u otras áreas) o instituciones invitadas de la zona.
         </p>
         <p>
           Nuestra institución cuenta con <strong>[AÑOS] años</strong> desde su inauguración <em>(completar con el dato exacto de la nota de LR21)</em>.
@@ -408,7 +417,7 @@
       <div class="card">
         <h2>Pedido de Materiales y Espacios</h2>
         <p style="color: var(--muted);">
-          Si ya estás <strong>ACTIVO</strong>, seleccioná tu nombre y completá solo el pedido. Si sos nuevo o de otra asignatura, elegí el ingreso de alta para quedar registrado como <em>PENDIENTE</em>.
+          Si ya estás <strong>ACTIVO</strong>, seleccioná tu nombre y completá solo el pedido. Docentes de cualquier asignatura (incluyendo Música u otras áreas) o docentes nuevos pueden pedir materiales y/o solicitar alta.
         </p>
 
         <form id="formPedido">
@@ -453,6 +462,7 @@
                   <option value="Física">Física</option>
                   <option value="Química">Química</option>
                   <option value="Biología">Biología</option>
+                  <option value="Música">Música</option>
                   <option value="Otra asignatura">Otra asignatura / Escuela invitada</option>
                 </select>
               </div>
@@ -500,18 +510,22 @@
             </select>
           </div>
 
-          <div class="campo" id="campoSelectorTv" style="display: none;">
-            <label class="titulo-campo" for="tvElegida">Tele móvil del pasillo (hay 2 disponibles en total)</label>
-            <select id="tvElegida">
-              <option value="">Asignar cualquiera libre (TV 1 o TV 2)</option>
-              <option value="TV 1">TV 1</option>
-              <option value="TV 2">TV 2</option>
+          <div class="campo">
+            <label class="titulo-campo" for="solicitaTv">¿Solicita tele móvil del pasillo?</label>
+            <select id="solicitaTv">
+              <option value="NO">No solicito tele móvil</option>
+              <option value="SI_CUALQUIERA">Sí, solicito una tele móvil (cualquiera disponible)</option>
+              <option value="TV 1">Sí, solicito TV 1</option>
+              <option value="TV 2">Sí, solicito TV 2</option>
             </select>
+            <div class="aviso-tv">
+              <strong>Hay dos televisores disponibles para usar en los salones linderos al PASILLO DEL LABORATORIO; para los salones del otro pasillo no se realizan pedidos.</strong>
+            </div>
           </div>
 
           <div class="campo">
             <label class="titulo-campo" for="materiales">Lista de materiales (especificá cantidades) *</label>
-            <textarea id="materiales" required placeholder="Ej.: 2 balanzas digitales, 4 vasos de bohemia de 250 mL, o TV para salón..."></textarea>
+            <textarea id="materiales" required placeholder="Ej.: 2 sensores de sonido, 2 balanzas digitales, 4 vasos de bohemia..."></textarea>
           </div>
 
           <button class="btn-enviar" id="btnEnviarPedido" type="submit">Enviar y agendar pedido</button>
@@ -540,6 +554,7 @@
     const panelNuevo = document.getElementById("panelNuevoDocente");
     const selAsig = document.getElementById("asignatura");
     const selEspacio = document.getElementById("espacio");
+    const selSolicitaTv = document.getElementById("solicitaTv");
 
     function actualizarVisibilidadNuevoDocente() {
       const esNuevo = selDocente.value === "__NUEVO__";
@@ -558,8 +573,9 @@
     });
 
     selEspacio.addEventListener("change", () => {
-      document.getElementById("campoSelectorTv").style.display =
-        selEspacio.value.includes("TV") ? "block" : "none";
+      if (selEspacio.value.includes("TV") && selSolicitaTv.value === "NO") {
+        selSolicitaTv.value = "SI_CUALQUIERA";
+      }
     });
 
     function cargarDocentesActivos() {
@@ -700,6 +716,10 @@
         ? (document.getElementById("otraAsignatura").value.trim() || "Otra asignatura")
         : selAsig.value;
 
+      const valorTv = selSolicitaTv.value;
+      const pideTv = valorTv !== "NO";
+      const tvElegida = (valorTv === "TV 1" || valorTv === "TV 2") ? valorTv : "";
+
       const payload = {
         modoDocente: esNuevo ? "nuevo" : "registrado",
         cedula: esNuevo ? document.getElementById("cedula").value.trim() : "",
@@ -712,7 +732,8 @@
         horaFin: inputFin.value,
         grupos: gruposArr.join(", "),
         espacio: selEspacio.value,
-        tvElegida: document.getElementById("tvElegida").value,
+        pideTv: pideTv,
+        tvElegida: tvElegida,
         materiales: document.getElementById("materiales").value.trim()
       };
 
@@ -738,7 +759,6 @@
           chipsInicio.querySelectorAll(".chip").forEach(c => c.classList.remove("seleccionado"));
           chipsFin.querySelectorAll(".chip").forEach(c => c.classList.remove("seleccionado"));
           document.getElementById("campoOtraAsig").style.display = "none";
-          document.getElementById("campoSelectorTv").style.display = "none";
           actualizarVisibilidadNuevoDocente();
         } else {
           box.classList.add("error");
