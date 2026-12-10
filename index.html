@@ -242,11 +242,28 @@
       flex-wrap: wrap;
       gap: 8px;
     }
+    .tv-botones-fila {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .tv-opcion-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+    .tv-rotulo-estado {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--rojo);
+      min-height: 1.1em;
+    }
     .chip {
       border: 1px solid #b8c4d0;
       background: #f8fafc;
       color: var(--texto);
-      padding: 8px 12px;
+      padding: 8px 14px;
       border-radius: 8px;
       font-size: 0.9rem;
       font-weight: 600;
@@ -254,11 +271,19 @@
       user-select: none;
       transition: all 0.12s ease;
     }
-    .chip:hover { border-color: var(--azul); background: #edf5fc; }
+    .chip:hover:not(:disabled) { border-color: var(--azul); background: #edf5fc; }
     .chip.seleccionado {
       background: var(--azul);
       color: var(--blanco);
       border-color: var(--azul-oscuro);
+    }
+    .chip:disabled,
+    .chip.ocupado {
+      opacity: 0.35;
+      cursor: not-allowed;
+      background: #e9eef3;
+      border-color: #cbd5e1;
+      text-decoration: line-through;
     }
     .horas-fila {
       display: grid;
@@ -279,7 +304,7 @@
       border-left: 4px solid var(--azul);
       border-radius: 8px;
       padding: 10px 12px;
-      margin-top: 8px;
+      margin-top: 10px;
       font-size: 0.9rem;
     }
     .btn-enviar {
@@ -511,13 +536,17 @@
           </div>
 
           <div class="campo">
-            <label class="titulo-campo" for="solicitaTv">¿Solicita tele móvil del pasillo?</label>
-            <select id="solicitaTv">
-              <option value="NO">No solicito tele móvil</option>
-              <option value="SI_CUALQUIERA">Sí, solicito una tele móvil (cualquiera disponible)</option>
-              <option value="TV 1">Sí, solicito TV 1</option>
-              <option value="TV 2">Sí, solicito TV 2</option>
-            </select>
+            <label class="titulo-campo">Tele móvil del pasillo (si no marcás ningún botón, no solicita tele)</label>
+            <div class="tv-botones-fila" id="chipsTv">
+              <div class="tv-opcion-col">
+                <span class="tv-rotulo-estado" id="estadoBtnTv1"></span>
+                <button type="button" class="chip btn-tv" data-tv="TV 1">TV 1</button>
+              </div>
+              <div class="tv-opcion-col">
+                <span class="tv-rotulo-estado" id="estadoBtnTv2"></span>
+                <button type="button" class="chip btn-tv" data-tv="TV 2">TV 2</button>
+              </div>
+            </div>
             <div class="aviso-tv">
               <strong>Hay dos televisores disponibles para usar en los salones linderos al PASILLO DEL LABORATORIO; para los salones del otro pasillo no se realizan pedidos.</strong>
             </div>
@@ -554,7 +583,70 @@
     const panelNuevo = document.getElementById("panelNuevoDocente");
     const selAsig = document.getElementById("asignatura");
     const selEspacio = document.getElementById("espacio");
-    const selSolicitaTv = document.getElementById("solicitaTv");
+    const inputFecha = document.getElementById("fechaUso");
+    const inputInicio = document.getElementById("horaInicio");
+    const inputFin = document.getElementById("horaFin");
+    const estadoBtnTv1 = document.getElementById("estadoBtnTv1");
+    const estadoBtnTv2 = document.getElementById("estadoBtnTv2");
+
+    let tvSeleccionada = ""; // "" | "TV 1" | "TV 2"
+
+    const btnTv1 = document.querySelector('.btn-tv[data-tv="TV 1"]');
+    const btnTv2 = document.querySelector('.btn-tv[data-tv="TV 2"]');
+    const todosBotonesTv = [btnTv1, btnTv2];
+
+    function refrescarSeleccionVisualTv() {
+      todosBotonesTv.forEach(b => {
+        b.classList.toggle("seleccionado", !b.disabled && b.dataset.tv === tvSeleccionada);
+      });
+    }
+
+    todosBotonesTv.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+        const val = btn.dataset.tv;
+        tvSeleccionada = (tvSeleccionada === val) ? "" : val;
+        refrescarSeleccionVisualTv();
+      });
+    });
+
+    function verificarDisponibilidadTv() {
+      const f = inputFecha.value;
+      const ini = inputInicio.value;
+      const fin = inputFin.value;
+      if (!f || !ini || !fin) {
+        todosBotonesTv.forEach(b => { b.disabled = false; b.classList.remove("ocupado"); });
+        estadoBtnTv1.textContent = "";
+        estadoBtnTv2.textContent = "";
+        return;
+      }
+
+      fetch(`${SCRIPT_URL}?action=disponibilidad&fecha=${encodeURIComponent(f)}&inicio=${encodeURIComponent(ini)}&fin=${encodeURIComponent(fin)}`)
+        .then(r => r.json())
+        .then(data => {
+          if (!data.ok) return;
+          const ocupadas = Array.isArray(data.telesOcupadas) ? data.telesOcupadas : [];
+          const tv1Ocupada = ocupadas.includes("TV 1");
+          const tv2Ocupada = ocupadas.includes("TV 2");
+
+          btnTv1.disabled = tv1Ocupada;
+          btnTv1.classList.toggle("ocupado", tv1Ocupada);
+          estadoBtnTv1.textContent = tv1Ocupada ? "No disponible" : "";
+
+          btnTv2.disabled = tv2Ocupada;
+          btnTv2.classList.toggle("ocupado", tv2Ocupada);
+          estadoBtnTv2.textContent = tv2Ocupada ? "No disponible" : "";
+
+          if (tvSeleccionada === "TV 1" && tv1Ocupada) tvSeleccionada = "";
+          if (tvSeleccionada === "TV 2" && tv2Ocupada) tvSeleccionada = "";
+          refrescarSeleccionVisualTv();
+        })
+        .catch(() => {});
+    }
+
+    inputFecha.addEventListener("change", verificarDisponibilidadTv);
+    inputInicio.addEventListener("change", verificarDisponibilidadTv);
+    inputFin.addEventListener("change", verificarDisponibilidadTv);
 
     function actualizarVisibilidadNuevoDocente() {
       const esNuevo = selDocente.value === "__NUEVO__";
@@ -570,12 +662,6 @@
     selAsig.addEventListener("change", () => {
       document.getElementById("campoOtraAsig").style.display =
         selAsig.value === "Otra asignatura" ? "block" : "none";
-    });
-
-    selEspacio.addEventListener("change", () => {
-      if (selEspacio.value.includes("TV") && selSolicitaTv.value === "NO") {
-        selSolicitaTv.value = "SI_CUALQUIERA";
-      }
     });
 
     function cargarDocentesActivos() {
@@ -612,8 +698,6 @@
     ];
     const chipsInicio = document.getElementById("chipsInicio");
     const chipsFin = document.getElementById("chipsFin");
-    const inputInicio = document.getElementById("horaInicio");
-    const inputFin = document.getElementById("horaFin");
 
     horasRapidas.forEach(h => {
       const bIni = document.createElement("button");
@@ -624,6 +708,7 @@
         inputInicio.value = h;
         chipsInicio.querySelectorAll(".chip").forEach(c => c.classList.remove("seleccionado"));
         bIni.classList.add("seleccionado");
+        verificarDisponibilidadTv();
       });
       chipsInicio.appendChild(bIni);
 
@@ -635,6 +720,7 @@
         inputFin.value = h;
         chipsFin.querySelectorAll(".chip").forEach(c => c.classList.remove("seleccionado"));
         bFin.classList.add("seleccionado");
+        verificarDisponibilidadTv();
       });
       chipsFin.appendChild(bFin);
     });
@@ -716,9 +802,8 @@
         ? (document.getElementById("otraAsignatura").value.trim() || "Otra asignatura")
         : selAsig.value;
 
-      const valorTv = selSolicitaTv.value;
-      const pideTv = valorTv !== "NO";
-      const tvElegida = (valorTv === "TV 1" || valorTv === "TV 2") ? valorTv : "";
+      const pideTv = Boolean(tvSeleccionada) || selEspacio.value.includes("TV");
+      const tvElegida = tvSeleccionada || "";
 
       const payload = {
         modoDocente: esNuevo ? "nuevo" : "registrado",
@@ -727,7 +812,7 @@
         correo: esNuevo ? document.getElementById("correo").value.trim() : "",
         telefono: esNuevo ? document.getElementById("telefono").value.trim() : "",
         asignatura: esNuevo ? asigFinal : "",
-        fechaUso: document.getElementById("fechaUso").value,
+        fechaUso: inputFecha.value,
         horaInicio: inputInicio.value,
         horaFin: inputFin.value,
         grupos: gruposArr.join(", "),
@@ -755,11 +840,14 @@
           box.innerHTML = `<strong>¡Listo!</strong> ${res.mensaje || "Pedido guardado en la planilla y agendado en el calendario."}`;
           document.getElementById("formPedido").reset();
           gruposSeleccionados.clear();
+          tvSeleccionada = "";
+          refrescarSeleccionVisualTv();
           chipsGrupos.querySelectorAll(".chip").forEach(c => c.classList.remove("seleccionado"));
           chipsInicio.querySelectorAll(".chip").forEach(c => c.classList.remove("seleccionado"));
           chipsFin.querySelectorAll(".chip").forEach(c => c.classList.remove("seleccionado"));
           document.getElementById("campoOtraAsig").style.display = "none";
           actualizarVisibilidadNuevoDocente();
+          verificarDisponibilidadTv();
         } else {
           box.classList.add("error");
           box.innerHTML = `<strong>Atención:</strong> ${res.error || "No se pudo registrar el pedido."}`;
