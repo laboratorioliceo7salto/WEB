@@ -27,11 +27,13 @@
       line-height: 1.45;
     }
 
-    /* Encabezado institucional */
+    /* Encabezado institucional con banner de fondo */
     header {
-      background: linear-gradient(120deg, var(--azul-oscuro) 0%, var(--azul) 65%, #1d70b8 100%);
+      background:
+        linear-gradient(120deg, rgba(12, 45, 72, 0.86) 0%, rgba(20, 93, 160, 0.78) 65%, rgba(29, 112, 184, 0.84) 100%),
+        url("banner-lab.jpg") center / cover no-repeat;
       color: var(--blanco);
-      padding: 20px;
+      padding: 24px 20px;
       border-bottom: 5px solid var(--amarillo);
     }
     .header-inner {
