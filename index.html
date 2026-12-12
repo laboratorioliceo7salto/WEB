@@ -9,7 +9,7 @@
       --azul: #145da0;
       --azul-claro: #2e8bc0;
       --azul-oscuro: #0c2d48;
-      --rojo: #c62828;
+      --verde-oscuro: #1b5e20;
       --amarillo: #f9a825;
       --verde: #2e7d32;
       --verde-claro: #e7f5ee;
@@ -65,7 +65,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 3px solid var(--rojo);
+      border: 3px solid var(--azul-claro);
       flex-shrink: 0;
       overflow: hidden;
     }
@@ -189,7 +189,7 @@
       margin: 0 0 10px 0;
       font-size: 1.2rem;
       color: var(--azul-oscuro);
-      border-left: 4px solid var(--rojo);
+      border-left: 4px solid var(--azul);
       padding-left: 10px;
     }
     .card h3 {
@@ -276,6 +276,26 @@
       cursor: not-allowed;
     }
 
+    .btn-cancelar-pedido {
+      background: #e0f2fe;
+      color: var(--azul-oscuro);
+      border: 1px solid var(--azul-claro);
+      padding: 7px 13px;
+      border-radius: 7px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-cancelar-pedido:hover {
+      background: #bae6fd;
+    }
+    .btn-cancelar-pedido:disabled {
+      background: #e2e8f0;
+      color: #64748b;
+      border-color: #cbd5e1;
+      cursor: not-allowed;
+    }
+
     .badge {
       display: inline-block;
       padding: 3px 9px;
@@ -287,6 +307,7 @@
     .badge-hoy { background: var(--azul-oscuro); color: var(--blanco); }
     .badge-pendiente { background: var(--ambar-claro); color: var(--ambar); border: 1px solid #f59e0b; }
     .badge-confirmado { background: var(--verde-claro); color: var(--verde); border: 1px solid #86efac; }
+    .badge-cancelado { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; }
 
     /* Formulario táctil con botones azules que se aclaran al seleccionarse */
     .campo { margin-bottom: 16px; }
@@ -713,7 +734,7 @@
       </div>
     </section>
 
-    <!-- VISTA AYUDANTE (IDÉNTICA A AGENDA DE PROFES + MAYOR INFO + AGREGAR PEDIDO + CONFIRMAR) -->
+    <!-- VISTA AYUDANTE (IDÉNTICA A AGENDA DE PROFES + MAYOR INFO + AGREGAR PEDIDO + CONFIRMAR / CANCELAR) -->
     <section id="vista-ayudante" class="vista">
       <div class="card">
         <h2>Agenda del Laboratorio — Vista Ayudante</h2>
@@ -982,13 +1003,16 @@
         cont.innerHTML = eventos.map(ev => {
           const claseDia = obtenerClaseDiaSemana(ev.fechaISO);
           const esHoy = ev.fechaISO === hoyISO;
-          const esPendiente = String(ev.detalle || "").toUpperCase().includes("PENDIENTE");
+          const detalleUpper = String(ev.detalle || "").toUpperCase();
+          const esCancelado = detalleUpper.includes("CANCELADO");
+          const esPendiente = !esCancelado && detalleUpper.includes("PENDIENTE");
 
           return `
             <div class="evento-card ${claseDia}">
               <div>
                 <strong>${ev.fechaTexto || ev.fechaISO}</strong>
                 ${esHoy ? `<span class="badge badge-hoy">HOY</span>` : ""}
+                ${esCancelado ? `<span class="badge badge-cancelado">CANCELADO</span>` : ""}
                 ${esPendiente ? `<span class="badge badge-pendiente">PENDIENTE</span>` : ""}
                 <div style="margin-top: 4px;">${ev.detalle || ""}</div>
               </div>
@@ -1099,7 +1123,7 @@
       }
     });
 
-    async function confirmarPedidoDesdeAyudante(fila, botonEl) {
+    async function ejecutarAccionAyudante(accion, fila, botonEl, textoCargando, textoRestaurar) {
       const msg = document.getElementById("mensajeAyudante");
       msg.className = "estado-msg";
       msg.style.display = "none";
@@ -1113,14 +1137,14 @@
 
       if (botonEl) {
         botonEl.disabled = true;
-        botonEl.textContent = "Confirmando...";
+        botonEl.textContent = textoCargando;
       }
 
       try {
         const res = await fetch(APPS_SCRIPT_URL, {
           method: "POST",
           body: JSON.stringify({
-            action: "confirmar",
+            action: accion,
             clave: claveAyudanteGuardada,
             fila: fila
           })
@@ -1129,25 +1153,25 @@
 
         if (data.ok) {
           msg.className = "estado-msg ok";
-          msg.textContent = data.mensaje || "Pedido confirmado.";
+          msg.textContent = data.mensaje || "Operación realizada.";
           msg.style.display = "block";
           await cargarPedidosAyudante(claveAyudanteGuardada);
         } else {
           msg.className = "estado-msg err";
-          msg.textContent = data.error || "No se pudo confirmar el pedido.";
+          msg.textContent = data.error || "No se pudo completar la acción.";
           msg.style.display = "block";
           if (botonEl) {
             botonEl.disabled = false;
-            botonEl.textContent = "Confirmar pedido";
+            botonEl.textContent = textoRestaurar;
           }
         }
       } catch (e) {
         msg.className = "estado-msg err";
-        msg.textContent = "Error de conexión al confirmar el pedido.";
+        msg.textContent = "Error de conexión con el servidor.";
         msg.style.display = "block";
         if (botonEl) {
           botonEl.disabled = false;
-          botonEl.textContent = "Confirmar pedido";
+          botonEl.textContent = textoRestaurar;
         }
       }
     }
@@ -1186,15 +1210,29 @@
         contenedor.innerHTML = pedidos.map(p => {
           const claseDia = obtenerClaseDiaSemana(p.fechaISO || p.fechaUso);
           const esHoy = (p.fechaISO && p.fechaISO === hoyISO) || (p.fechaUso && p.fechaUso === hoyISO);
-          const estadoTexto = (p.estadoConfirmacion || p.estadoEvento || "").toUpperCase();
-          const esPendiente = estadoTexto.includes("PENDIENTE");
-          const badgeEstado = esPendiente
-            ? `<span class="badge badge-pendiente">${p.estadoEvento || "PENDIENTE"}</span>`
-            : `<span class="badge badge-confirmado">${p.estadoEvento || "CONFIRMADO"}</span>`;
+          const estadoCombinado = `${p.estadoConfirmacion || ""} ${p.estadoEvento || ""}`.toUpperCase();
+          const esCancelado = estadoCombinado.includes("CANCELADO");
+          const esPendiente = !esCancelado && estadoCombinado.includes("PENDIENTE");
+
+          let badgeEstado = `<span class="badge badge-confirmado">${p.estadoEvento || "CONFIRMADO"}</span>`;
+          if (esCancelado) {
+            badgeEstado = `<span class="badge badge-cancelado">CANCELADO</span>`;
+          } else if (esPendiente) {
+            badgeEstado = `<span class="badge badge-pendiente">${p.estadoEvento || "PENDIENTE"}</span>`;
+          }
 
           const celular = p.telefono || p.celular || "No registrado";
-          const botonConfirmarHtml = esPendiente
-            ? `<div class="acciones-ayudante-card"><button type="button" class="btn-confirmar-pedido" data-fila="${p.fila}">Confirmar pedido</button></div>`
+          const horasTexto = (p.horas !== undefined && p.horas !== "") ? p.horas : "-";
+
+          const botonesHtml = [];
+          if (esPendiente) {
+            botonesHtml.push(`<button type="button" class="btn-confirmar-pedido" data-fila="${p.fila}">Confirmar pedido</button>`);
+          }
+          if (!esCancelado) {
+            botonesHtml.push(`<button type="button" class="btn-cancelar-pedido" data-fila="${p.fila}">Cancelar pedido</button>`);
+          }
+          const accionesCardHtml = botonesHtml.length
+            ? `<div class="acciones-ayudante-card">${botonesHtml.join("")}</div>`
             : "";
 
           return `
@@ -1212,8 +1250,9 @@
                   <div><strong>Pedido realizado el:</strong> ${p.marcaTemporal || "-"}</div>
                   <div><strong>Materiales solicitados:</strong> ${p.materiales || "Sin detalle"}</div>
                   <div><strong>Celular:</strong> ${celular}</div>
+                  <div><strong>Horas:</strong> ${horasTexto}</div>
                 </div>
-                ${botonConfirmarHtml}
+                ${accionesCardHtml}
               </div>
               <div style="font-weight: 700; white-space: nowrap;">${p.horaInicio || ""} – ${p.horaFin || ""}</div>
             </div>
@@ -1222,8 +1261,13 @@
 
         contenedor.querySelectorAll(".btn-confirmar-pedido").forEach(btn => {
           btn.addEventListener("click", () => {
-            const filaNum = Number(btn.dataset.fila);
-            confirmarPedidoDesdeAyudante(filaNum, btn);
+            ejecutarAccionAyudante("confirmar", Number(btn.dataset.fila), btn, "Confirmando...", "Confirmar pedido");
+          });
+        });
+
+        contenedor.querySelectorAll(".btn-cancelar-pedido").forEach(btn => {
+          btn.addEventListener("click", () => {
+            ejecutarAccionAyudante("cancelar", Number(btn.dataset.fila), btn, "Cancelando...", "Cancelar pedido");
           });
         });
       } catch (e) {
