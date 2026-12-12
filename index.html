@@ -6,76 +6,100 @@
   <title>Laboratorio de Ciencias — Liceo N.º 7 Salto, Uruguay</title>
   <style>
     :root {
-      --azul-oscuro: #0f3557;
+      --azul: #145da0;
+      --azul-oscuro: #0c2d48;
       --azul-medio: #1d5b8c;
+      --rojo: #c62828;
+      --amarillo: #f9a825;
+      --verde: #2e7d32;
       --verde-lab: #1f6e50;
       --verde-claro: #e7f5ee;
       --ambar: #b45309;
       --ambar-claro: #fef3c7;
-      --fondo: #f4f7fa;
+      --fondo: #f4f6f9;
       --blanco: #ffffff;
-      --borde: #d5e0ea;
+      --borde: #d8e0e8;
       --texto: #1e293b;
       --suave: #475569;
 
       /* 5 colores diferenciados por día de semana (lun a vie) */
-      --lun-bg: #e8f5e9; --lun-bd: #66bb6a; --lun-tag: #1b5e20;
-      --mar-bg: #e3f2fd; --mar-bd: #42a5f5; --mar-tag: #0d47a1;
-      --mie-bg: #fff3e0; --mie-bd: #ffa726; --mie-tag: #e65100;
-      --jue-bg: #ede7f6; --jue-bd: #7e57c2; --jue-tag: #311b92;
-      --vie-bg: #e0f7fa; --vie-bd: #26c6da; --vie-tag: #006064;
-      --fin-bg: #f1f5f9; --fin-bd: #94a3b8; --fin-tag: #334155;
+      --lun-bg: #e8f5e9; --lun-bd: #66bb6a;
+      --mar-bg: #e3f2fd; --mar-bd: #42a5f5;
+      --mie-bg: #fff3e0; --mie-bd: #ffa726;
+      --jue-bg: #ede7f6; --jue-bd: #7e57c2;
+      --vie-bg: #e0f7fa; --vie-bd: #26c6da;
+      --fin-bg: #f1f5f9; --fin-bd: #94a3b8;
     }
 
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
       background: var(--fondo);
       color: var(--texto);
       line-height: 1.45;
     }
 
+    /* Encabezado institucional con banner y logo */
     header {
-      background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-medio));
+      background:
+        linear-gradient(120deg, rgba(12, 45, 72, 0.86) 0%, rgba(20, 93, 160, 0.78) 65%, rgba(29, 112, 184, 0.84) 100%),
+        url("banner-lab.jpg") center / cover no-repeat;
       color: var(--blanco);
-      padding: 18px 24px;
-      border-bottom: 4px solid var(--verde-lab);
+      padding: 22px 20px;
+      border-bottom: 5px solid var(--amarillo);
     }
     .header-inner {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
       flex-wrap: wrap;
     }
-    .escudo {
-      width: 54px;
-      height: 54px;
+    .logo-box {
+      width: 78px;
+      height: 78px;
       border-radius: 50%;
       background: var(--blanco);
-      color: var(--azul-oscuro);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 1.1rem;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid var(--rojo);
       flex-shrink: 0;
+      overflow: hidden;
     }
-    header h1 { margin: 0; font-size: 1.35rem; letter-spacing: 0.2px; }
-    header p { margin: 2px 0 0; font-size: 0.9rem; opacity: 0.92; }
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+    .header-texto h1 {
+      margin: 0 0 4px 0;
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      letter-spacing: 0.3px;
+    }
+    .header-texto p {
+      margin: 0;
+      color: #e6f0fa;
+      font-size: 0.94rem;
+    }
 
+    /* Barra de navegación */
     nav {
       background: var(--blanco);
       border-bottom: 1px solid var(--borde);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
     }
     .nav-inner {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 8px 24px;
+      padding: 8px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -86,16 +110,17 @@
     .tab-btn {
       border: 1px solid transparent;
       background: transparent;
-      color: var(--suave);
-      padding: 8px 14px;
+      color: var(--texto);
+      padding: 9px 15px;
       border-radius: 8px;
       font-weight: 600;
       font-size: 0.95rem;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .tab-btn:hover { background: #eef4f9; color: var(--azul-oscuro); }
+    .tab-btn:hover { background: #eef4fa; color: var(--azul); }
     .tab-btn.active {
-      background: var(--azul-oscuro);
+      background: var(--azul);
       color: var(--blanco);
     }
 
@@ -110,6 +135,7 @@
       font-weight: 600;
       font-size: 0.88rem;
     }
+    .btn-link:hover { background: #d5efe2; }
     .btn-ayudante {
       background: #e0f2fe;
       color: #075985;
@@ -120,12 +146,16 @@
       font-size: 0.88rem;
       cursor: pointer;
     }
-    .btn-ayudante:hover { background: #bae6fd; }
+    .btn-ayudante:hover, .btn-ayudante.active {
+      background: #0284c7;
+      color: var(--blanco);
+      border-color: #0369a1;
+    }
 
     main {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 22px auto 48px;
-      padding: 0 24px;
+      padding: 0 20px;
     }
     section.vista { display: none; }
     section.vista.active { display: block; }
@@ -133,27 +163,60 @@
     .card {
       background: var(--blanco);
       border: 1px solid var(--borde);
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 20px;
       margin-bottom: 18px;
-      box-shadow: 0 1px 3px rgba(15, 53, 87, 0.05);
+      box-shadow: 0 2px 8px rgba(12, 45, 72, 0.04);
     }
     h2 {
       margin: 0 0 12px;
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       color: var(--azul-oscuro);
-      border-left: 4px solid var(--azul-medio);
+      border-left: 4px solid var(--rojo);
       padding-left: 10px;
+    }
+    h3 {
+      margin: 14px 0 6px;
+      font-size: 1rem;
+      color: var(--azul);
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
     }
 
+    .aviso-48h {
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      border-left: 5px solid var(--amarillo);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--blanco);
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--borde);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--azul-oscuro);
+      color: var(--blanco);
+    }
+    tr:nth-child(even) { background: #f8fbfe; }
+
     .btn {
-      background: var(--azul-medio);
+      background: var(--azul);
       color: var(--blanco);
       border: none;
       border-radius: 8px;
@@ -161,6 +224,7 @@
       font-weight: 600;
       font-size: 0.92rem;
       cursor: pointer;
+      transition: background 0.15s ease;
     }
     .btn:hover { background: var(--azul-oscuro); }
     .btn-secundario {
@@ -169,11 +233,12 @@
     }
     .btn-secundario:hover { background: #cbd5e1; }
     .btn-verde {
-      background: var(--verde-lab);
+      background: var(--verde);
       color: var(--blanco);
     }
-    .btn-verde:hover { background: #16533c; }
+    .btn-verde:hover { background: #236327; }
 
+    /* Tarjetas de Agenda (pública y ayudante comparten exactamente la misma estética) */
     .evento-card {
       border-left: 5px solid var(--fin-bd);
       background: var(--fin-bg);
@@ -182,7 +247,7 @@
       margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 12px;
       flex-wrap: wrap;
     }
@@ -191,6 +256,14 @@
     .evento-card.dia-3 { background: var(--mie-bg); border-left-color: var(--mie-bd); }
     .evento-card.dia-4 { background: var(--jue-bg); border-left-color: var(--jue-bd); }
     .evento-card.dia-5 { background: var(--vie-bg); border-left-color: var(--vie-bd); }
+
+    .detalle-ayudante {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(15, 53, 87, 0.22);
+      font-size: 0.88rem;
+      color: #1e293b;
+    }
 
     .badge {
       display: inline-block;
@@ -216,20 +289,20 @@
     }
     .aviso-plazo.visible { display: block; }
 
-    label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 4px; }
+    label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 5px; }
     input, select, textarea {
       width: 100%;
-      padding: 8px 10px;
+      padding: 9px 11px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       background: var(--blanco);
     }
     textarea { min-height: 85px; resize: vertical; }
     .campo { margin-bottom: 14px; }
 
-    /* Botones de hora (entrada y salida) */
+    /* Botones táctiles con aclarado al seleccionar */
     .botones-grid {
       display: flex;
       flex-wrap: wrap;
@@ -254,7 +327,6 @@
       background: #dbeafe;
       border-color: #3b82f6;
     }
-    /* Al presionar el botón queda más clarito y resaltado */
     .hora-btn.activo, .grupo-btn.activo, .tv-btn.seleccionada {
       background: #f0f9ff;
       color: #0f3557;
@@ -278,8 +350,7 @@
     .estado-msg.ok { display: block; background: var(--verde-claro); color: var(--verde-lab); border: 1px solid #86efac; }
     .estado-msg.err { display: block; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
 
-    /* Vista Ayudante */
-    .ayudante-barra {
+    .agenda-barra {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
@@ -287,31 +358,15 @@
       justify-content: space-between;
       margin-bottom: 14px;
     }
-    .tabla-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-    th, td {
-      border: 1px solid var(--borde);
-      padding: 8px 10px;
-      text-align: left;
-      vertical-align: top;
-    }
-    th {
-      background: #eef4f9;
-      color: var(--azul-oscuro);
-      font-weight: 700;
-    }
-    tr:nth-child(even) td { background: #fafcff; }
   </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
-      <div class="escudo">LAB 7</div>
-      <div>
+      <div class="logo-box">
+        <img src="LOGO.jpg" alt="Escudo Liceo N.º 7 B.º Artigas Salto" onerror="this.style.display='none'" />
+      </div>
+      <div class="header-texto">
         <h1>LABORATORIO DE CIENCIAS LICEO 7 - SALTO - URUGUAY</h1>
         <p>Barrio Artigas, Salto · Gestión de espacios, materiales experimentales y consulta docente</p>
       </div>
@@ -321,34 +376,80 @@
   <nav>
     <div class="nav-inner">
       <div class="tabs">
-        <button class="tab-btn active" data-tab="inicio">Inicio</button>
-        <button class="tab-btn" data-tab="agenda">Agenda</button>
-        <button class="tab-btn" data-tab="pedir">Pedir Materiales</button>
+        <button class="tab-btn active" data-tab="inicio" type="button">Inicio</button>
+        <button class="tab-btn" data-tab="agenda" type="button">Agenda</button>
+        <button class="tab-btn" data-tab="pedir" type="button">Pedir Materiales</button>
       </div>
       <div class="nav-acciones">
-        <button class="btn-ayudante" id="btnAbrirAyudante">Vista Ayudante</button>
+        <button class="btn-ayudante" id="btnAbrirAyudante" type="button">Vista Ayudante</button>
         <a class="btn-link" href="https://laboratorioliceo7salto.github.io/WEB-DOCENTE/" target="_blank" rel="noopener">Inventario (WEB-DOCENTE) ↗</a>
       </div>
     </div>
   </nav>
 
   <main>
-    <!-- INICIO -->
+    <!-- INICIO INSTITUCIONAL -->
     <section id="vista-inicio" class="vista active">
       <div class="card">
-        <h2>Bienvenidos al Laboratorio de Ciencias</h2>
-        <p>Espacio de apoyo para prácticas experimentales de Física, Química, Biología y Ciencias. Recuerde realizar sus reservas con al menos <strong>48 horas de anticipación</strong> para asegurar la preparación de materiales.</p>
+        <h2>Presentación institucional</h2>
+        <p>
+          El <strong>Laboratorio de Ciencias del Liceo N.º 7 (B.º Artigas, Salto, Uruguay)</strong> acompaña el trabajo práctico
+          y experimental de estudiantes y docentes de Ciencias, Física, Química y Biología, así como actividades puntuales
+          autorizadas con otras asignaturas o instituciones invitadas de la zona.
+        </p>
+        <p>
+          La dirección institucional está integrada por la <strong>Directora Cecilia Urroz</strong> y la <strong>Subdirectora Karina Pintos</strong>.
+        </p>
+        <div class="aviso-48h">
+          <strong>Recordatorio reglamentario:</strong> los pedidos de materiales y espacios deben realizarse con al menos
+          <strong>48 horas de antelación</strong> y verificando previamente la disponibilidad en la pestaña <strong>Agenda</strong>.
+        </div>
       </div>
+
       <div class="grid-2">
         <div class="card">
-          <h2>Funcionamiento y Horarios</h2>
-          <p><strong>Atención:</strong> Lunes a viernes en turnos diurnos y vespertinos según coordinación del laboratorio.</p>
-          <p><strong>Antelación sugerida:</strong> Mínimo 48 horas. Los pedidos tardíos quedan sujetos a confirmación presencial con el ayudante.</p>
+          <h2>Horarios de ayudantes preparadores</h2>
+          <h3>Turno Matutino — Prof. Ernesto Medeiros</h3>
+          <table>
+            <thead>
+              <tr><th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>7:00 a 13:00</td>
+                <td>7:00 a 13:00</td>
+                <td>7:00 a 10:00</td>
+                <td>7:00 a 12:30</td>
+                <td>7:00 a 10:30</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Turno Vespertino — Profa. Laura Vega</h3>
+          <table>
+            <thead>
+              <tr><th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>12:30 a 17:30</td>
+                <td>12:30 a 17:30</td>
+                <td>13:00 a 18:00</td>
+                <td>12:15 a 16:15</td>
+                <td>10:30 a 15:30</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+
         <div class="card">
-          <h2>Acceso Rápido</h2>
-          <p>Consulte los horarios ocupados en <strong>Agenda</strong> o solicite espacio, TV y materiales en <strong>Pedir Materiales</strong>.</p>
-          <button class="btn btn-verde" id="irPedirDesdeInicio">Ir a Pedir Materiales</button>
+          <h2>Horas de apoyo y acceso rápido</h2>
+          <p><strong>Apoyo en Física:</strong> Jueves de 11:30 a 12:30.</p>
+          <p><strong>Apoyo en Biología:</strong> Miércoles de 16:00 a 17:00.</p>
+          <p style="color: var(--suave); font-size: 0.9rem;">
+            Consulte los horarios ocupados en <strong>Agenda</strong> o solicite espacio, TV y materiales en <strong>Pedir Materiales</strong>.
+          </p>
+          <button class="btn btn-verde" id="irPedirDesdeInicio" type="button">Ir a Pedir Materiales</button>
         </div>
       </div>
     </section>
@@ -357,7 +458,7 @@
     <section id="vista-agenda" class="vista">
       <div class="card">
         <h2>Agenda del Laboratorio (Próximos 45 días)</h2>
-        <button class="btn" id="btnActualizarAgenda">Actualizar agenda</button>
+        <button class="btn" id="btnActualizarAgenda" type="button">Actualizar agenda</button>
         <div id="contenedorAgenda" style="margin-top: 14px;">Cargando agenda...</div>
       </div>
     </section>
@@ -472,6 +573,8 @@
           <div class="campo">
             <label>Grupos (presione uno o varios)</label>
             <div class="botones-grid" id="botonesGrupos">
+              <button type="button" class="grupo-btn" data-grupo="1° EMS 1">1° EMS 1</button>
+              <button type="button" class="grupo-btn" data-grupo="1° EMS 2">1° EMS 2</button>
               <button type="button" class="grupo-btn" data-grupo="7°1">7°1</button>
               <button type="button" class="grupo-btn" data-grupo="7°2">7°2</button>
               <button type="button" class="grupo-btn" data-grupo="7°3">7°3</button>
@@ -524,11 +627,10 @@
       </div>
     </section>
 
-    <!-- VISTA AYUDANTE PREPARADOR -->
+    <!-- VISTA AYUDANTE (MISMA ESTÉTICA QUE AGENDA DE PROFES + MAYOR INFO + AGREGAR PEDIDO) -->
     <section id="vista-ayudante" class="vista">
       <div class="card">
-        <h2>Vista de Ayudante Preparador — Control de Pedidos y Materiales</h2>
-        <p style="color: var(--suave); margin-top: 0;">Consulta interna de solicitudes con fecha de ingreso del pedido, día/hora de uso, docente, grupos y detalle de materiales.</p>
+        <h2>Agenda del Laboratorio — Vista Ayudante</h2>
 
         <div id="bloqueLoginAyudante" class="grid-2" style="align-items: end; margin-bottom: 12px;">
           <div class="campo" style="margin-bottom: 0;">
@@ -536,34 +638,20 @@
             <input type="password" id="claveAyudante" placeholder="Ingrese su clave" />
           </div>
           <div>
-            <button type="button" class="btn" id="btnCargarAyudante">Ver pedidos de ayudante</button>
+            <button type="button" class="btn" id="btnCargarAyudante">Ingresar a Vista Ayudante</button>
           </div>
         </div>
 
         <div id="panelAyudanteContenido" style="display: none;">
-          <div class="ayudante-barra">
-            <div>
-              <button type="button" class="btn" id="btnRefrescarAyudante">Actualizar lista</button>
-              <button type="button" class="btn btn-verde" id="btnIrPedirDesdeAyudante">+ Realizar pedido</button>
+          <div class="agenda-barra">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn" id="btnRefrescarAyudante">Actualizar agenda</button>
+              <button type="button" class="btn btn-verde" id="btnIrPedirDesdeAyudante">+ Agregar pedido</button>
             </div>
             <button type="button" class="btn btn-secundario" id="btnCerrarSesionAyudante">Bloquear vista</button>
           </div>
 
-          <div class="tabla-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Pedido realizado el</th>
-                  <th>Fecha y hora de uso</th>
-                  <th>Docente / Grupos</th>
-                  <th>Espacio</th>
-                  <th>Materiales solicitados</th>
-                  <th>Horas / Estado</th>
-                </tr>
-              </thead>
-              <tbody id="cuerpoTablaAyudante"></tbody>
-            </table>
-          </div>
+          <div id="contenedorAgendaAyudante">Cargando agenda de ayudante...</div>
         </div>
 
         <div id="mensajeAyudante" class="estado-msg"></div>
@@ -579,6 +667,7 @@
 
     function cambiarPestana(nombreTab) {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === nombreTab));
+      document.getElementById("btnAbrirAyudante").classList.toggle("active", nombreTab === "ayudante");
       document.querySelectorAll("section.vista").forEach(s => s.classList.remove("active"));
       const destino = document.getElementById("vista-" + nombreTab);
       if (destino) destino.classList.add("active");
@@ -595,9 +684,7 @@
     document.getElementById("btnActualizarAgenda").addEventListener("click", cargarAgenda);
 
     document.getElementById("btnAbrirAyudante").addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll("section.vista").forEach(s => s.classList.remove("active"));
-      document.getElementById("vista-ayudante").classList.add("active");
+      cambiarPestana("ayudante");
       if (claveAyudanteGuardada) {
         cargarPedidosAyudante(claveAyudanteGuardada);
       }
@@ -609,6 +696,23 @@
       const m = String(ahora.getMonth() + 1).padStart(2, "0");
       const d = String(ahora.getDate()).padStart(2, "0");
       return `${y}-${m}-${d}`;
+    }
+
+    function obtenerClaseDiaSemana(fechaStr) {
+      if (!fechaStr) return "";
+      const isoMatch = String(fechaStr).match(/^(\d{4})-(\d{2})-(\d{2})/);
+      let dt = null;
+      if (isoMatch) {
+        dt = new Date(`${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}T12:00:00`);
+      } else {
+        const dmyMatch = String(fechaStr).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+        if (dmyMatch) {
+          dt = new Date(`${dmyMatch[3]}-${dmyMatch[2].padStart(2, "0")}-${dmyMatch[1].padStart(2, "0")}T12:00:00`);
+        }
+      }
+      if (!dt || isNaN(dt.getTime())) return "";
+      const dia = dt.getDay();
+      return (dia >= 1 && dia <= 5) ? `dia-${dia}` : "";
     }
 
     function verificarAviso48Horas() {
@@ -755,9 +859,7 @@
         }
 
         cont.innerHTML = eventos.map(ev => {
-          const dt = new Date(`${ev.fechaISO}T12:00:00`);
-          const diaSemana = dt.getDay();
-          const claseDia = (diaSemana >= 1 && diaSemana <= 5) ? `dia-${diaSemana}` : "";
+          const claseDia = obtenerClaseDiaSemana(ev.fechaISO);
           const esHoy = ev.fechaISO === hoyISO;
           const esPendiente = String(ev.detalle || "").toUpperCase().includes("PENDIENTE");
 
@@ -871,13 +973,13 @@
       }
     });
 
-    /* VISTA AYUDANTE */
+    /* VISTA AYUDANTE (MISMA ESTÉTICA DE TARJETAS QUE AGENDA DE PROFES + MAYOR INFORMACIÓN) */
     async function cargarPedidosAyudante(clave) {
       const msg = document.getElementById("mensajeAyudante");
-      const cuerpo = document.getElementById("cuerpoTablaAyudante");
+      const contenedor = document.getElementById("contenedorAgendaAyudante");
       msg.className = "estado-msg";
       msg.style.display = "none";
-      cuerpo.innerHTML = `<tr><td colspan="6">Cargando pedidos...</td></tr>`;
+      contenedor.innerHTML = "Actualizando agenda de ayudante...";
 
       try {
         const url = `${APPS_SCRIPT_URL}?action=ayudante&clave=${encodeURIComponent(clave)}`;
@@ -897,25 +999,42 @@
 
         const pedidos = Array.isArray(data.pedidos) ? data.pedidos : [];
         if (!pedidos.length) {
-          cuerpo.innerHTML = `<tr><td colspan="6">No hay pedidos registrados en la planilla.</td></tr>`;
+          contenedor.innerHTML = "<p>No hay reservas registradas en la planilla.</p>";
           return;
         }
 
-        cuerpo.innerHTML = pedidos.map(p => {
-          const esPendiente = (p.estadoConfirmacion || p.estadoEvento || "").toUpperCase().includes("PENDIENTE");
+        const hoyISO = obtenerHoyISO();
+
+        contenedor.innerHTML = pedidos.map(p => {
+          const claseDia = obtenerClaseDiaSemana(p.fechaISO || p.fechaUso);
+          const esHoy = (p.fechaISO && p.fechaISO === hoyISO) || (p.fechaUso && p.fechaUso === hoyISO);
+          const estadoTexto = (p.estadoConfirmacion || p.estadoEvento || "").toUpperCase();
+          const esPendiente = estadoTexto.includes("PENDIENTE");
           const badgeEstado = esPendiente
             ? `<span class="badge badge-pendiente">${p.estadoEvento || "PENDIENTE"}</span>`
             : `<span class="badge badge-confirmado">${p.estadoEvento || "CONFIRMADO"}</span>`;
 
+          const celular = p.telefono || p.celular || "No registrado";
+
           return `
-            <tr>
-              <td><strong>${p.marcaTemporal || "-"}</strong><br><small style="color: var(--suave);">Fila ${p.fila}</small></td>
-              <td><strong>${p.fechaUso || "-"}</strong><br>${p.horaInicio || ""} – ${p.horaFin || ""}</td>
-              <td><strong>${p.docente || "-"}</strong><br><small>${p.asignatura || ""}${p.grupos ? " · Grupos: " + p.grupos : ""}</small></td>
-              <td>${p.espacio || "-"}</td>
-              <td>${p.materiales || "<em style='color: var(--suave);'>Sin detalle</em>"}</td>
-              <td>${p.horas ? "<strong>" + p.horas + " hs</strong><br>" : ""}${badgeEstado}</td>
-            </tr>
+            <div class="evento-card ${claseDia}">
+              <div style="flex: 1; min-width: 240px;">
+                <strong>Actividad: ${p.fechaTexto || p.fechaUso || "-"}</strong>
+                ${esHoy ? `<span class="badge badge-hoy">HOY</span>` : ""}
+                ${badgeEstado}
+                <div style="margin-top: 4px;">
+                  <strong>${p.docente || "-"}</strong>${p.asignatura ? " (" + p.asignatura + ")" : ""}
+                  ${p.grupos ? " · Grupos: <strong>" + p.grupos + "</strong>" : ""}
+                  ${p.espacio ? " · " + p.espacio : ""}
+                </div>
+                <div class="detalle-ayudante">
+                  <div><strong>Pedido realizado el:</strong> ${p.marcaTemporal || "-"}</div>
+                  <div><strong>Materiales solicitados:</strong> ${p.materiales || "Sin detalle"}</div>
+                  <div><strong>Celular:</strong> ${celular}</div>
+                </div>
+              </div>
+              <div style="font-weight: 700; white-space: nowrap;">${p.horaInicio || ""} – ${p.horaFin || ""}</div>
+            </div>
           `;
         }).join("");
       } catch (e) {
@@ -952,3 +1071,5 @@
   </script>
 </body>
 </html>
+
+Analizando
