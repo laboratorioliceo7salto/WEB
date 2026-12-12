@@ -7,22 +7,21 @@
   <style>
     :root {
       --azul: #145da0;
+      --azul-claro: #2e8bc0;
       --azul-oscuro: #0c2d48;
-      --azul-medio: #1d5b8c;
       --rojo: #c62828;
       --amarillo: #f9a825;
       --verde: #2e7d32;
-      --verde-lab: #1f6e50;
       --verde-claro: #e7f5ee;
       --ambar: #b45309;
       --ambar-claro: #fef3c7;
       --fondo: #f4f6f9;
       --blanco: #ffffff;
-      --borde: #d8e0e8;
       --texto: #1e293b;
-      --suave: #475569;
+      --muted: #556070;
+      --borde: #d8e0e8;
 
-      /* 5 colores diferenciados por día de semana (lun a vie) */
+      /* Colores diferenciados por día de semana (lun a vie) en Agenda */
       --lun-bg: #e8f5e9; --lun-bd: #66bb6a;
       --mar-bg: #e3f2fd; --mar-bd: #42a5f5;
       --mie-bg: #fff3e0; --mie-bd: #ffa726;
@@ -34,32 +33,32 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      font-family: "Segoe UI", Arial, sans-serif;
       background: var(--fondo);
       color: var(--texto);
       line-height: 1.45;
     }
 
-    /* Encabezado institucional con banner y logo */
+    /* Encabezado institucional con banner de fondo */
     header {
       background:
         linear-gradient(120deg, rgba(12, 45, 72, 0.86) 0%, rgba(20, 93, 160, 0.78) 65%, rgba(29, 112, 184, 0.84) 100%),
         url("banner-lab.jpg") center / cover no-repeat;
       color: var(--blanco);
-      padding: 22px 20px;
+      padding: 24px 20px;
       border-bottom: 5px solid var(--amarillo);
     }
     .header-inner {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 18px;
-      flex-wrap: wrap;
     }
     .logo-box {
-      width: 78px;
-      height: 78px;
+      width: 84px;
+      height: 84px;
       border-radius: 50%;
       background: var(--blanco);
       padding: 4px;
@@ -78,44 +77,49 @@
     }
     .header-texto h1 {
       margin: 0 0 4px 0;
-      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      font-size: clamp(1.2rem, 2.5vw, 1.85rem);
       letter-spacing: 0.3px;
     }
     .header-texto p {
       margin: 0;
       color: #e6f0fa;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
     }
 
-    /* Barra de navegación */
+    /* Navegación por pestañas */
     nav {
       background: var(--blanco);
       border-bottom: 1px solid var(--borde);
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
     }
     .nav-inner {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 8px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
       flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 16px;
     }
-    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
     .tab-btn {
       border: 1px solid transparent;
       background: transparent;
       color: var(--texto);
-      padding: 9px 15px;
+      padding: 10px 16px;
       border-radius: 8px;
-      font-weight: 600;
       font-size: 0.95rem;
+      font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.15s ease;
     }
     .tab-btn:hover { background: #eef4fa; color: var(--azul); }
@@ -124,69 +128,75 @@
       color: var(--blanco);
     }
 
-    .nav-acciones { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .nav-acciones {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
     .btn-link {
       text-decoration: none;
       background: var(--verde-claro);
-      color: var(--verde-lab);
+      color: var(--verde);
       border: 1px solid #a7d7be;
-      padding: 7px 12px;
+      padding: 8px 13px;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
     }
     .btn-link:hover { background: #d5efe2; }
     .btn-ayudante {
       background: #e0f2fe;
       color: #075985;
       border: 1px solid #7dd3fc;
-      padding: 7px 12px;
+      padding: 8px 13px;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
     .btn-ayudante:hover, .btn-ayudante.active {
-      background: #0284c7;
+      background: var(--azul);
       color: var(--blanco);
-      border-color: #0369a1;
+      border-color: var(--azul-oscuro);
     }
 
+    /* Contenedor principal */
     main {
-      max-width: 1120px;
-      margin: 22px auto 48px;
-      padding: 0 20px;
+      max-width: 1180px;
+      margin: 22px auto;
+      padding: 0 16px 40px;
     }
     section.vista { display: none; }
     section.vista.active { display: block; }
 
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
     .card {
       background: var(--blanco);
       border: 1px solid var(--borde);
       border-radius: 10px;
-      padding: 20px;
-      margin-bottom: 18px;
+      padding: 18px;
       box-shadow: 0 2px 8px rgba(12, 45, 72, 0.04);
+      margin-bottom: 18px;
     }
-    h2 {
-      margin: 0 0 12px;
-      font-size: 1.18rem;
+    .card h2 {
+      margin: 0 0 10px 0;
+      font-size: 1.2rem;
       color: var(--azul-oscuro);
       border-left: 4px solid var(--rojo);
       padding-left: 10px;
     }
-    h3 {
-      margin: 14px 0 6px;
+    .card h3 {
+      margin: 14px 0 6px 0;
       font-size: 1rem;
       color: var(--azul);
     }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
-    }
-
     .aviso-48h {
       background: #fff8e1;
       border: 1px solid #ffe082;
@@ -201,7 +211,7 @@
       width: 100%;
       border-collapse: collapse;
       background: var(--blanco);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
     th, td {
       border: 1px solid var(--borde);
@@ -215,41 +225,19 @@
     }
     tr:nth-child(even) { background: #f8fbfe; }
 
-    .btn {
-      background: var(--azul);
-      color: var(--blanco);
-      border: none;
-      border-radius: 8px;
-      padding: 9px 15px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-    .btn:hover { background: var(--azul-oscuro); }
-    .btn-secundario {
-      background: #e2e8f0;
-      color: #1e293b;
-    }
-    .btn-secundario:hover { background: #cbd5e1; }
-    .btn-verde {
-      background: var(--verde);
-      color: var(--blanco);
-    }
-    .btn-verde:hover { background: #236327; }
-
-    /* Tarjetas de Agenda (pública y ayudante comparten exactamente la misma estética) */
+    /* Tarjetas de Agenda (pública y vista ayudante comparten idéntico formato) */
     .evento-card {
-      border-left: 5px solid var(--fin-bd);
-      background: var(--fin-bg);
-      border-radius: 8px;
-      padding: 12px 16px;
-      margin-bottom: 10px;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 10px;
+      border: 1px solid var(--borde);
+      border-left: 5px solid var(--fin-bd);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: var(--fin-bg);
     }
     .evento-card.dia-1 { background: var(--lun-bg); border-left-color: var(--lun-bd); }
     .evento-card.dia-2 { background: var(--mar-bg); border-left-color: var(--mar-bd); }
@@ -260,22 +248,91 @@
     .detalle-ayudante {
       margin-top: 6px;
       padding-top: 6px;
-      border-top: 1px dashed rgba(15, 53, 87, 0.22);
-      font-size: 0.88rem;
-      color: #1e293b;
+      border-top: 1px dashed rgba(12, 45, 72, 0.22);
+      font-size: 0.9rem;
     }
 
     .badge {
       display: inline-block;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.8rem;
       font-weight: 700;
       margin-left: 6px;
     }
     .badge-hoy { background: var(--azul-oscuro); color: var(--blanco); }
     .badge-pendiente { background: var(--ambar-claro); color: var(--ambar); border: 1px solid #f59e0b; }
-    .badge-confirmado { background: var(--verde-claro); color: var(--verde-lab); border: 1px solid #86efac; }
+    .badge-confirmado { background: var(--verde-claro); color: var(--verde); border: 1px solid #86efac; }
+
+    /* Formulario táctil con botones azules que se aclaran al seleccionarse */
+    .campo { margin-bottom: 16px; }
+    .campo label.titulo-campo {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="password"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #b8c4d0;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: var(--blanco);
+    }
+    textarea { min-height: 95px; resize: vertical; }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      border: 1px solid var(--azul-oscuro);
+      background: var(--azul);
+      color: var(--blanco);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.14s ease;
+    }
+    .chip:hover {
+      background: #1b6fb8;
+      border-color: var(--azul-oscuro);
+    }
+    /* Al seleccionarse se aclara y resalta */
+    .chip.seleccionado {
+      background: #dbeafe;
+      color: var(--azul-oscuro);
+      border: 2px solid var(--azul);
+      box-shadow: 0 0 0 3px rgba(20, 93, 160, 0.22);
+      font-weight: 700;
+    }
+    .chip:disabled {
+      background: #e2e8f0;
+      color: #64748b;
+      border-color: #cbd5e1;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    .aclaracion-campo {
+      margin-top: 6px;
+      font-size: 0.88rem;
+      color: var(--azul-oscuro);
+      font-weight: 600;
+    }
 
     .aviso-plazo {
       display: none;
@@ -284,71 +341,66 @@
       color: #78350f;
       padding: 10px 14px;
       border-radius: 8px;
-      margin: 10px 0;
-      font-size: 0.9rem;
+      margin: 12px 0;
+      font-size: 0.92rem;
     }
     .aviso-plazo.visible { display: block; }
 
-    label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 5px; }
-    input, select, textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid #cbd5e1;
+    .btn-azul {
+      background: var(--azul);
+      color: var(--blanco);
+      border: none;
+      padding: 10px 16px;
       border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.93rem;
-      background: var(--blanco);
-    }
-    textarea { min-height: 85px; resize: vertical; }
-    .campo { margin-bottom: 14px; }
-
-    /* Botones táctiles con aclarado al seleccionar */
-    .botones-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      padding: 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      background: #f8fafc;
-    }
-    .hora-btn, .grupo-btn, .tv-btn {
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1px solid #94a3b8;
-      background: #e2e8f0;
-      color: #1e293b;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: all 0.12s ease;
-    }
-    .hora-btn:hover, .grupo-btn:hover, .tv-btn:hover {
-      background: #dbeafe;
-      border-color: #3b82f6;
-    }
-    .hora-btn.activo, .grupo-btn.activo, .tv-btn.seleccionada {
-      background: #f0f9ff;
-      color: #0f3557;
-      border: 2px solid #0284c7;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+      font-size: 0.94rem;
       font-weight: 700;
+      cursor: pointer;
     }
-    .tv-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      text-decoration: line-through;
+    .btn-azul:hover { background: var(--azul-oscuro); }
+
+    .btn-secundario {
+      background: #e2e8f0;
+      color: var(--texto);
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
     }
+    .btn-secundario:hover { background: #cbd5e1; }
+
+    .btn-enviar {
+      background: var(--verde);
+      color: var(--blanco);
+      border: none;
+      padding: 13px 22px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-enviar:hover { background: #236327; }
 
     .estado-msg {
-      margin-top: 12px;
-      padding: 10px 14px;
+      margin-top: 14px;
+      padding: 12px 14px;
       border-radius: 8px;
       display: none;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
     }
-    .estado-msg.ok { display: block; background: var(--verde-claro); color: var(--verde-lab); border: 1px solid #86efac; }
-    .estado-msg.err { display: block; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .estado-msg.ok {
+      display: block;
+      background: var(--verde-claro);
+      color: var(--verde);
+      border: 1px solid #86efac;
+    }
+    .estado-msg.err {
+      display: block;
+      background: var(--ambar-claro);
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
 
     .agenda-barra {
       display: flex;
@@ -388,7 +440,7 @@
   </nav>
 
   <main>
-    <!-- INICIO INSTITUCIONAL -->
+    <!-- PESTAÑA 1: INICIO INSTITUCIONAL -->
     <section id="vista-inicio" class="vista active">
       <div class="card">
         <h2>Presentación institucional</h2>
@@ -443,41 +495,42 @@
         </div>
 
         <div class="card">
-          <h2>Horas de apoyo y acceso rápido</h2>
+          <h2>Horas de apoyo y referencia</h2>
           <p><strong>Apoyo en Física:</strong> Jueves de 11:30 a 12:30.</p>
           <p><strong>Apoyo en Biología:</strong> Miércoles de 16:00 a 17:00.</p>
-          <p style="color: var(--suave); font-size: 0.9rem;">
+          <p style="color: var(--muted); font-size: 0.9rem;">
             Consulte los horarios ocupados en <strong>Agenda</strong> o solicite espacio, TV y materiales en <strong>Pedir Materiales</strong>.
           </p>
-          <button class="btn btn-verde" id="irPedirDesdeInicio" type="button">Ir a Pedir Materiales</button>
+          <button class="btn-enviar" id="irPedirDesdeInicio" type="button">Ir a Pedir Materiales</button>
         </div>
       </div>
     </section>
 
-    <!-- AGENDA PÚBLICA -->
+    <!-- PESTAÑA 2: AGENDA PÚBLICA -->
     <section id="vista-agenda" class="vista">
       <div class="card">
         <h2>Agenda del Laboratorio (Próximos 45 días)</h2>
-        <button class="btn" id="btnActualizarAgenda" type="button">Actualizar agenda</button>
+        <button class="btn-azul" id="btnActualizarAgenda" type="button">Actualizar agenda</button>
         <div id="contenedorAgenda" style="margin-top: 14px;">Cargando agenda...</div>
       </div>
     </section>
 
-    <!-- PEDIR MATERIALES -->
+    <!-- PESTAÑA 3: FORMULARIO TÁCTIL DE PEDIDOS -->
     <section id="vista-pedir" class="vista">
       <div class="card">
-        <h2>Solicitud de Espacio, TV y Materiales</h2>
+        <h2>Pedido de Materiales y Espacios</h2>
+
         <form id="formPedido">
           <div class="grid-2">
             <div class="campo">
-              <label for="modoDocente">Tipo de docente</label>
+              <label class="titulo-campo" for="modoDocente">Tipo de docente *</label>
               <select id="modoDocente">
                 <option value="registrado">Docente registrado (ACTIVO)</option>
                 <option value="nuevo">Docente nuevo / no figura en la lista</option>
               </select>
             </div>
             <div class="campo" id="bloqueDocenteRegistrado">
-              <label for="selectDocente">Docente registrado</label>
+              <label class="titulo-campo" for="selectDocente">Docente registrado *</label>
               <select id="selectDocente">
                 <option value="">Cargando docentes...</option>
               </select>
@@ -487,37 +540,37 @@
           <div id="bloqueDocenteNuevo" style="display: none;">
             <div class="grid-2">
               <div class="campo">
-                <label for="nombreNuevo">Apellido y Nombre *</label>
-                <input type="text" id="nombreNuevo" placeholder="Ej.: Pérez, Ana" />
+                <label class="titulo-campo" for="nombreNuevo">Nombre y apellido *</label>
+                <input type="text" id="nombreNuevo" placeholder="Ej.: Pérez, María" />
               </div>
               <div class="campo">
-                <label for="correoNuevo">Correo electrónico *</label>
-                <input type="email" id="correoNuevo" placeholder="docente@correo.com" />
+                <label class="titulo-campo" for="correoNuevo">Correo electrónico *</label>
+                <input type="email" id="correoNuevo" placeholder="docente@ejemplo.edu.uy" />
               </div>
               <div class="campo">
-                <label for="cedulaNuevo">Cédula</label>
-                <input type="text" id="cedulaNuevo" placeholder="Ej.: 4.123.456-7" />
+                <label class="titulo-campo" for="cedulaNuevo">Cédula de identidad</label>
+                <input type="text" id="cedulaNuevo" placeholder="Ej.: 4.567.890-1" />
               </div>
               <div class="campo">
-                <label for="telefonoNuevo">Teléfono</label>
-                <input type="text" id="telefonoNuevo" placeholder="Ej.: 099123456" />
+                <label class="titulo-campo" for="telefonoNuevo">Teléfono de contacto</label>
+                <input type="tel" id="telefonoNuevo" placeholder="Ej.: 099 123 456" />
               </div>
               <div class="campo">
-                <label for="asignaturaNuevo">Asignatura</label>
-                <input type="text" id="asignaturaNuevo" placeholder="Ej.: Física, Química, Biología" />
+                <label class="titulo-campo" for="asignaturaNuevo">Asignatura</label>
+                <input type="text" id="asignaturaNuevo" placeholder="Ej.: Ciencias, Física, Química, Biología" />
               </div>
             </div>
           </div>
 
           <div class="grid-2">
             <div class="campo">
-              <label for="fechaUso">Fecha a utilizar *</label>
+              <label class="titulo-campo" for="fechaUso">Fecha a utilizar *</label>
               <input type="date" id="fechaUso" required />
             </div>
             <div class="campo">
-              <label for="espacio">Espacio a utilizar *</label>
+              <label class="titulo-campo" for="espacio">Espacio a utilizar *</label>
               <select id="espacio" required>
-                <option value="">Seleccione un espacio...</option>
+                <option value="">Seleccioná un espacio...</option>
                 <option value="LABORATORIO DE FÍSICA Y QUÍMICA">LABORATORIO DE FÍSICA Y QUÍMICA</option>
                 <option value="LABORATORIO DE BIOLOGÍA">LABORATORIO DE BIOLOGÍA</option>
                 <option value="SALÓN DE CLASE (uso de la TV - Pasillo del Laboratorio)">SALÓN DE CLASE (uso de la TV - Pasillo del Laboratorio)</option>
@@ -527,79 +580,85 @@
           </div>
 
           <div class="campo">
-            <label>Hora de entrada *</label>
-            <div class="botones-grid" id="botonesHoraInicio">
-              <button type="button" class="hora-btn" data-hora="07:00">07:00</button>
-              <button type="button" class="hora-btn" data-hora="07:40">07:40</button>
-              <button type="button" class="hora-btn" data-hora="08:25">08:25</button>
-              <button type="button" class="hora-btn" data-hora="09:15">09:15</button>
-              <button type="button" class="hora-btn" data-hora="10:05">10:05</button>
-              <button type="button" class="hora-btn" data-hora="10:50">10:50</button>
-              <button type="button" class="hora-btn" data-hora="11:30">11:30</button>
-              <button type="button" class="hora-btn" data-hora="12:10">12:10</button>
-              <button type="button" class="hora-btn" data-hora="12:50">12:50</button>
-              <button type="button" class="hora-btn" data-hora="13:20">13:20</button>
-              <button type="button" class="hora-btn" data-hora="14:05">14:05</button>
-              <button type="button" class="hora-btn" data-hora="14:55">14:55</button>
-              <button type="button" class="hora-btn" data-hora="15:45">15:45</button>
-              <button type="button" class="hora-btn" data-hora="16:30">16:30</button>
-              <button type="button" class="hora-btn" data-hora="17:15">17:15</button>
+            <label class="titulo-campo">Hora de entrada *</label>
+            <div class="chips-wrap" id="botonesHoraInicio">
+              <button type="button" class="chip" data-hora="07:00">07:00</button>
+              <button type="button" class="chip" data-hora="07:40">07:40</button>
+              <button type="button" class="chip" data-hora="08:25">08:25</button>
+              <button type="button" class="chip" data-hora="09:15">09:15</button>
+              <button type="button" class="chip" data-hora="10:05">10:05</button>
+              <button type="button" class="chip" data-hora="10:50">10:50</button>
+              <button type="button" class="chip" data-hora="11:30">11:30</button>
+              <button type="button" class="chip" data-hora="12:10">12:10</button>
+              <button type="button" class="chip" data-hora="12:50">12:50</button>
+              <button type="button" class="chip" data-hora="13:20">13:20</button>
+              <button type="button" class="chip" data-hora="14:05">14:05</button>
+              <button type="button" class="chip" data-hora="14:55">14:55</button>
+              <button type="button" class="chip" data-hora="15:45">15:45</button>
+              <button type="button" class="chip" data-hora="16:30">16:30</button>
+              <button type="button" class="chip" data-hora="17:15">17:15</button>
             </div>
+            <div class="aclaracion-campo" id="aclaracionInicio">Seleccioná una hora de entrada.</div>
             <input type="hidden" id="horaInicio" required />
           </div>
 
           <div class="campo">
-            <label>Hora de salida *</label>
-            <div class="botones-grid" id="botonesHoraFin">
-              <button type="button" class="hora-btn" data-hora="07:40">07:40</button>
-              <button type="button" class="hora-btn" data-hora="08:25">08:25</button>
-              <button type="button" class="hora-btn" data-hora="09:15">09:15</button>
-              <button type="button" class="hora-btn" data-hora="10:05">10:05</button>
-              <button type="button" class="hora-btn" data-hora="10:50">10:50</button>
-              <button type="button" class="hora-btn" data-hora="11:30">11:30</button>
-              <button type="button" class="hora-btn" data-hora="12:10">12:10</button>
-              <button type="button" class="hora-btn" data-hora="12:50">12:50</button>
-              <button type="button" class="hora-btn" data-hora="13:20">13:20</button>
-              <button type="button" class="hora-btn" data-hora="14:05">14:05</button>
-              <button type="button" class="hora-btn" data-hora="14:55">14:55</button>
-              <button type="button" class="hora-btn" data-hora="15:45">15:45</button>
-              <button type="button" class="hora-btn" data-hora="16:30">16:30</button>
-              <button type="button" class="hora-btn" data-hora="17:15">17:15</button>
-              <button type="button" class="hora-btn" data-hora="18:05">18:05</button>
+            <label class="titulo-campo">Hora de salida *</label>
+            <div class="chips-wrap" id="botonesHoraFin">
+              <button type="button" class="chip" data-hora="07:40">07:40</button>
+              <button type="button" class="chip" data-hora="08:25">08:25</button>
+              <button type="button" class="chip" data-hora="09:15">09:15</button>
+              <button type="button" class="chip" data-hora="10:05">10:05</button>
+              <button type="button" class="chip" data-hora="10:50">10:50</button>
+              <button type="button" class="chip" data-hora="11:30">11:30</button>
+              <button type="button" class="chip" data-hora="12:10">12:10</button>
+              <button type="button" class="chip" data-hora="12:50">12:50</button>
+              <button type="button" class="chip" data-hora="13:20">13:20</button>
+              <button type="button" class="chip" data-hora="14:05">14:05</button>
+              <button type="button" class="chip" data-hora="14:55">14:55</button>
+              <button type="button" class="chip" data-hora="15:45">15:45</button>
+              <button type="button" class="chip" data-hora="16:30">16:30</button>
+              <button type="button" class="chip" data-hora="17:15">17:15</button>
+              <button type="button" class="chip" data-hora="18:05">18:05</button>
             </div>
+            <div class="aclaracion-campo" id="aclaracionFin">Seleccioná una hora de salida.</div>
             <input type="hidden" id="horaFin" required />
           </div>
 
           <div class="campo">
-            <label>Grupos (presione uno o varios)</label>
-            <div class="botones-grid" id="botonesGrupos">
-              <button type="button" class="grupo-btn" data-grupo="1° EMS 1">1° EMS 1</button>
-              <button type="button" class="grupo-btn" data-grupo="1° EMS 2">1° EMS 2</button>
-              <button type="button" class="grupo-btn" data-grupo="7°1">7°1</button>
-              <button type="button" class="grupo-btn" data-grupo="7°2">7°2</button>
-              <button type="button" class="grupo-btn" data-grupo="7°3">7°3</button>
-              <button type="button" class="grupo-btn" data-grupo="7°4">7°4</button>
-              <button type="button" class="grupo-btn" data-grupo="7°5">7°5</button>
-              <button type="button" class="grupo-btn" data-grupo="7°6">7°6</button>
-              <button type="button" class="grupo-btn" data-grupo="7°7">7°7</button>
-              <button type="button" class="grupo-btn" data-grupo="7°8">7°8</button>
-              <button type="button" class="grupo-btn" data-grupo="7°9">7°9</button>
-              <button type="button" class="grupo-btn" data-grupo="8°1">8°1</button>
-              <button type="button" class="grupo-btn" data-grupo="8°2">8°2</button>
-              <button type="button" class="grupo-btn" data-grupo="8°3">8°3</button>
-              <button type="button" class="grupo-btn" data-grupo="8°4">8°4</button>
-              <button type="button" class="grupo-btn" data-grupo="8°5">8°5</button>
-              <button type="button" class="grupo-btn" data-grupo="8°6">8°6</button>
-              <button type="button" class="grupo-btn" data-grupo="8°7">8°7</button>
-              <button type="button" class="grupo-btn" data-grupo="9°1">9°1</button>
-              <button type="button" class="grupo-btn" data-grupo="9°2">9°2</button>
-              <button type="button" class="grupo-btn" data-grupo="9°3">9°3</button>
-              <button type="button" class="grupo-btn" data-grupo="9°4">9°4</button>
-              <button type="button" class="grupo-btn" data-grupo="9°5">9°5</button>
-              <button type="button" class="grupo-btn" data-grupo="9°6">9°6</button>
-              <button type="button" class="grupo-btn" data-grupo="9°7">9°7</button>
-              <button type="button" class="grupo-btn" data-grupo="ESCUELA">ESCUELA</button>
+            <label class="titulo-campo">Grupos (podés tocar uno o varios)</label>
+            <div class="chips-wrap" id="botonesGrupos">
+              <button type="button" class="chip" data-grupo="1° EMS 1">1° EMS 1</button>
+              <button type="button" class="chip" data-grupo="1° EMS 2">1° EMS 2</button>
+              <button type="button" class="chip" data-grupo="7°1">7°1</button>
+              <button type="button" class="chip" data-grupo="7°2">7°2</button>
+              <button type="button" class="chip" data-grupo="7°3">7°3</button>
+              <button type="button" class="chip" data-grupo="7°4">7°4</button>
+              <button type="button" class="chip" data-grupo="7°5">7°5</button>
+              <button type="button" class="chip" data-grupo="7°6">7°6</button>
+              <button type="button" class="chip" data-grupo="7°7">7°7</button>
+              <button type="button" class="chip" data-grupo="7°8">7°8</button>
+              <button type="button" class="chip" data-grupo="7°9">7°9</button>
+              <button type="button" class="chip" data-grupo="8°1">8°1</button>
+              <button type="button" class="chip" data-grupo="8°2">8°2</button>
+              <button type="button" class="chip" data-grupo="8°3">8°3</button>
+              <button type="button" class="chip" data-grupo="8°4">8°4</button>
+              <button type="button" class="chip" data-grupo="8°5">8°5</button>
+              <button type="button" class="chip" data-grupo="8°6">8°6</button>
+              <button type="button" class="chip" data-grupo="8°7">8°7</button>
+              <button type="button" class="chip" data-grupo="9°1">9°1</button>
+              <button type="button" class="chip" data-grupo="9°2">9°2</button>
+              <button type="button" class="chip" data-grupo="9°3">9°3</button>
+              <button type="button" class="chip" data-grupo="9°4">9°4</button>
+              <button type="button" class="chip" data-grupo="9°5">9°5</button>
+              <button type="button" class="chip" data-grupo="9°6">9°6</button>
+              <button type="button" class="chip" data-grupo="9°7">9°7</button>
+              <button type="button" class="chip" id="btnGrupoOtro" data-grupo="OTRO">OTRO</button>
             </div>
+            <div id="campoGrupoOtro" style="display: none; margin-top: 10px;">
+              <input type="text" id="grupoExterno" placeholder="Especificá grupo, escuela invitada o institución..." />
+            </div>
+            <div class="aclaracion-campo" id="aclaracionGrupos">Ningún grupo seleccionado aún.</div>
           </div>
 
           <div id="aviso48Horas" class="aviso-plazo">
@@ -607,48 +666,51 @@
           </div>
 
           <div class="campo">
-            <label>TV disponible (opcional)</label>
-            <div class="botones-grid">
-              <button type="button" class="tv-btn" id="btnTv1" data-tv="TV 1">TV 1</button>
-              <button type="button" class="tv-btn" id="btnTv2" data-tv="TV 2">TV 2</button>
-              <button type="button" class="tv-btn" id="btnTvNinguna" data-tv="">Sin TV</button>
+            <label class="titulo-campo">Uso de TV del pasillo (opcional)</label>
+            <div class="chips-wrap">
+              <button type="button" class="chip tv-btn" id="btnTv1" data-tv="TV 1">TV 1</button>
+              <button type="button" class="chip tv-btn" id="btnTv2" data-tv="TV 2">TV 2</button>
+              <button type="button" class="chip tv-btn" id="btnTvNinguna" data-tv="">Sin TV</button>
             </div>
-            <small id="estadoTv" style="color: var(--suave); display: block; margin-top: 4px;">Seleccione fecha y horario para verificar disponibilidad de TV.</small>
+            <div class="aclaracion-campo" id="estadoTv">Seleccioná fecha y horario para verificar disponibilidad de TV 1 y TV 2.</div>
+            <div style="font-size: 0.88rem; margin-top: 4px;">
+              <strong>Aclaración: el uso de TV 1 y TV 2 corresponde únicamente a los salones linderos al pasillo del laboratorio.</strong>
+            </div>
           </div>
 
           <div class="campo">
-            <label for="materiales">Lista de materiales (especifique cantidades)</label>
-            <textarea id="materiales" placeholder="Detalle materiales, reactivos o equipos necesarios..."></textarea>
+            <label class="titulo-campo" for="materiales">Lista de materiales (especificá cantidades)</label>
+            <textarea id="materiales" placeholder="Ej.: 2 balanzas digitales, 4 vasos de bohemia de 250 mL..."></textarea>
           </div>
 
-          <button type="submit" class="btn btn-verde" id="btnEnviarPedido">Enviar y agendar pedido</button>
+          <button class="btn-enviar" id="btnEnviarPedido" type="submit">Enviar y agendar pedido</button>
           <div id="mensajeEnvio" class="estado-msg"></div>
         </form>
       </div>
     </section>
 
-    <!-- VISTA AYUDANTE (MISMA ESTÉTICA QUE AGENDA DE PROFES + MAYOR INFO + AGREGAR PEDIDO) -->
+    <!-- VISTA AYUDANTE (IDÉNTICA A AGENDA DE PROFES + MAYOR INFO + AGREGAR PEDIDO) -->
     <section id="vista-ayudante" class="vista">
       <div class="card">
         <h2>Agenda del Laboratorio — Vista Ayudante</h2>
 
         <div id="bloqueLoginAyudante" class="grid-2" style="align-items: end; margin-bottom: 12px;">
           <div class="campo" style="margin-bottom: 0;">
-            <label for="claveAyudante">Clave de acceso de ayudante</label>
+            <label class="titulo-campo" for="claveAyudante">Clave de acceso de ayudante</label>
             <input type="password" id="claveAyudante" placeholder="Ingrese su clave" />
           </div>
           <div>
-            <button type="button" class="btn" id="btnCargarAyudante">Ingresar a Vista Ayudante</button>
+            <button type="button" class="btn-azul" id="btnCargarAyudante">Ingresar a Vista Ayudante</button>
           </div>
         </div>
 
         <div id="panelAyudanteContenido" style="display: none;">
           <div class="agenda-barra">
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <button type="button" class="btn" id="btnRefrescarAyudante">Actualizar agenda</button>
-              <button type="button" class="btn btn-verde" id="btnIrPedirDesdeAyudante">+ Agregar pedido</button>
+              <button type="button" class="btn-azul" id="btnRefrescarAyudante">Actualizar agenda</button>
+              <button type="button" class="btn-enviar" id="btnIrPedirDesdeAyudante">+ Agregar pedido</button>
             </div>
-            <button type="button" class="btn btn-secundario" id="btnCerrarSesionAyudante">Bloquear vista</button>
+            <button type="button" class="btn-secundario" id="btnCerrarSesionAyudante">Bloquear vista</button>
           </div>
 
           <div id="contenedorAgendaAyudante">Cargando agenda de ayudante...</div>
@@ -732,40 +794,69 @@
       aviso.classList.toggle("visible", diffHoras < 48);
     }
 
-    /* Botones de Hora de entrada y Hora de salida */
-    function configurarSelectorHora(contenedorId, inputId, alCambiar) {
+    /* Botones azules de Hora de entrada y Hora de salida con aclaración */
+    function configurarSelectorHora(contenedorId, inputId, aclaracionId, etiquetaTexto, alCambiar) {
       const contenedor = document.getElementById(contenedorId);
       const inputHidden = document.getElementById(inputId);
-      contenedor.querySelectorAll(".hora-btn").forEach(btn => {
+      const aclaracion = document.getElementById(aclaracionId);
+      contenedor.querySelectorAll(".chip").forEach(btn => {
         btn.addEventListener("click", () => {
-          const yaActivo = btn.classList.contains("activo");
-          contenedor.querySelectorAll(".hora-btn").forEach(b => b.classList.remove("activo"));
+          const yaActivo = btn.classList.contains("seleccionado");
+          contenedor.querySelectorAll(".chip").forEach(b => b.classList.remove("seleccionado"));
           if (yaActivo) {
             inputHidden.value = "";
+            aclaracion.textContent = `Seleccioná una ${etiquetaTexto}.`;
           } else {
-            btn.classList.add("activo");
+            btn.classList.add("seleccionado");
             inputHidden.value = btn.dataset.hora;
+            aclaracion.textContent = `${etiquetaTexto.charAt(0).toUpperCase() + etiquetaTexto.slice(1)} seleccionada: ${btn.dataset.hora} hs.`;
           }
           if (typeof alCambiar === "function") alCambiar();
         });
       });
     }
 
-    configurarSelectorHora("botonesHoraInicio", "horaInicio", () => {
+    configurarSelectorHora("botonesHoraInicio", "horaInicio", "aclaracionInicio", "hora de entrada", () => {
       verificarAviso48Horas();
       consultarDisponibilidadTV();
     });
 
-    configurarSelectorHora("botonesHoraFin", "horaFin", () => {
+    configurarSelectorHora("botonesHoraFin", "horaFin", "aclaracionFin", "hora de salida", () => {
       consultarDisponibilidadTV();
     });
 
-    /* Botones de Grupos (selección múltiple) */
-    document.querySelectorAll("#botonesGrupos .grupo-btn").forEach(btn => {
+    /* Botones azules de Grupos + botón OTRO con campo de texto y aclaración */
+    function actualizarAclaracionGrupos() {
+      const seleccionados = Array.from(document.querySelectorAll("#botonesGrupos .chip.seleccionado"))
+        .map(b => b.dataset.grupo)
+        .filter(g => g !== "OTRO");
+      const otroActivo = document.getElementById("btnGrupoOtro").classList.contains("seleccionado");
+      const textoOtro = document.getElementById("grupoExterno").value.trim();
+
+      if (otroActivo && textoOtro) {
+        seleccionados.push(textoOtro);
+      } else if (otroActivo) {
+        seleccionados.push("OTRO (completá el detalle arriba)");
+      }
+
+      document.getElementById("aclaracionGrupos").textContent = seleccionados.length
+        ? `Grupos seleccionados: ${seleccionados.join(", ")}.`
+        : "Ningún grupo seleccionado aún.";
+    }
+
+    document.querySelectorAll("#botonesGrupos .chip").forEach(btn => {
       btn.addEventListener("click", () => {
-        btn.classList.toggle("activo");
+        btn.classList.toggle("seleccionado");
+        if (btn.id === "btnGrupoOtro") {
+          const activo = btn.classList.contains("seleccionado");
+          document.getElementById("campoGrupoOtro").style.display = activo ? "block" : "none";
+          if (!activo) document.getElementById("grupoExterno").value = "";
+        }
+        actualizarAclaracionGrupos();
       });
     });
+
+    document.getElementById("grupoExterno").addEventListener("input", actualizarAclaracionGrupos);
 
     document.getElementById("fechaUso").addEventListener("change", () => {
       verificarAviso48Horas();
@@ -796,11 +887,16 @@
       document.getElementById("bloqueDocenteNuevo").style.display = esNuevo ? "block" : "none";
     });
 
+    /* Botones TV 1 / TV 2 con aclaración al seleccionar */
     document.querySelectorAll(".tv-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         if (btn.disabled) return;
         tvSeleccionada = btn.dataset.tv || "";
         document.querySelectorAll(".tv-btn").forEach(b => b.classList.toggle("seleccionada", b === btn));
+        const estadoTv = document.getElementById("estadoTv");
+        estadoTv.textContent = tvSeleccionada
+          ? `Seleccionado: ${tvSeleccionada} (recordá que aplica solo a salones linderos al pasillo del laboratorio).`
+          : "Seleccionado: Sin TV.";
       });
     });
 
@@ -813,10 +909,12 @@
       const btn2 = document.getElementById("btnTv2");
 
       btn1.disabled = false;
+      btn1.textContent = "TV 1";
       btn2.disabled = false;
+      btn2.textContent = "TV 2";
 
       if (!fecha || !inicio || !fin || fin <= inicio) {
-        estadoTv.textContent = "Seleccione fecha y horario para verificar disponibilidad de TV.";
+        estadoTv.textContent = "Seleccioná fecha y horario para verificar disponibilidad de TV 1 y TV 2.";
         return;
       }
 
@@ -828,15 +926,17 @@
 
         if (ocupadas.includes("TV 1")) {
           btn1.disabled = true;
-          if (tvSeleccionada === "TV 1") { tvSeleccionada = ""; btn1.classList.remove("seleccionada"); }
+          btn1.textContent = "TV 1 (No disponible)";
+          if (tvSeleccionada === "TV 1") { tvSeleccionada = ""; btn1.classList.remove("seleccionado"); }
         }
         if (ocupadas.includes("TV 2")) {
           btn2.disabled = true;
-          if (tvSeleccionada === "TV 2") { tvSeleccionada = ""; btn2.classList.remove("seleccionada"); }
+          btn2.textContent = "TV 2 (No disponible)";
+          if (tvSeleccionada === "TV 2") { tvSeleccionada = ""; btn2.classList.remove("seleccionado"); }
         }
 
         estadoTv.textContent = ocupadas.length
-          ? `Ocupadas en ese horario: ${ocupadas.join(", ")}.`
+          ? `No disponible en ese horario: ${ocupadas.join(", ")}.`
           : "TV 1 y TV 2 disponibles en ese horario.";
       } catch (e) {
         estadoTv.textContent = "No se pudo verificar disponibilidad de TV.";
@@ -891,7 +991,7 @@
       const horaFin = document.getElementById("horaFin").value;
       if (!horaInicio || !horaFin) {
         msg.className = "estado-msg err";
-        msg.textContent = "Seleccione la hora de entrada y la hora de salida.";
+        msg.textContent = "Seleccioná la hora de entrada y la hora de salida.";
         msg.style.display = "block";
         return;
       }
@@ -916,9 +1016,11 @@
         asignatura = document.getElementById("asignaturaNuevo").value.trim();
       }
 
-      const gruposMarcados = Array.from(document.querySelectorAll("#botonesGrupos .grupo-btn.activo"))
+      const gruposArr = Array.from(document.querySelectorAll("#botonesGrupos .chip.seleccionado"))
         .map(b => b.dataset.grupo)
-        .join(", ");
+        .filter(g => g !== "OTRO");
+      const ext = document.getElementById("grupoExterno").value.trim();
+      if (ext) gruposArr.push(ext);
 
       const payload = {
         modoDocente,
@@ -930,7 +1032,7 @@
         fechaUso: document.getElementById("fechaUso").value,
         horaInicio,
         horaFin,
-        grupos: gruposMarcados,
+        grupos: gruposArr.join(", "),
         espacio: document.getElementById("espacio").value,
         tvElegida: tvSeleccionada,
         materiales: document.getElementById("materiales").value.trim()
@@ -952,9 +1054,11 @@
           document.getElementById("formPedido").reset();
           document.getElementById("horaInicio").value = "";
           document.getElementById("horaFin").value = "";
-          document.querySelectorAll(".hora-btn, .grupo-btn, .tv-btn").forEach(b => {
-            b.classList.remove("activo", "seleccionada");
-          });
+          document.querySelectorAll(".chip").forEach(b => b.classList.remove("seleccionado"));
+          document.getElementById("campoGrupoOtro").style.display = "none";
+          document.getElementById("aclaracionInicio").textContent = "Seleccioná una hora de entrada.";
+          document.getElementById("aclaracionFin").textContent = "Seleccioná una hora de salida.";
+          document.getElementById("aclaracionGrupos").textContent = "Ningún grupo seleccionado aún.";
           tvSeleccionada = "";
           document.getElementById("aviso48Horas").classList.remove("visible");
           if (claveAyudanteGuardada) cargarPedidosAyudante(claveAyudanteGuardada);
@@ -973,7 +1077,7 @@
       }
     });
 
-    /* VISTA AYUDANTE (MISMA ESTÉTICA DE TARJETAS QUE AGENDA DE PROFES + MAYOR INFORMACIÓN) */
+    /* VISTA AYUDANTE (IDÉNTICA A AGENDA DE PROFES + MAYOR INFO + AGREGAR PEDIDO) */
     async function cargarPedidosAyudante(clave) {
       const msg = document.getElementById("mensajeAyudante");
       const contenedor = document.getElementById("contenedorAgendaAyudante");
@@ -1071,5 +1175,3 @@
   </script>
 </body>
 </html>
-
-Analizando
