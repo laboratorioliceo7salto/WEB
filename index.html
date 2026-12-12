@@ -229,6 +229,25 @@
     textarea { min-height: 85px; resize: vertical; }
     .campo { margin-bottom: 12px; }
 
+    .grupos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
+      gap: 6px;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+    .grupo-item {
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin: 0;
+      cursor: pointer;
+    }
+    .grupo-item input { width: auto; margin: 0; }
+
     .tv-box {
       display: flex;
       gap: 10px;
@@ -400,32 +419,91 @@
               <input type="date" id="fechaUso" required />
             </div>
             <div class="campo">
-              <label for="grupos">Grupos</label>
-              <input type="text" id="grupos" placeholder="Ej.: 7°1, 7°2" />
+              <label for="espacio">Espacio a utilizar *</label>
+              <select id="espacio" required>
+                <option value="">Seleccione un espacio...</option>
+                <option value="LABORATORIO DE FÍSICA Y QUÍMICA">LABORATORIO DE FÍSICA Y QUÍMICA</option>
+                <option value="LABORATORIO DE BIOLOGÍA">LABORATORIO DE BIOLOGÍA</option>
+                <option value="SALÓN DE CLASE (uso de la TV - Pasillo del Laboratorio)">SALÓN DE CLASE (uso de la TV - Pasillo del Laboratorio)</option>
+                <option value="SALÓN DE CLASE (con materiales de Laboratorio de Ciencias)">SALÓN DE CLASE (con materiales de Laboratorio de Ciencias)</option>
+              </select>
             </div>
             <div class="campo">
               <label for="horaInicio">Hora de inicio *</label>
-              <input type="time" id="horaInicio" required />
+              <select id="horaInicio" required>
+                <option value="">Seleccione inicio...</option>
+                <option value="07:00">07:00</option>
+                <option value="07:40">07:40</option>
+                <option value="08:25">08:25</option>
+                <option value="09:15">09:15</option>
+                <option value="10:05">10:05</option>
+                <option value="10:50">10:50</option>
+                <option value="11:30">11:30</option>
+                <option value="12:10">12:10</option>
+                <option value="12:50">12:50</option>
+                <option value="13:20">13:20</option>
+                <option value="14:05">14:05</option>
+                <option value="14:55">14:55</option>
+                <option value="15:45">15:45</option>
+                <option value="16:30">16:30</option>
+                <option value="17:15">17:15</option>
+              </select>
             </div>
             <div class="campo">
               <label for="horaFin">Hora final *</label>
-              <input type="time" id="horaFin" required />
+              <select id="horaFin" required>
+                <option value="">Seleccione fin...</option>
+                <option value="07:40">07:40</option>
+                <option value="08:25">08:25</option>
+                <option value="09:15">09:15</option>
+                <option value="10:05">10:05</option>
+                <option value="10:50">10:50</option>
+                <option value="11:30">11:30</option>
+                <option value="12:10">12:10</option>
+                <option value="12:50">12:50</option>
+                <option value="13:20">13:20</option>
+                <option value="14:05">14:05</option>
+                <option value="14:55">14:55</option>
+                <option value="15:45">15:45</option>
+                <option value="16:30">16:30</option>
+                <option value="17:15">17:15</option>
+                <option value="18:05">18:05</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label>Grupos (marque uno o varios)</label>
+            <div class="grupos-grid" id="contenedorGrupos">
+              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="7°1"> 7°1</label>
+              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="7°2"> 7°2</label>
+              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="7°3"> 7°3</label>
+              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="7°4"> 7°4</label>
+              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="7°5"> 7°5</label>
+              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="7°6"> 7°6</label>
+              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="7°7"> 7°7</label>
+              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="7°8"> 7°8</label>
+              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="7°9"> 7°9</label>
+              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="8°1"> 8°1</label>
+              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="8°2"> 8°2</label>
+              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="8°3"> 8°3</label>
+              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="8°4"> 8°4</label>
+              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="8°5"> 8°5</label>
+              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="8°6"> 8°6</label>
+              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="8°7"> 8°7</label>
+              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="9°1"> 9°1</label>
+              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="9°2"> 9°2</label>
+              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="9°3"> 9°3</label>
+              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="9°4"> 9°4</label>
+              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="9°5"> 9°5</label>
+              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="9°6"> 9°6</label>
+              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="9°7"> 9°7</label>
+              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="ESCUELA"> ESCUELA</label>
             </div>
           </div>
 
           <div id="aviso48Horas" class="aviso-plazo">
             <strong>Aviso de plazo (&lt; 48 horas):</strong> Este pedido tiene menos de 48 horas de antelación. Se registrará como <strong>PENDIENTE (FUERA DE PLAZO)</strong> y su ejecución no está asegurada hasta coordinar personalmente con el ayudante.
-          </div>
-
-          <div class="campo">
-            <label for="espacio">Espacio a utilizar *</label>
-            <select id="espacio" required>
-              <option value="">Seleccione un espacio...</option>
-              <option value="LABORATORIO DE FÍSICA Y QUÍMICA">LABORATORIO DE FÍSICA Y QUÍMICA</option>
-              <option value="LABORATORIO DE BIOLOGÍA">LABORATORIO DE BIOLOGÍA</option>
-              <option value="SALÓN DE CLASE (uso de la TV - Pasillo del Laboratorio)">SALÓN DE CLASE (uso de la TV - Pasillo del Laboratorio)</option>
-              <option value="SALÓN DE CLASE (con materiales de Laboratorio de Ciencias)">SALÓN DE CLASE (con materiales de Laboratorio de Ciencias)</option>
-            </select>
           </div>
 
           <div class="campo">
@@ -458,7 +536,7 @@
         <div id="bloqueLoginAyudante" class="grid-2" style="align-items: end; margin-bottom: 12px;">
           <div class="campo" style="margin-bottom: 0;">
             <label for="claveAyudante">Clave de acceso de ayudante</label>
-            <input type="password" id="claveAyudante" placeholder="Ingrese la clave" />
+            <input type="password" id="claveAyudante" placeholder="Ingrese su clave" />
           </div>
           <div>
             <button type="button" class="btn" id="btnCargarAyudante">Ver pedidos de ayudante</button>
@@ -517,6 +595,7 @@
 
     document.getElementById("irPedirDesdeInicio").addEventListener("click", () => cambiarPestana("pedir"));
     document.getElementById("btnIrPedirDesdeAyudante").addEventListener("click", () => cambiarPestana("pedir"));
+    document.getElementById("btnActualizarAgenda").addEventListener("click", cargarAgenda);
 
     document.getElementById("btnAbrirAyudante").addEventListener("click", () => {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -699,6 +778,10 @@
         asignatura = document.getElementById("asignaturaNuevo").value.trim();
       }
 
+      const gruposMarcados = Array.from(document.querySelectorAll('input[name="grupoChk"]:checked'))
+        .map(c => c.value)
+        .join(", ");
+
       const payload = {
         modoDocente,
         nombreCompleto,
@@ -709,7 +792,7 @@
         fechaUso: document.getElementById("fechaUso").value,
         horaInicio: document.getElementById("horaInicio").value,
         horaFin: document.getElementById("horaFin").value,
-        grupos: document.getElementById("grupos").value.trim(),
+        grupos: gruposMarcados,
         espacio: document.getElementById("espacio").value,
         tvElegida: tvSeleccionada,
         materiales: document.getElementById("materiales").value.trim()
@@ -807,7 +890,7 @@
       if (!clave) {
         const msg = document.getElementById("mensajeAyudante");
         msg.className = "estado-msg err";
-        msg.textContent = "Ingrese la clave de ayudante.";
+        msg.textContent = "Ingrese su clave de ayudante.";
         msg.style.display = "block";
         return;
       }
