@@ -227,45 +227,40 @@
       background: var(--blanco);
     }
     textarea { min-height: 85px; resize: vertical; }
-    .campo { margin-bottom: 12px; }
+    .campo { margin-bottom: 14px; }
 
-    .grupos-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
-      gap: 6px;
+    /* Botones de hora (entrada y salida) */
+    .botones-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
       padding: 10px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       background: #f8fafc;
     }
-    .grupo-item {
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      margin: 0;
-      cursor: pointer;
-    }
-    .grupo-item input { width: auto; margin: 0; }
-
-    .tv-box {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 6px;
-    }
-    .tv-btn {
-      padding: 7px 14px;
+    .hora-btn, .grupo-btn, .tv-btn {
+      padding: 7px 12px;
       border-radius: 8px;
       border: 1px solid #94a3b8;
-      background: #f8fafc;
+      background: #e2e8f0;
+      color: #1e293b;
       font-weight: 600;
+      font-size: 0.88rem;
       cursor: pointer;
+      transition: all 0.12s ease;
     }
-    .tv-btn.seleccionada {
-      background: var(--azul-medio);
-      color: var(--blanco);
-      border-color: var(--azul-oscuro);
+    .hora-btn:hover, .grupo-btn:hover, .tv-btn:hover {
+      background: #dbeafe;
+      border-color: #3b82f6;
+    }
+    /* Al presionar el botón queda más clarito y resaltado */
+    .hora-btn.activo, .grupo-btn.activo, .tv-btn.seleccionada {
+      background: #f0f9ff;
+      color: #0f3557;
+      border: 2px solid #0284c7;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+      font-weight: 700;
     }
     .tv-btn:disabled {
       opacity: 0.45;
@@ -428,77 +423,79 @@
                 <option value="SALÓN DE CLASE (con materiales de Laboratorio de Ciencias)">SALÓN DE CLASE (con materiales de Laboratorio de Ciencias)</option>
               </select>
             </div>
-            <div class="campo">
-              <label for="horaInicio">Hora de inicio *</label>
-              <select id="horaInicio" required>
-                <option value="">Seleccione inicio...</option>
-                <option value="07:00">07:00</option>
-                <option value="07:40">07:40</option>
-                <option value="08:25">08:25</option>
-                <option value="09:15">09:15</option>
-                <option value="10:05">10:05</option>
-                <option value="10:50">10:50</option>
-                <option value="11:30">11:30</option>
-                <option value="12:10">12:10</option>
-                <option value="12:50">12:50</option>
-                <option value="13:20">13:20</option>
-                <option value="14:05">14:05</option>
-                <option value="14:55">14:55</option>
-                <option value="15:45">15:45</option>
-                <option value="16:30">16:30</option>
-                <option value="17:15">17:15</option>
-              </select>
-            </div>
-            <div class="campo">
-              <label for="horaFin">Hora final *</label>
-              <select id="horaFin" required>
-                <option value="">Seleccione fin...</option>
-                <option value="07:40">07:40</option>
-                <option value="08:25">08:25</option>
-                <option value="09:15">09:15</option>
-                <option value="10:05">10:05</option>
-                <option value="10:50">10:50</option>
-                <option value="11:30">11:30</option>
-                <option value="12:10">12:10</option>
-                <option value="12:50">12:50</option>
-                <option value="13:20">13:20</option>
-                <option value="14:05">14:05</option>
-                <option value="14:55">14:55</option>
-                <option value="15:45">15:45</option>
-                <option value="16:30">16:30</option>
-                <option value="17:15">17:15</option>
-                <option value="18:05">18:05</option>
-              </select>
-            </div>
           </div>
 
           <div class="campo">
-            <label>Grupos (marque uno o varios)</label>
-            <div class="grupos-grid" id="contenedorGrupos">
-              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="7°1"> 7°1</label>
-              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="7°2"> 7°2</label>
-              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="7°3"> 7°3</label>
-              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="7°4"> 7°4</label>
-              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="7°5"> 7°5</label>
-              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="7°6"> 7°6</label>
-              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="7°7"> 7°7</label>
-              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="7°8"> 7°8</label>
-              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="7°9"> 7°9</label>
-              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="8°1"> 8°1</label>
-              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="8°2"> 8°2</label>
-              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="8°3"> 8°3</label>
-              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="8°4"> 8°4</label>
-              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="8°5"> 8°5</label>
-              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="8°6"> 8°6</label>
-              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="8°7"> 8°7</label>
-              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="9°1"> 9°1</label>
-              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="9°2"> 9°2</label>
-              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="9°3"> 9°3</label>
-              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="9°4"> 9°4</label>
-              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="9°5"> 9°5</label>
-              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="9°6"> 9°6</label>
-              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="9°7"> 9°7</label>
-              <label class="grupo-item"><input type="checkbox" name="grupoChk" value="ESCUELA"> ESCUELA</label>
+            <label>Hora de entrada *</label>
+            <div class="botones-grid" id="botonesHoraInicio">
+              <button type="button" class="hora-btn" data-hora="07:00">07:00</button>
+              <button type="button" class="hora-btn" data-hora="07:40">07:40</button>
+              <button type="button" class="hora-btn" data-hora="08:25">08:25</button>
+              <button type="button" class="hora-btn" data-hora="09:15">09:15</button>
+              <button type="button" class="hora-btn" data-hora="10:05">10:05</button>
+              <button type="button" class="hora-btn" data-hora="10:50">10:50</button>
+              <button type="button" class="hora-btn" data-hora="11:30">11:30</button>
+              <button type="button" class="hora-btn" data-hora="12:10">12:10</button>
+              <button type="button" class="hora-btn" data-hora="12:50">12:50</button>
+              <button type="button" class="hora-btn" data-hora="13:20">13:20</button>
+              <button type="button" class="hora-btn" data-hora="14:05">14:05</button>
+              <button type="button" class="hora-btn" data-hora="14:55">14:55</button>
+              <button type="button" class="hora-btn" data-hora="15:45">15:45</button>
+              <button type="button" class="hora-btn" data-hora="16:30">16:30</button>
+              <button type="button" class="hora-btn" data-hora="17:15">17:15</button>
+            </div>
+            <input type="hidden" id="horaInicio" required />
+          </div>
+
+          <div class="campo">
+            <label>Hora de salida *</label>
+            <div class="botones-grid" id="botonesHoraFin">
+              <button type="button" class="hora-btn" data-hora="07:40">07:40</button>
+              <button type="button" class="hora-btn" data-hora="08:25">08:25</button>
+              <button type="button" class="hora-btn" data-hora="09:15">09:15</button>
+              <button type="button" class="hora-btn" data-hora="10:05">10:05</button>
+              <button type="button" class="hora-btn" data-hora="10:50">10:50</button>
+              <button type="button" class="hora-btn" data-hora="11:30">11:30</button>
+              <button type="button" class="hora-btn" data-hora="12:10">12:10</button>
+              <button type="button" class="hora-btn" data-hora="12:50">12:50</button>
+              <button type="button" class="hora-btn" data-hora="13:20">13:20</button>
+              <button type="button" class="hora-btn" data-hora="14:05">14:05</button>
+              <button type="button" class="hora-btn" data-hora="14:55">14:55</button>
+              <button type="button" class="hora-btn" data-hora="15:45">15:45</button>
+              <button type="button" class="hora-btn" data-hora="16:30">16:30</button>
+              <button type="button" class="hora-btn" data-hora="17:15">17:15</button>
+              <button type="button" class="hora-btn" data-hora="18:05">18:05</button>
+            </div>
+            <input type="hidden" id="horaFin" required />
+          </div>
+
+          <div class="campo">
+            <label>Grupos (presione uno o varios)</label>
+            <div class="botones-grid" id="botonesGrupos">
+              <button type="button" class="grupo-btn" data-grupo="7°1">7°1</button>
+              <button type="button" class="grupo-btn" data-grupo="7°2">7°2</button>
+              <button type="button" class="grupo-btn" data-grupo="7°3">7°3</button>
+              <button type="button" class="grupo-btn" data-grupo="7°4">7°4</button>
+              <button type="button" class="grupo-btn" data-grupo="7°5">7°5</button>
+              <button type="button" class="grupo-btn" data-grupo="7°6">7°6</button>
+              <button type="button" class="grupo-btn" data-grupo="7°7">7°7</button>
+              <button type="button" class="grupo-btn" data-grupo="7°8">7°8</button>
+              <button type="button" class="grupo-btn" data-grupo="7°9">7°9</button>
+              <button type="button" class="grupo-btn" data-grupo="8°1">8°1</button>
+              <button type="button" class="grupo-btn" data-grupo="8°2">8°2</button>
+              <button type="button" class="grupo-btn" data-grupo="8°3">8°3</button>
+              <button type="button" class="grupo-btn" data-grupo="8°4">8°4</button>
+              <button type="button" class="grupo-btn" data-grupo="8°5">8°5</button>
+              <button type="button" class="grupo-btn" data-grupo="8°6">8°6</button>
+              <button type="button" class="grupo-btn" data-grupo="8°7">8°7</button>
+              <button type="button" class="grupo-btn" data-grupo="9°1">9°1</button>
+              <button type="button" class="grupo-btn" data-grupo="9°2">9°2</button>
+              <button type="button" class="grupo-btn" data-grupo="9°3">9°3</button>
+              <button type="button" class="grupo-btn" data-grupo="9°4">9°4</button>
+              <button type="button" class="grupo-btn" data-grupo="9°5">9°5</button>
+              <button type="button" class="grupo-btn" data-grupo="9°6">9°6</button>
+              <button type="button" class="grupo-btn" data-grupo="9°7">9°7</button>
+              <button type="button" class="grupo-btn" data-grupo="ESCUELA">ESCUELA</button>
             </div>
           </div>
 
@@ -508,7 +505,7 @@
 
           <div class="campo">
             <label>TV disponible (opcional)</label>
-            <div class="tv-box">
+            <div class="botones-grid">
               <button type="button" class="tv-btn" id="btnTv1" data-tv="TV 1">TV 1</button>
               <button type="button" class="tv-btn" id="btnTv2" data-tv="TV 2">TV 2</button>
               <button type="button" class="tv-btn" id="btnTvNinguna" data-tv="">Sin TV</button>
@@ -631,15 +628,45 @@
       aviso.classList.toggle("visible", diffHoras < 48);
     }
 
+    /* Botones de Hora de entrada y Hora de salida */
+    function configurarSelectorHora(contenedorId, inputId, alCambiar) {
+      const contenedor = document.getElementById(contenedorId);
+      const inputHidden = document.getElementById(inputId);
+      contenedor.querySelectorAll(".hora-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const yaActivo = btn.classList.contains("activo");
+          contenedor.querySelectorAll(".hora-btn").forEach(b => b.classList.remove("activo"));
+          if (yaActivo) {
+            inputHidden.value = "";
+          } else {
+            btn.classList.add("activo");
+            inputHidden.value = btn.dataset.hora;
+          }
+          if (typeof alCambiar === "function") alCambiar();
+        });
+      });
+    }
+
+    configurarSelectorHora("botonesHoraInicio", "horaInicio", () => {
+      verificarAviso48Horas();
+      consultarDisponibilidadTV();
+    });
+
+    configurarSelectorHora("botonesHoraFin", "horaFin", () => {
+      consultarDisponibilidadTV();
+    });
+
+    /* Botones de Grupos (selección múltiple) */
+    document.querySelectorAll("#botonesGrupos .grupo-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        btn.classList.toggle("activo");
+      });
+    });
+
     document.getElementById("fechaUso").addEventListener("change", () => {
       verificarAviso48Horas();
       consultarDisponibilidadTV();
     });
-    document.getElementById("horaInicio").addEventListener("change", () => {
-      verificarAviso48Horas();
-      consultarDisponibilidadTV();
-    });
-    document.getElementById("horaFin").addEventListener("change", consultarDisponibilidadTV);
 
     async function cargarDocentes() {
       const select = document.getElementById("selectDocente");
@@ -729,7 +756,7 @@
 
         cont.innerHTML = eventos.map(ev => {
           const dt = new Date(`${ev.fechaISO}T12:00:00`);
-          const diaSemana = dt.getDay(); // 1=lun .. 5=vie
+          const diaSemana = dt.getDay();
           const claseDia = (diaSemana >= 1 && diaSemana <= 5) ? `dia-${diaSemana}` : "";
           const esHoy = ev.fechaISO === hoyISO;
           const esPendiente = String(ev.detalle || "").toUpperCase().includes("PENDIENTE");
@@ -758,6 +785,15 @@
       msg.className = "estado-msg";
       msg.style.display = "none";
 
+      const horaInicio = document.getElementById("horaInicio").value;
+      const horaFin = document.getElementById("horaFin").value;
+      if (!horaInicio || !horaFin) {
+        msg.className = "estado-msg err";
+        msg.textContent = "Seleccione la hora de entrada y la hora de salida.";
+        msg.style.display = "block";
+        return;
+      }
+
       const modoDocente = document.getElementById("modoDocente").value;
       let nombreCompleto = "";
       let correo = "";
@@ -778,8 +814,8 @@
         asignatura = document.getElementById("asignaturaNuevo").value.trim();
       }
 
-      const gruposMarcados = Array.from(document.querySelectorAll('input[name="grupoChk"]:checked'))
-        .map(c => c.value)
+      const gruposMarcados = Array.from(document.querySelectorAll("#botonesGrupos .grupo-btn.activo"))
+        .map(b => b.dataset.grupo)
         .join(", ");
 
       const payload = {
@@ -790,8 +826,8 @@
         telefono,
         asignatura,
         fechaUso: document.getElementById("fechaUso").value,
-        horaInicio: document.getElementById("horaInicio").value,
-        horaFin: document.getElementById("horaFin").value,
+        horaInicio,
+        horaFin,
         grupos: gruposMarcados,
         espacio: document.getElementById("espacio").value,
         tvElegida: tvSeleccionada,
@@ -812,8 +848,12 @@
           msg.textContent = data.mensaje || "Pedido registrado correctamente.";
           msg.style.display = "block";
           document.getElementById("formPedido").reset();
+          document.getElementById("horaInicio").value = "";
+          document.getElementById("horaFin").value = "";
+          document.querySelectorAll(".hora-btn, .grupo-btn, .tv-btn").forEach(b => {
+            b.classList.remove("activo", "seleccionada");
+          });
           tvSeleccionada = "";
-          document.querySelectorAll(".tv-btn").forEach(b => b.classList.remove("seleccionada"));
           document.getElementById("aviso48Horas").classList.remove("visible");
           if (claveAyudanteGuardada) cargarPedidosAyudante(claveAyudanteGuardada);
         } else {
