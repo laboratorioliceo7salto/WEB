@@ -252,6 +252,30 @@
       font-size: 0.9rem;
     }
 
+    .acciones-ayudante-card {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-confirmar-pedido {
+      background: var(--azul);
+      color: var(--blanco);
+      border: none;
+      padding: 7px 13px;
+      border-radius: 7px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-confirmar-pedido:hover { background: var(--azul-oscuro); }
+    .btn-confirmar-pedido:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
     .badge {
       display: inline-block;
       padding: 3px 9px;
@@ -312,7 +336,7 @@
       border-color: var(--azul-oscuro);
     }
     /* Al seleccionarse se aclara y resalta */
-    .chip.seleccionado {
+    .chip.seleccionado, .chip.seleccionada {
       background: #dbeafe;
       color: var(--azul-oscuro);
       border: 2px solid var(--azul);
@@ -689,7 +713,7 @@
       </div>
     </section>
 
-    <!-- VISTA AYUDANTE (IDÉNTICA A AGENDA DE PROFES + MAYOR INFO + AGREGAR PEDIDO) -->
+    <!-- VISTA AYUDANTE (IDÉNTICA A AGENDA DE PROFES + MAYOR INFO + AGREGAR PEDIDO + CONFIRMAR) -->
     <section id="vista-ayudante" class="vista">
       <div class="card">
         <h2>Agenda del Laboratorio — Vista Ayudante</h2>
@@ -794,7 +818,6 @@
       aviso.classList.toggle("visible", diffHoras < 48);
     }
 
-    /* Botones azules de Hora de entrada y Hora de salida con aclaración */
     function configurarSelectorHora(contenedorId, inputId, aclaracionId, etiquetaTexto, alCambiar) {
       const contenedor = document.getElementById(contenedorId);
       const inputHidden = document.getElementById(inputId);
@@ -825,7 +848,6 @@
       consultarDisponibilidadTV();
     });
 
-    /* Botones azules de Grupos + botón OTRO con campo de texto y aclaración */
     function actualizarAclaracionGrupos() {
       const seleccionados = Array.from(document.querySelectorAll("#botonesGrupos .chip.seleccionado"))
         .map(b => b.dataset.grupo)
@@ -887,7 +909,6 @@
       document.getElementById("bloqueDocenteNuevo").style.display = esNuevo ? "block" : "none";
     });
 
-    /* Botones TV 1 / TV 2 con aclaración al seleccionar */
     document.querySelectorAll(".tv-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         if (btn.disabled) return;
@@ -927,12 +948,12 @@
         if (ocupadas.includes("TV 1")) {
           btn1.disabled = true;
           btn1.textContent = "TV 1 (No disponible)";
-          if (tvSeleccionada === "TV 1") { tvSeleccionada = ""; btn1.classList.remove("seleccionado"); }
+          if (tvSeleccionada === "TV 1") { tvSeleccionada = ""; btn1.classList.remove("seleccionada"); }
         }
         if (ocupadas.includes("TV 2")) {
           btn2.disabled = true;
           btn2.textContent = "TV 2 (No disponible)";
-          if (tvSeleccionada === "TV 2") { tvSeleccionada = ""; btn2.classList.remove("seleccionado"); }
+          if (tvSeleccionada === "TV 2") { tvSeleccionada = ""; btn2.classList.remove("seleccionada"); }
         }
 
         estadoTv.textContent = ocupadas.length
@@ -1055,6 +1076,7 @@
           document.getElementById("horaInicio").value = "";
           document.getElementById("horaFin").value = "";
           document.querySelectorAll(".chip").forEach(b => b.classList.remove("seleccionado"));
+          document.querySelectorAll(".tv-btn").forEach(b => b.classList.remove("seleccionada"));
           document.getElementById("campoGrupoOtro").style.display = "none";
           document.getElementById("aclaracionInicio").textContent = "Seleccioná una hora de entrada.";
           document.getElementById("aclaracionFin").textContent = "Seleccioná una hora de salida.";
@@ -1077,7 +1099,59 @@
       }
     });
 
-    /* VISTA AYUDANTE (IDÉNTICA A AGENDA DE PROFES + MAYOR INFO + AGREGAR PEDIDO) */
+    async function confirmarPedidoDesdeAyudante(fila, botonEl) {
+      const msg = document.getElementById("mensajeAyudante");
+      msg.className = "estado-msg";
+      msg.style.display = "none";
+
+      if (!claveAyudanteGuardada) {
+        msg.className = "estado-msg err";
+        msg.textContent = "Sesión de ayudante no iniciada.";
+        msg.style.display = "block";
+        return;
+      }
+
+      if (botonEl) {
+        botonEl.disabled = true;
+        botonEl.textContent = "Confirmando...";
+      }
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "confirmar",
+            clave: claveAyudanteGuardada,
+            fila: fila
+          })
+        });
+        const data = await res.json();
+
+        if (data.ok) {
+          msg.className = "estado-msg ok";
+          msg.textContent = data.mensaje || "Pedido confirmado.";
+          msg.style.display = "block";
+          await cargarPedidosAyudante(claveAyudanteGuardada);
+        } else {
+          msg.className = "estado-msg err";
+          msg.textContent = data.error || "No se pudo confirmar el pedido.";
+          msg.style.display = "block";
+          if (botonEl) {
+            botonEl.disabled = false;
+            botonEl.textContent = "Confirmar pedido";
+          }
+        }
+      } catch (e) {
+        msg.className = "estado-msg err";
+        msg.textContent = "Error de conexión al confirmar el pedido.";
+        msg.style.display = "block";
+        if (botonEl) {
+          botonEl.disabled = false;
+          botonEl.textContent = "Confirmar pedido";
+        }
+      }
+    }
+
     async function cargarPedidosAyudante(clave) {
       const msg = document.getElementById("mensajeAyudante");
       const contenedor = document.getElementById("contenedorAgendaAyudante");
@@ -1119,6 +1193,9 @@
             : `<span class="badge badge-confirmado">${p.estadoEvento || "CONFIRMADO"}</span>`;
 
           const celular = p.telefono || p.celular || "No registrado";
+          const botonConfirmarHtml = esPendiente
+            ? `<div class="acciones-ayudante-card"><button type="button" class="btn-confirmar-pedido" data-fila="${p.fila}">Confirmar pedido</button></div>`
+            : "";
 
           return `
             <div class="evento-card ${claseDia}">
@@ -1136,11 +1213,19 @@
                   <div><strong>Materiales solicitados:</strong> ${p.materiales || "Sin detalle"}</div>
                   <div><strong>Celular:</strong> ${celular}</div>
                 </div>
+                ${botonConfirmarHtml}
               </div>
               <div style="font-weight: 700; white-space: nowrap;">${p.horaInicio || ""} – ${p.horaFin || ""}</div>
             </div>
           `;
         }).join("");
+
+        contenedor.querySelectorAll(".btn-confirmar-pedido").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const filaNum = Number(btn.dataset.fila);
+            confirmarPedidoDesdeAyudante(filaNum, btn);
+          });
+        });
       } catch (e) {
         msg.className = "estado-msg err";
         msg.textContent = "Error al consultar la vista de ayudante.";
