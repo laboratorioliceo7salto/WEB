@@ -176,6 +176,7 @@
     }
     tr:nth-child(even) { background: #f8fbfe; }
 
+    /* Colores diferenciados por día de la semana (Lunes a Viernes) */
     .agenda-item {
       display: flex;
       flex-wrap: wrap;
@@ -183,22 +184,73 @@
       align-items: center;
       gap: 10px;
       border: 1px solid var(--borde);
-      border-left: 5px solid var(--verde);
+      border-left: 6px solid #64748b;
       border-radius: 8px;
       padding: 12px 14px;
       margin-bottom: 10px;
-      background: #fbfdff;
+      background: #f8fafc;
+      transition: transform 0.12s ease;
     }
-    .agenda-item.tv { border-left-color: var(--azul); }
-    .agenda-item.bio { border-left-color: var(--rojo); }
+    .agenda-item.dia-lunes {
+      background: #dcfce7;
+      border-color: #86efac;
+      border-left-color: #15803d;
+    }
+    .agenda-item.dia-lunes .badge { background: #15803d; color: #ffffff; }
+
+    .agenda-item.dia-martes {
+      background: #dbeafe;
+      border-color: #93c5fd;
+      border-left-color: #1d4ed8;
+    }
+    .agenda-item.dia-martes .badge { background: #1d4ed8; color: #ffffff; }
+
+    .agenda-item.dia-miercoles {
+      background: #ffedd5;
+      border-color: #fdba74;
+      border-left-color: #c2410c;
+    }
+    .agenda-item.dia-miercoles .badge { background: #c2410c; color: #ffffff; }
+
+    .agenda-item.dia-jueves {
+      background: #ede9fe;
+      border-color: #c4b5fd;
+      border-left-color: #6d28d9;
+    }
+    .agenda-item.dia-jueves .badge { background: #6d28d9; color: #ffffff; }
+
+    .agenda-item.dia-viernes {
+      background: #ccfbf1;
+      border-color: #5eead4;
+      border-left-color: #0f766e;
+    }
+    .agenda-item.dia-viernes .badge { background: #0f766e; color: #ffffff; }
+
+    .agenda-item.dia-finde {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      border-left-color: #475569;
+    }
+
     .badge {
       display: inline-block;
       padding: 3px 9px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 700;
-      background: #e3f2fd;
-      color: var(--azul-oscuro);
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .badge-hoy {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: #0f172a;
+      color: #ffffff;
+      letter-spacing: 0.4px;
     }
     .btn-secundario {
       background: #eef4fa;
@@ -567,6 +619,7 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxYwSza01O8kOLhCmOs3HIF0ebW1FQ4-soI7k_YCYNp4-FW_5e7JbMZFrSzc-6CtLid4w/exec";
+    const ZONA_HORARIA = "America/Montevideo";
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -751,6 +804,61 @@
       chipsGrupos.appendChild(chip);
     });
 
+    function obtenerClaveFechaUy(dateObj) {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: ZONA_HORARIA,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).format(dateObj); // YYYY-MM-DD en Uruguay
+    }
+
+    function parsearFechaEvento(ev) {
+      const candidatos = [ev.fechaISO, ev.fecha, ev.inicio, ev.fechaTexto];
+      for (const raw of candidatos) {
+        if (!raw) continue;
+        const s = String(raw).trim();
+
+        // Coincide con YYYY-MM-DD (al inicio o solo)
+        const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (isoMatch) {
+          const y = Number(isoMatch[1]);
+          const m = Number(isoMatch[2]) - 1;
+          const d = Number(isoMatch[3]);
+          return new Date(Date.UTC(y, m, d, 12, 0, 0));
+        }
+
+        // Coincide con DD/MM/YYYY o D/M/YYYY
+        const dmyMatch = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+        if (dmyMatch) {
+          const d = Number(dmyMatch[1]);
+          const m = Number(dmyMatch[2]) - 1;
+          const y = Number(dmyMatch[3]);
+          return new Date(Date.UTC(y, m, d, 12, 0, 0));
+        }
+      }
+      return null;
+    }
+
+    function estiloDiaSemana(fechaObj) {
+      if (!fechaObj) return { claseDia: "", esHoy: false };
+      const diaSemanaStr = new Intl.DateTimeFormat("es-UY", {
+        timeZone: ZONA_HORARIA,
+        weekday: "long"
+      }).format(fechaObj).toLowerCase();
+
+      const hoyClave = obtenerClaveFechaUy(new Date());
+      const evClave = obtenerClaveFechaUy(fechaObj);
+      const esHoy = hoyClave === evClave;
+
+      if (diaSemanaStr.includes("lunes")) return { claseDia: "dia-lunes", esHoy };
+      if (diaSemanaStr.includes("martes")) return { claseDia: "dia-martes", esHoy };
+      if (diaSemanaStr.includes("miércoles") || diaSemanaStr.includes("miercoles")) return { claseDia: "dia-miercoles", esHoy };
+      if (diaSemanaStr.includes("jueves")) return { claseDia: "dia-jueves", esHoy };
+      if (diaSemanaStr.includes("viernes")) return { claseDia: "dia-viernes", esHoy };
+      return { claseDia: "dia-finde", esHoy };
+    }
+
     function cargarAgenda() {
       const cont = document.getElementById("listaAgenda");
       cont.innerHTML = '<p style="color: var(--muted);">Consultando calendario...</p>';
@@ -767,12 +875,14 @@
             return;
           }
           cont.innerHTML = data.eventos.map(ev => {
-            const detLower = (ev.detalle || "").toLowerCase();
-            const claseExtra = detLower.includes("tv") ? "tv" : (detLower.includes("biología") ? "bio" : "");
+            const fechaObj = parsearFechaEvento(ev);
+            const { claseDia, esHoy } = estiloDiaSemana(fechaObj);
+            const tagHoy = esHoy ? `<span class="badge-hoy">HOY</span>` : "";
+
             return `
-              <div class="agenda-item ${claseExtra}">
+              <div class="agenda-item ${claseDia}">
                 <div>
-                  <span class="badge">${ev.fechaTexto}</span>
+                  <span class="badge">${ev.fechaTexto || ""}</span>${tagHoy}
                   ${ev.docente ? `<strong>· ${ev.docente}</strong>` : ""}<br />
                   <small>${ev.detalle || "Reserva de laboratorio"}</small>
                 </div>
