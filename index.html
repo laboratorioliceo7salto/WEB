@@ -189,7 +189,6 @@
       padding: 12px 14px;
       margin-bottom: 10px;
       background: #f8fafc;
-      transition: transform 0.12s ease;
     }
     .agenda-item.dia-lunes {
       background: #dcfce7;
@@ -251,6 +250,17 @@
       background: #0f172a;
       color: #ffffff;
       letter-spacing: 0.4px;
+    }
+    .badge-pendiente {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: #fef08a;
+      color: #713f12;
+      border: 1px solid #eab308;
     }
     .btn-secundario {
       background: #eef4fa;
@@ -379,6 +389,11 @@
       border: 1px solid #a5d6a7;
       color: #1b5e20;
       display: none;
+    }
+    .resumen-box.fuera-plazo {
+      background: #fffbeb;
+      border-color: #f59e0b;
+      color: #78350f;
     }
     .resumen-box.error {
       background: #ffebee;
@@ -810,7 +825,7 @@
         year: "numeric",
         month: "2-digit",
         day: "2-digit"
-      }).format(dateObj); // YYYY-MM-DD en Uruguay
+      }).format(dateObj);
     }
 
     function parsearFechaEvento(ev) {
@@ -819,22 +834,14 @@
         if (!raw) continue;
         const s = String(raw).trim();
 
-        // Coincide con YYYY-MM-DD (al inicio o solo)
         const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
         if (isoMatch) {
-          const y = Number(isoMatch[1]);
-          const m = Number(isoMatch[2]) - 1;
-          const d = Number(isoMatch[3]);
-          return new Date(Date.UTC(y, m, d, 12, 0, 0));
+          return new Date(Date.UTC(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]), 12, 0, 0));
         }
 
-        // Coincide con DD/MM/YYYY o D/M/YYYY
         const dmyMatch = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
         if (dmyMatch) {
-          const d = Number(dmyMatch[1]);
-          const m = Number(dmyMatch[2]) - 1;
-          const y = Number(dmyMatch[3]);
-          return new Date(Date.UTC(y, m, d, 12, 0, 0));
+          return new Date(Date.UTC(Number(dmyMatch[3]), Number(dmyMatch[2]) - 1, Number(dmyMatch[1]), 12, 0, 0));
         }
       }
       return null;
@@ -859,6 +866,23 @@
       return { claseDia: "dia-finde", esHoy };
     }
 
+    function esPedidoFueraDePlazo48h(fechaUso, horaInicio) {
+      if (!fechaUso) return false;
+      const partesF = String(fechaUso).split("-");
+      if (partesF.length !== 3) return false;
+      const [hh, mm] = String(horaInicio || "00:00").split(":").map(Number);
+      const fechaHoraSolicitada = new Date(
+        Number(partesF[0]),
+        Number(partesF[1]) - 1,
+        Number(partesF[2]),
+        hh || 0,
+        mm || 0,
+        0
+      );
+      const diffHoras = (fechaHoraSolicitada.getTime() - Date.now()) / (1000 * 60 * 60);
+      return diffHoras < 48;
+    }
+
     function cargarAgenda() {
       const cont = document.getElementById("listaAgenda");
       cont.innerHTML = '<p style="color: var(--muted);">Consultando calendario...</p>';
@@ -878,11 +902,14 @@
             const fechaObj = parsearFechaEvento(ev);
             const { claseDia, esHoy } = estiloDiaSemana(fechaObj);
             const tagHoy = esHoy ? `<span class="badge-hoy">HOY</span>` : "";
+            const textoCombinado = `${ev.detalle || ""} ${ev.docente || ""}`.toUpperCase();
+            const esPendiente = textoCombinado.includes("PENDIENTE");
+            const tagPend = esPendiente ? `<span class="badge-pendiente">PENDIENTE</span>` : "";
 
             return `
               <div class="agenda-item ${claseDia}">
                 <div>
-                  <span class="badge">${ev.fechaTexto || ""}</span>${tagHoy}
+                  <span class="badge">${ev.fechaTexto || ""}</span>${tagHoy}${tagPend}
                   ${ev.docente ? `<strong>· ${ev.docente}</strong>` : ""}<br />
                   <small>${ev.detalle || "Reserva de laboratorio"}</small>
                 </div>
@@ -914,6 +941,7 @@
 
       const pideTv = Boolean(tvSeleccionada) || selEspacio.value.includes("TV");
       const tvElegida = tvSeleccionada || "";
+      const fueraPlazo = esPedidoFueraDePlazo48h(inputFecha.value, inputInicio.value);
 
       const payload = {
         modoDocente: esNuevo ? "nuevo" : "registrado",
@@ -929,13 +957,15 @@
         espacio: selEspacio.value,
         pideTv: pideTv,
         tvElegida: tvElegida,
-        materiales: document.getElementById("materiales").value.trim()
+        materiales: document.getElementById("materiales").value.trim(),
+        fueraDePlazo: fueraPlazo,
+        estadoSugerido: fueraPlazo ? "PENDIENTE (FUERA DE PLAZO)" : "CONFIRMADO"
       };
 
       btn.disabled = true;
       btn.textContent = "Enviando y agendando...";
       box.style.display = "none";
-      box.classList.remove("error");
+      box.classList.remove("error", "fuera-plazo");
 
       try {
         const resp = await fetch(SCRIPT_URL, {
@@ -947,7 +977,16 @@
 
         box.style.display = "block";
         if (res.ok) {
-          box.innerHTML = `<strong>¡Listo!</strong> ${res.mensaje || "Pedido guardado en la planilla y agendado en el calendario."}`;
+          if (fueraPlazo) {
+            box.classList.add("fuera-plazo");
+            box.innerHTML = `
+              <strong>Pedido registrado — PENDIENTE (FUERA DE PLAZO):</strong>
+              se realizó con menos de 48 horas de antelación. Queda ingresado el pedido, pero
+              <strong>no se asegura su ejecución</strong>: deberás hablar/coordinar personalmente con el ayudante del laboratorio.
+            `;
+          } else {
+            box.innerHTML = `<strong>¡Listo!</strong> ${res.mensaje || "Pedido guardado en la planilla y agendado en el calendario."}`;
+          }
           document.getElementById("formPedido").reset();
           gruposSeleccionados.clear();
           tvSeleccionada = "";
