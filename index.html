@@ -6,409 +6,298 @@
   <title>Laboratorio de Ciencias — Liceo N.º 7 Salto, Uruguay</title>
   <style>
     :root {
-      --azul: #145da0;
-      --azul-oscuro: #0c2d48;
-      --rojo: #c62828;
-      --amarillo: #f9a825;
-      --verde: #2e7d32;
-      --fondo: #f4f6f9;
+      --azul-oscuro: #0f3557;
+      --azul-medio: #1d5b8c;
+      --verde-lab: #1f6e50;
+      --verde-claro: #e7f5ee;
+      --ambar: #b45309;
+      --ambar-claro: #fef3c7;
+      --fondo: #f4f7fa;
       --blanco: #ffffff;
+      --borde: #d5e0ea;
       --texto: #1e293b;
-      --muted: #556070;
-      --borde: #d8e0e8;
+      --suave: #475569;
+
+      /* 5 colores diferenciados por día de semana (lun a vie) */
+      --lun-bg: #e8f5e9; --lun-bd: #66bb6a; --lun-tag: #1b5e20;
+      --mar-bg: #e3f2fd; --mar-bd: #42a5f5; --mar-tag: #0d47a1;
+      --mie-bg: #fff3e0; --mie-bd: #ffa726; --mie-tag: #e65100;
+      --jue-bg: #ede7f6; --jue-bd: #7e57c2; --jue-tag: #311b92;
+      --vie-bg: #e0f7fa; --vie-bd: #26c6da; --vie-tag: #006064;
+      --fin-bg: #f1f5f9; --fin-bd: #94a3b8; --fin-tag: #334155;
     }
 
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Segoe UI", Arial, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--fondo);
       color: var(--texto);
       line-height: 1.45;
     }
 
     header {
-      background:
-        linear-gradient(120deg, rgba(12, 45, 72, 0.86) 0%, rgba(20, 93, 160, 0.78) 65%, rgba(29, 112, 184, 0.84) 100%),
-        url("banner-lab.jpeg") center / cover no-repeat;
+      background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-medio));
       color: var(--blanco);
-      padding: 24px 20px;
-      border-bottom: 5px solid var(--amarillo);
+      padding: 18px 24px;
+      border-bottom: 4px solid var(--verde-lab);
     }
     .header-inner {
-      max-width: 1180px;
+      max-width: 1080px;
       margin: 0 auto;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
+      flex-wrap: wrap;
     }
-    .logo-box {
-      width: 84px;
-      height: 84px;
+    .escudo {
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       background: var(--blanco);
-      padding: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 3px solid var(--rojo);
+      color: var(--azul-oscuro);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
       flex-shrink: 0;
-      overflow: hidden;
     }
-    .logo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 50%;
-    }
-    .header-texto h1 {
-      margin: 0 0 4px 0;
-      font-size: clamp(1.2rem, 2.5vw, 1.85rem);
-      letter-spacing: 0.3px;
-    }
-    .header-texto p {
-      margin: 0;
-      color: #e6f0fa;
-      font-size: 0.95rem;
-    }
+    header h1 { margin: 0; font-size: 1.35rem; letter-spacing: 0.2px; }
+    header p { margin: 2px 0 0; font-size: 0.9rem; opacity: 0.92; }
 
     nav {
       background: var(--blanco);
       border-bottom: 1px solid var(--borde);
       position: sticky;
       top: 0;
-      z-index: 40;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      z-index: 20;
     }
     .nav-inner {
-      max-width: 1180px;
+      max-width: 1080px;
       margin: 0 auto;
+      padding: 8px 24px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
-      padding: 8px 16px;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    .tab-btn, .nav-link-externo {
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab-btn {
       border: 1px solid transparent;
       background: transparent;
-      color: var(--texto);
-      padding: 10px 16px;
+      color: var(--suave);
+      padding: 8px 14px;
       border-radius: 8px;
-      font-size: 0.95rem;
       font-weight: 600;
+      font-size: 0.95rem;
       cursor: pointer;
-      white-space: nowrap;
-      text-decoration: none;
-      transition: all 0.15s ease;
     }
-    .tab-btn:hover, .nav-link-externo:hover { background: #eef4fa; color: var(--azul); }
-    .tab-btn.activa {
-      background: var(--azul);
+    .tab-btn:hover { background: #eef4f9; color: var(--azul-oscuro); }
+    .tab-btn.active {
+      background: var(--azul-oscuro);
       color: var(--blanco);
     }
-    .nav-link-externo {
-      border-color: var(--azul);
-      color: var(--azul);
-      margin-left: auto;
+
+    .nav-acciones { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn-link {
+      text-decoration: none;
+      background: var(--verde-claro);
+      color: var(--verde-lab);
+      border: 1px solid #a7d7be;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
     }
+    .btn-ayudante {
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #7dd3fc;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn-ayudante:hover { background: #bae6fd; }
 
     main {
-      max-width: 1180px;
-      margin: 22px auto;
-      padding: 0 16px 40px;
+      max-width: 1080px;
+      margin: 22px auto 48px;
+      padding: 0 24px;
     }
-    .seccion { display: none; }
-    .seccion.activa { display: block; }
+    section.vista { display: none; }
+    section.vista.active { display: block; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
-      margin-bottom: 18px;
-    }
     .card {
       background: var(--blanco);
       border: 1px solid var(--borde);
-      border-radius: 10px;
-      padding: 18px;
-      box-shadow: 0 2px 8px rgba(12, 45, 72, 0.04);
+      border-radius: 12px;
+      padding: 20px;
       margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 53, 87, 0.05);
     }
-    .card h2 {
-      margin: 0 0 10px 0;
-      font-size: 1.2rem;
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
       color: var(--azul-oscuro);
-      border-left: 4px solid var(--rojo);
+      border-left: 4px solid var(--azul-medio);
       padding-left: 10px;
     }
-    .card h3 {
-      margin: 14px 0 6px 0;
-      font-size: 1rem;
-      color: var(--azul);
-    }
-    .aviso-48h {
-      background: #fff8e1;
-      border: 1px solid #ffe082;
-      border-left: 5px solid var(--amarillo);
-      padding: 12px 14px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      margin-top: 12px;
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
     }
 
+    .btn {
+      background: var(--azul-medio);
+      color: var(--blanco);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 15px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--azul-oscuro); }
+    .btn-secundario {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .btn-secundario:hover { background: #cbd5e1; }
+    .btn-verde {
+      background: var(--verde-lab);
+      color: var(--blanco);
+    }
+    .btn-verde:hover { background: #16533c; }
+
+    .evento-card {
+      border-left: 5px solid var(--fin-bd);
+      background: var(--fin-bg);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .evento-card.dia-1 { background: var(--lun-bg); border-left-color: var(--lun-bd); }
+    .evento-card.dia-2 { background: var(--mar-bg); border-left-color: var(--mar-bd); }
+    .evento-card.dia-3 { background: var(--mie-bg); border-left-color: var(--mie-bd); }
+    .evento-card.dia-4 { background: var(--jue-bg); border-left-color: var(--jue-bd); }
+    .evento-card.dia-5 { background: var(--vie-bg); border-left-color: var(--vie-bd); }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+    .badge-hoy { background: var(--azul-oscuro); color: var(--blanco); }
+    .badge-pendiente { background: var(--ambar-claro); color: var(--ambar); border: 1px solid #f59e0b; }
+    .badge-confirmado { background: var(--verde-claro); color: var(--verde-lab); border: 1px solid #86efac; }
+
+    .aviso-plazo {
+      display: none;
+      background: var(--ambar-claro);
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+    .aviso-plazo.visible { display: block; }
+
+    label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: var(--blanco);
+    }
+    textarea { min-height: 85px; resize: vertical; }
+    .campo { margin-bottom: 12px; }
+
+    .tv-box {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .tv-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid #94a3b8;
+      background: #f8fafc;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tv-btn.seleccionada {
+      background: var(--azul-medio);
+      color: var(--blanco);
+      border-color: var(--azul-oscuro);
+    }
+    .tv-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .estado-msg {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      display: none;
+      font-size: 0.92rem;
+    }
+    .estado-msg.ok { display: block; background: var(--verde-claro); color: var(--verde-lab); border: 1px solid #86efac; }
+    .estado-msg.err { display: block; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+
+    /* Vista Ayudante */
+    .ayudante-barra {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .tabla-wrap { overflow-x: auto; }
     table {
       width: 100%;
       border-collapse: collapse;
-      background: var(--blanco);
-      font-size: 0.92rem;
+      font-size: 0.88rem;
     }
     th, td {
       border: 1px solid var(--borde);
       padding: 8px 10px;
       text-align: left;
-      vertical-align: middle;
+      vertical-align: top;
     }
     th {
-      background: var(--azul-oscuro);
-      color: var(--blanco);
-    }
-    tr:nth-child(even) { background: #f8fbfe; }
-
-    /* Colores diferenciados por día de la semana (Lunes a Viernes) */
-    .agenda-item {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      border: 1px solid var(--borde);
-      border-left: 6px solid #64748b;
-      border-radius: 8px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      background: #f8fafc;
-    }
-    .agenda-item.dia-lunes {
-      background: #dcfce7;
-      border-color: #86efac;
-      border-left-color: #15803d;
-    }
-    .agenda-item.dia-lunes .badge { background: #15803d; color: #ffffff; }
-
-    .agenda-item.dia-martes {
-      background: #dbeafe;
-      border-color: #93c5fd;
-      border-left-color: #1d4ed8;
-    }
-    .agenda-item.dia-martes .badge { background: #1d4ed8; color: #ffffff; }
-
-    .agenda-item.dia-miercoles {
-      background: #ffedd5;
-      border-color: #fdba74;
-      border-left-color: #c2410c;
-    }
-    .agenda-item.dia-miercoles .badge { background: #c2410c; color: #ffffff; }
-
-    .agenda-item.dia-jueves {
-      background: #ede9fe;
-      border-color: #c4b5fd;
-      border-left-color: #6d28d9;
-    }
-    .agenda-item.dia-jueves .badge { background: #6d28d9; color: #ffffff; }
-
-    .agenda-item.dia-viernes {
-      background: #ccfbf1;
-      border-color: #5eead4;
-      border-left-color: #0f766e;
-    }
-    .agenda-item.dia-viernes .badge { background: #0f766e; color: #ffffff; }
-
-    .agenda-item.dia-finde {
-      background: #f1f5f9;
-      border-color: #cbd5e1;
-      border-left-color: #475569;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      background: #e2e8f0;
-      color: #1e293b;
-    }
-    .badge-hoy {
-      display: inline-block;
-      margin-left: 6px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 800;
-      background: #0f172a;
-      color: #ffffff;
-      letter-spacing: 0.4px;
-    }
-    .badge-pendiente {
-      display: inline-block;
-      margin-left: 6px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 800;
-      background: #fef08a;
-      color: #713f12;
-      border: 1px solid #eab308;
-    }
-    .btn-secundario {
-      background: #eef4fa;
+      background: #eef4f9;
       color: var(--azul-oscuro);
-      border: 1px solid #b6d4f5;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      margin-bottom: 12px;
-    }
-    .btn-secundario:hover { background: #dcebfa; }
-
-    .campo { margin-bottom: 16px; }
-    .campo label.titulo-campo {
-      display: block;
       font-weight: 700;
-      margin-bottom: 6px;
-      font-size: 0.95rem;
     }
-    input[type="text"],
-    input[type="email"],
-    input[type="tel"],
-    input[type="date"],
-    input[type="time"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #b8c4d0;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-family: inherit;
-      background: var(--blanco);
-    }
-    textarea { min-height: 95px; resize: vertical; }
-
-    .chips-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .tv-botones-fila {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-    .tv-opcion-col {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 4px;
-    }
-    .tv-rotulo-estado {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--rojo);
-      min-height: 1.1em;
-    }
-    .chip {
-      border: 1px solid #b8c4d0;
-      background: #f8fafc;
-      color: var(--texto);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      user-select: none;
-      transition: all 0.12s ease;
-    }
-    .chip:hover:not(:disabled) { border-color: var(--azul); background: #edf5fc; }
-    .chip.seleccionado {
-      background: var(--azul);
-      color: var(--blanco);
-      border-color: var(--azul-oscuro);
-    }
-    .chip:disabled,
-    .chip.ocupado {
-      opacity: 0.35;
-      cursor: not-allowed;
-      background: #e9eef3;
-      border-color: #cbd5e1;
-      text-decoration: line-through;
-    }
-    .horas-fila {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-    }
-    .panel-nuevo {
-      background: #f8fbfe;
-      border: 1px solid #c9d9ea;
-      border-radius: 8px;
-      padding: 14px;
-      margin-top: 10px;
-      display: none;
-    }
-    .aviso-tv {
-      background: #f4f8fc;
-      border: 1px solid #c5d9ee;
-      border-left: 4px solid var(--azul);
-      border-radius: 8px;
-      padding: 10px 12px;
-      margin-top: 10px;
-      font-size: 0.9rem;
-    }
-    .btn-enviar {
-      background: var(--verde);
-      color: var(--blanco);
-      border: none;
-      padding: 13px 22px;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-enviar:hover { background: #236327; }
-    .btn-enviar:disabled { opacity: 0.65; cursor: not-allowed; }
-    .resumen-box {
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 8px;
-      background: #e8f5e9;
-      border: 1px solid #a5d6a7;
-      color: #1b5e20;
-      display: none;
-    }
-    .resumen-box.fuera-plazo {
-      background: #fffbeb;
-      border-color: #f59e0b;
-      color: #78350f;
-    }
-    .resumen-box.error {
-      background: #ffebee;
-      border-color: #ef9a9a;
-      color: #b71c1c;
-    }
+    tr:nth-child(even) td { background: #fafcff; }
   </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
-      <div class="logo-box">
-        <img src="LOGO.jpg" alt="Escudo Liceo N.º 7 B.º Artigas Salto" onerror="this.style.display='none'" />
-      </div>
-      <div class="header-texto">
+      <div class="escudo">LAB 7</div>
+      <div>
         <h1>LABORATORIO DE CIENCIAS LICEO 7 - SALTO - URUGUAY</h1>
         <p>Barrio Artigas, Salto · Gestión de espacios, materiales experimentales y consulta docente</p>
       </div>
@@ -417,601 +306,526 @@
 
   <nav>
     <div class="nav-inner">
-      <button class="tab-btn activa" data-tab="inicio" type="button">Inicio</button>
-      <button class="tab-btn" data-tab="agenda" type="button">Agenda</button>
-      <button class="tab-btn" data-tab="pedido" type="button">Pedir Materiales</button>
-      <a class="nav-link-externo" href="https://laboratorioliceo7salto.github.io/WEB-DOCENTE/" target="_blank" rel="noopener noreferrer">
-        Inventario (WEB-DOCENTE) ↗
-      </a>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="inicio">Inicio</button>
+        <button class="tab-btn" data-tab="agenda">Agenda</button>
+        <button class="tab-btn" data-tab="pedir">Pedir Materiales</button>
+      </div>
+      <div class="nav-acciones">
+        <button class="btn-ayudante" id="btnAbrirAyudante">Vista Ayudante</button>
+        <a class="btn-link" href="https://laboratorioliceo7salto.github.io/WEB-DOCENTE/" target="_blank" rel="noopener">Inventario (WEB-DOCENTE) ↗</a>
+      </div>
     </div>
   </nav>
 
   <main>
-    <section id="inicio" class="seccion activa">
+    <!-- INICIO -->
+    <section id="vista-inicio" class="vista active">
       <div class="card">
-        <h2>Presentación institucional</h2>
-        <p>
-          El <strong>Laboratorio de Ciencias del Liceo N.º 7 (B.º Artigas, Salto, Uruguay)</strong> acompaña el trabajo práctico
-          y experimental de estudiantes y docentes de Ciencias, Física, Química y Biología, así como actividades puntuales
-          autorizadas con otras asignaturas (por ejemplo, Música u otras áreas) o instituciones invitadas de la zona.
-        </p>
-        <p>
-          Nuestra institución cuenta con 21 años desde su inauguración el 10 de junio de 2006.
-          La dirección institucional está integrada por la <strong>Directora Cecilia Urroz</strong> y la <strong>Subdirectora Karina Pintos</strong>.
-        </p>
-        <div class="aviso-48h">
-          <strong>Recordatorio reglamentario:</strong> los pedidos de materiales y espacios deben realizarse con al menos
-          <strong>48 horas de antelación</strong> y verificando previamente la disponibilidad en la pestaña <strong>Agenda</strong>.
-        </div>
+        <h2>Bienvenidos al Laboratorio de Ciencias</h2>
+        <p>Espacio de apoyo para prácticas experimentales de Física, Química, Biología y Ciencias. Recuerde realizar sus reservas con al menos <strong>48 horas de anticipación</strong> para asegurar la preparación de materiales.</p>
       </div>
-
       <div class="grid-2">
         <div class="card">
-          <h2>Horarios de ayudantes preparadores</h2>
-          <h3>Turno Matutino — Prof. Ernesto Medeiros</h3>
-          <table>
-            <thead>
-              <tr><th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>7:00 a 13:00</td>
-                <td>7:00 a 13:00</td>
-                <td>7:00 a 10:00</td>
-                <td>7:00 a 12:30</td>
-                <td>7:00 a 10:30</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <h3>Turno Vespertino — Profa. Laura Vega</h3>
-          <table>
-            <thead>
-              <tr><th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>12:30 a 17:30</td>
-                <td>12:30 a 17:30</td>
-                <td>13:00 a 18:00</td>
-                <td>12:15 a 16:15</td>
-                <td>10:30 a 15:30</td>
-              </tr>
-            </tbody>
-          </table>
+          <h2>Funcionamiento y Horarios</h2>
+          <p><strong>Atención:</strong> Lunes a viernes en turnos diurnos y vespertinos según coordinación del laboratorio.</p>
+          <p><strong>Antelación sugerida:</strong> Mínimo 48 horas. Los pedidos tardíos quedan sujetos a confirmación presencial con el ayudante.</p>
         </div>
-
         <div class="card">
-          <h2>Horas de apoyo y consulta de inventario</h2>
-          <p><strong>Apoyo en Física:</strong> Jueves de 11:30 a 12:30.</p>
-          <p><strong>Apoyo en Biología:</strong> Miércoles de 16:00 a 17:00.</p>
-          <p>
-            Para consultar el catálogo completo de materiales y equipos disponibles, entrá a
-            <a href="https://laboratorioliceo7salto.github.io/WEB-DOCENTE/" target="_blank" rel="noopener noreferrer">
-              Inventario (WEB-DOCENTE)
-            </a>.
-          </p>
+          <h2>Acceso Rápido</h2>
+          <p>Consulte los horarios ocupados en <strong>Agenda</strong> o solicite espacio, TV y materiales en <strong>Pedir Materiales</strong>.</p>
+          <button class="btn btn-verde" id="irPedirDesdeInicio">Ir a Pedir Materiales</button>
         </div>
       </div>
     </section>
 
-    <section id="agenda" class="seccion">
+    <!-- AGENDA PÚBLICA -->
+    <section id="vista-agenda" class="vista">
       <div class="card">
         <h2>Agenda del Laboratorio (Próximos 45 días)</h2>
-        <button class="btn-secundario" id="btnActualizarAgenda" type="button">Actualizar agenda</button>
-        <div id="listaAgenda">
-          <p style="color: var(--muted);">Cargando reservas del calendario...</p>
-        </div>
+        <button class="btn" id="btnActualizarAgenda">Actualizar agenda</button>
+        <div id="contenedorAgenda" style="margin-top: 14px;">Cargando agenda...</div>
       </div>
     </section>
 
-    <section id="pedido" class="seccion">
+    <!-- PEDIR MATERIALES -->
+    <section id="vista-pedir" class="vista">
       <div class="card">
-        <h2>Pedido de Materiales y Espacios</h2>
-        <p style="color: var(--muted);">
-          Si ya estás <strong>ACTIVO</strong>, seleccioná tu nombre y completá solo el pedido. Docentes de cualquier asignatura (incluyendo Música u otras áreas) o docentes nuevos pueden pedir materiales y/o solicitar alta.
-        </p>
-
+        <h2>Solicitud de Espacio, TV y Materiales</h2>
         <form id="formPedido">
-          <div class="campo">
-            <label class="titulo-campo" for="docenteActivo">Docente registrado (ACTIVO) *</label>
-            <select id="docenteActivo" required>
-              <option value="">Cargando docentes activos...</option>
-              <option value="__NUEVO__">Soy docente nuevo / No estoy en la lista (solicitar alta)</option>
-            </select>
+          <div class="grid-2">
+            <div class="campo">
+              <label for="modoDocente">Tipo de docente</label>
+              <select id="modoDocente">
+                <option value="registrado">Docente registrado (ACTIVO)</option>
+                <option value="nuevo">Docente nuevo / no figura en la lista</option>
+              </select>
+            </div>
+            <div class="campo" id="bloqueDocenteRegistrado">
+              <label for="selectDocente">Docente registrado</label>
+              <select id="selectDocente">
+                <option value="">Cargando docentes...</option>
+              </select>
+            </div>
           </div>
 
-          <div class="panel-nuevo" id="panelNuevoDocente">
-            <p style="margin: 0 0 10px 0; font-size: 0.9rem; color: var(--azul-oscuro);">
-              <strong>Registro de nuevo solicitante:</strong> tu alta quedará en estado <em>PENDIENTE</em> hasta que el laboratorio la active.
-            </p>
+          <div id="bloqueDocenteNuevo" style="display: none;">
             <div class="grid-2">
               <div class="campo">
-                <label class="titulo-campo" for="cedula">Cédula de identidad *</label>
-                <input type="text" id="cedula" placeholder="Ej.: 4.567.890-1" />
+                <label for="nombreNuevo">Apellido y Nombre *</label>
+                <input type="text" id="nombreNuevo" placeholder="Ej.: Pérez, Ana" />
               </div>
               <div class="campo">
-                <label class="titulo-campo" for="nombreCompleto">Apellido Nombre</label>
-                <input type="text" id="nombreCompleto" placeholder="Ej.: Pérez, María" />
-              </div>
-            </div>
-            <div class="grid-2">
-              <div class="campo">
-                <label class="titulo-campo" for="correo">Correo electrónico *</label>
-                <input type="email" id="correo" placeholder="docente@ejemplo.edu.uy" />
+                <label for="correoNuevo">Correo electrónico *</label>
+                <input type="email" id="correoNuevo" placeholder="docente@correo.com" />
               </div>
               <div class="campo">
-                <label class="titulo-campo" for="telefono">Teléfono de contacto *</label>
-                <input type="tel" id="telefono" placeholder="Ej.: 099 123 456" />
+                <label for="cedulaNuevo">Cédula</label>
+                <input type="text" id="cedulaNuevo" placeholder="Ej.: 4.123.456-7" />
               </div>
-            </div>
-            <div class="grid-2">
               <div class="campo">
-                <label class="titulo-campo" for="asignatura">Asignatura *</label>
-                <select id="asignatura">
-                  <option value="">Seleccioná una asignatura...</option>
-                  <option value="Ciencias">Ciencias</option>
-                  <option value="Física">Física</option>
-                  <option value="Química">Química</option>
-                  <option value="Biología">Biología</option>
-                  <option value="Música">Música</option>
-                  <option value="Otra asignatura">Otra asignatura / Escuela invitada</option>
-                </select>
+                <label for="telefonoNuevo">Teléfono</label>
+                <input type="text" id="telefonoNuevo" placeholder="Ej.: 099123456" />
               </div>
-              <div class="campo" id="campoOtraAsig" style="display: none;">
-                <label class="titulo-campo" for="otraAsignatura">Especificá asignatura o institución</label>
-                <input type="text" id="otraAsignatura" placeholder="Ej.: Educación Visual / Escuela N.º ..." />
+              <div class="campo">
+                <label for="asignaturaNuevo">Asignatura</label>
+                <input type="text" id="asignaturaNuevo" placeholder="Ej.: Física, Química, Biología" />
               </div>
             </div>
           </div>
 
-          <div class="campo">
-            <label class="titulo-campo" for="fechaUso">Fecha a utilizar *</label>
-            <input type="date" id="fechaUso" required />
-          </div>
-
-          <div class="horas-fila campo">
-            <div>
-              <label class="titulo-campo" for="horaInicio">Hora de inicio *</label>
+          <div class="grid-2">
+            <div class="campo">
+              <label for="fechaUso">Fecha a utilizar *</label>
+              <input type="date" id="fechaUso" required />
+            </div>
+            <div class="campo">
+              <label for="grupos">Grupos</label>
+              <input type="text" id="grupos" placeholder="Ej.: 7°1, 7°2" />
+            </div>
+            <div class="campo">
+              <label for="horaInicio">Hora de inicio *</label>
               <input type="time" id="horaInicio" required />
-              <div class="chips-wrap" id="chipsInicio" style="margin-top: 8px;"></div>
             </div>
-            <div>
-              <label class="titulo-campo" for="horaFin">Hora final *</label>
+            <div class="campo">
+              <label for="horaFin">Hora final *</label>
               <input type="time" id="horaFin" required />
-              <div class="chips-wrap" id="chipsFin" style="margin-top: 8px;"></div>
             </div>
           </div>
 
-          <div class="campo">
-            <label class="titulo-campo">Grupos (podés tocar uno o varios)</label>
-            <div class="chips-wrap" id="chipsGrupos"></div>
-            <div style="margin-top: 10px;">
-              <input type="text" id="grupoExterno" placeholder="Si es visita de otra escuela o grupo no listado, escribilo acá..." />
-            </div>
+          <div id="aviso48Horas" class="aviso-plazo">
+            <strong>Aviso de plazo (&lt; 48 horas):</strong> Este pedido tiene menos de 48 horas de antelación. Se registrará como <strong>PENDIENTE (FUERA DE PLAZO)</strong> y su ejecución no está asegurada hasta coordinar personalmente con el ayudante.
           </div>
 
           <div class="campo">
-            <label class="titulo-campo" for="espacio">Espacio a utilizar *</label>
+            <label for="espacio">Espacio a utilizar *</label>
             <select id="espacio" required>
-              <option value="">Seleccioná un espacio...</option>
+              <option value="">Seleccione un espacio...</option>
               <option value="LABORATORIO DE FÍSICA Y QUÍMICA">LABORATORIO DE FÍSICA Y QUÍMICA</option>
               <option value="LABORATORIO DE BIOLOGÍA">LABORATORIO DE BIOLOGÍA</option>
-              <option value="SALÓN DE CLASE (con materiales de Laboratorio de Ciencias)">SALÓN DE CLASE (con materiales de Laboratorio de Ciencias)</option>
               <option value="SALÓN DE CLASE (uso de la TV - Pasillo del Laboratorio)">SALÓN DE CLASE (uso de la TV - Pasillo del Laboratorio)</option>
+              <option value="SALÓN DE CLASE (con materiales de Laboratorio de Ciencias)">SALÓN DE CLASE (con materiales de Laboratorio de Ciencias)</option>
             </select>
           </div>
 
           <div class="campo">
-            <label class="titulo-campo">Tele móvil del pasillo (si no marcás ningún botón, no solicita tele)</label>
-            <div class="tv-botones-fila" id="chipsTv">
-              <div class="tv-opcion-col">
-                <span class="tv-rotulo-estado" id="estadoBtnTv1"></span>
-                <button type="button" class="chip btn-tv" data-tv="TV 1">TV 1</button>
-              </div>
-              <div class="tv-opcion-col">
-                <span class="tv-rotulo-estado" id="estadoBtnTv2"></span>
-                <button type="button" class="chip btn-tv" data-tv="TV 2">TV 2</button>
-              </div>
+            <label>TV disponible (opcional)</label>
+            <div class="tv-box">
+              <button type="button" class="tv-btn" id="btnTv1" data-tv="TV 1">TV 1</button>
+              <button type="button" class="tv-btn" id="btnTv2" data-tv="TV 2">TV 2</button>
+              <button type="button" class="tv-btn" id="btnTvNinguna" data-tv="">Sin TV</button>
             </div>
-            <div class="aviso-tv">
-              <strong>Hay dos televisores disponibles para usar en los salones linderos al PASILLO DEL LABORATORIO; para los salones del otro pasillo no se realizan pedidos por este medio.</strong>
-            </div>
+            <small id="estadoTv" style="color: var(--suave); display: block; margin-top: 4px;">Seleccione fecha y horario para verificar disponibilidad de TV.</small>
           </div>
 
           <div class="campo">
-            <label class="titulo-campo" for="materiales">Lista de materiales (especificá cantidades) *</label>
-            <textarea id="materiales" required placeholder="Ej.: 2 sensores de sonido, 2 balanzas digitales, 4 vasos de bohemia..."></textarea>
+            <label for="materiales">Lista de materiales (especifique cantidades)</label>
+            <textarea id="materiales" placeholder="Detalle materiales, reactivos o equipos necesarios..."></textarea>
           </div>
 
-          <button class="btn-enviar" id="btnEnviarPedido" type="submit">Enviar y agendar pedido</button>
+          <button type="submit" class="btn btn-verde" id="btnEnviarPedido">Enviar y agendar pedido</button>
+          <div id="mensajeEnvio" class="estado-msg"></div>
         </form>
+      </div>
+    </section>
 
-        <div class="resumen-box" id="resumenPedido"></div>
+    <!-- VISTA AYUDANTE PREPARADOR -->
+    <section id="vista-ayudante" class="vista">
+      <div class="card">
+        <h2>Vista de Ayudante Preparador — Control de Pedidos y Materiales</h2>
+        <p style="color: var(--suave); margin-top: 0;">Consulta interna de solicitudes con fecha de ingreso del pedido, día/hora de uso, docente, grupos y detalle de materiales.</p>
+
+        <div id="bloqueLoginAyudante" class="grid-2" style="align-items: end; margin-bottom: 12px;">
+          <div class="campo" style="margin-bottom: 0;">
+            <label for="claveAyudante">Clave de acceso de ayudante</label>
+            <input type="password" id="claveAyudante" placeholder="Ingrese la clave (ej.: 2027lab)" />
+          </div>
+          <div>
+            <button type="button" class="btn" id="btnCargarAyudante">Ver pedidos de ayudante</button>
+          </div>
+        </div>
+
+        <div id="panelAyudanteContenido" style="display: none;">
+          <div class="ayudante-barra">
+            <div>
+              <button type="button" class="btn" id="btnRefrescarAyudante">Actualizar lista</button>
+              <button type="button" class="btn btn-verde" id="btnIrPedirDesdeAyudante">+ Realizar pedido</button>
+            </div>
+            <button type="button" class="btn btn-secundario" id="btnCerrarSesionAyudante">Bloquear vista</button>
+          </div>
+
+          <div class="tabla-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pedido realizado el</th>
+                  <th>Fecha y hora de uso</th>
+                  <th>Docente / Grupos</th>
+                  <th>Espacio</th>
+                  <th>Materiales solicitados</th>
+                  <th>Horas / Estado</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpoTablaAyudante"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="mensajeAyudante" class="estado-msg"></div>
       </div>
     </section>
   </main>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxYwSza01O8kOLhCmOs3HIF0ebW1FQ4-soI7k_YCYNp4-FW_5e7JbMZFrSzc-6CtLid4w/exec";
-    const ZONA_HORARIA = "America/Montevideo";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxYwSza01O8kOLhCmOs3HIF0ebW1FQ4-soI7k_YCYNp4-FW_5e7JbMZFrSzc-6CtLid4w/exec";
+    let docentesCache = [];
+    let tvSeleccionada = "";
+    let claveAyudanteGuardada = "";
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("activa"));
-        document.querySelectorAll(".seccion").forEach(s => s.classList.remove("activa"));
-        btn.classList.add("activa");
-        document.getElementById(btn.dataset.tab).classList.add("activa");
-        if (btn.dataset.tab === "agenda") cargarAgenda();
-        if (btn.dataset.tab === "pedido") cargarDocentesActivos();
-      });
-    });
-
-    const selDocente = document.getElementById("docenteActivo");
-    const panelNuevo = document.getElementById("panelNuevoDocente");
-    const selAsig = document.getElementById("asignatura");
-    const selEspacio = document.getElementById("espacio");
-    const inputFecha = document.getElementById("fechaUso");
-    const inputInicio = document.getElementById("horaInicio");
-    const inputFin = document.getElementById("horaFin");
-    const estadoBtnTv1 = document.getElementById("estadoBtnTv1");
-    const estadoBtnTv2 = document.getElementById("estadoBtnTv2");
-
-    let tvSeleccionada = ""; // "" | "TV 1" | "TV 2"
-
-    const btnTv1 = document.querySelector('.btn-tv[data-tv="TV 1"]');
-    const btnTv2 = document.querySelector('.btn-tv[data-tv="TV 2"]');
-    const todosBotonesTv = [btnTv1, btnTv2];
-
-    function refrescarSeleccionVisualTv() {
-      todosBotonesTv.forEach(b => {
-        b.classList.toggle("seleccionado", !b.disabled && b.dataset.tv === tvSeleccionada);
-      });
+    function cambiarPestana(nombreTab) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === nombreTab));
+      document.querySelectorAll("section.vista").forEach(s => s.classList.remove("active"));
+      const destino = document.getElementById("vista-" + nombreTab);
+      if (destino) destino.classList.add("active");
+      if (nombreTab === "agenda") cargarAgenda();
+      if (nombreTab === "pedir" && docentesCache.length === 0) cargarDocentes();
     }
 
-    todosBotonesTv.forEach(btn => {
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => cambiarPestana(btn.dataset.tab));
+    });
+
+    document.getElementById("irPedirDesdeInicio").addEventListener("click", () => cambiarPestana("pedir"));
+    document.getElementById("btnIrPedirDesdeAyudante").addEventListener("click", () => cambiarPestana("pedir"));
+
+    document.getElementById("btnAbrirAyudante").addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll("section.vista").forEach(s => s.classList.remove("active"));
+      document.getElementById("vista-ayudante").classList.add("active");
+      if (claveAyudanteGuardada) {
+        cargarPedidosAyudante(claveAyudanteGuardada);
+      }
+    });
+
+    function obtenerHoyISO() {
+      const ahora = new Date();
+      const y = ahora.getFullYear();
+      const m = String(ahora.getMonth() + 1).padStart(2, "0");
+      const d = String(ahora.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function verificarAviso48Horas() {
+      const fechaStr = document.getElementById("fechaUso").value;
+      const horaStr = document.getElementById("horaInicio").value;
+      const aviso = document.getElementById("aviso48Horas");
+      if (!fechaStr || !horaStr) {
+        aviso.classList.remove("visible");
+        return;
+      }
+      const dt = new Date(`${fechaStr}T${horaStr}:00`);
+      if (isNaN(dt.getTime())) {
+        aviso.classList.remove("visible");
+        return;
+      }
+      const diffHoras = (dt.getTime() - Date.now()) / (1000 * 60 * 60);
+      aviso.classList.toggle("visible", diffHoras < 48);
+    }
+
+    document.getElementById("fechaUso").addEventListener("change", () => {
+      verificarAviso48Horas();
+      consultarDisponibilidadTV();
+    });
+    document.getElementById("horaInicio").addEventListener("change", () => {
+      verificarAviso48Horas();
+      consultarDisponibilidadTV();
+    });
+    document.getElementById("horaFin").addEventListener("change", consultarDisponibilidadTV);
+
+    async function cargarDocentes() {
+      const select = document.getElementById("selectDocente");
+      select.innerHTML = `<option value="">Cargando docentes...</option>`;
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=docentes`);
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.docentes)) {
+          docentesCache = data.docentes;
+          select.innerHTML = `<option value="">Seleccione un docente...</option>` +
+            docentesCache.map(d => `<option value="${d.nombre}" data-asig="${d.asignatura || ""}">${d.nombre}${d.asignatura ? " (" + d.asignatura + ")" : ""}</option>`).join("");
+        } else {
+          select.innerHTML = `<option value="">No se pudieron cargar los docentes</option>`;
+        }
+      } catch (e) {
+        select.innerHTML = `<option value="">Error al consultar docentes</option>`;
+      }
+    }
+
+    document.getElementById("modoDocente").addEventListener("change", (e) => {
+      const esNuevo = e.target.value === "nuevo";
+      document.getElementById("bloqueDocenteRegistrado").style.display = esNuevo ? "none" : "block";
+      document.getElementById("bloqueDocenteNuevo").style.display = esNuevo ? "block" : "none";
+    });
+
+    document.querySelectorAll(".tv-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         if (btn.disabled) return;
-        const val = btn.dataset.tv;
-        tvSeleccionada = (tvSeleccionada === val) ? "" : val;
-        refrescarSeleccionVisualTv();
+        tvSeleccionada = btn.dataset.tv || "";
+        document.querySelectorAll(".tv-btn").forEach(b => b.classList.toggle("seleccionada", b === btn));
       });
     });
 
-    function verificarDisponibilidadTv() {
-      const f = inputFecha.value;
-      const ini = inputInicio.value;
-      const fin = inputFin.value;
-      if (!f || !ini || !fin) {
-        todosBotonesTv.forEach(b => { b.disabled = false; b.classList.remove("ocupado"); });
-        estadoBtnTv1.textContent = "";
-        estadoBtnTv2.textContent = "";
+    async function consultarDisponibilidadTV() {
+      const fecha = document.getElementById("fechaUso").value;
+      const inicio = document.getElementById("horaInicio").value;
+      const fin = document.getElementById("horaFin").value;
+      const estadoTv = document.getElementById("estadoTv");
+      const btn1 = document.getElementById("btnTv1");
+      const btn2 = document.getElementById("btnTv2");
+
+      btn1.disabled = false;
+      btn2.disabled = false;
+
+      if (!fecha || !inicio || !fin || fin <= inicio) {
+        estadoTv.textContent = "Seleccione fecha y horario para verificar disponibilidad de TV.";
         return;
       }
 
-      fetch(`${SCRIPT_URL}?action=disponibilidad&fecha=${encodeURIComponent(f)}&inicio=${encodeURIComponent(ini)}&fin=${encodeURIComponent(fin)}`)
-        .then(r => r.json())
-        .then(data => {
-          if (!data.ok) return;
-          const ocupadas = Array.isArray(data.telesOcupadas) ? data.telesOcupadas : [];
-          const tv1Ocupada = ocupadas.includes("TV 1");
-          const tv2Ocupada = ocupadas.includes("TV 2");
+      try {
+        const url = `${APPS_SCRIPT_URL}?action=disponibilidad&fecha=${encodeURIComponent(fecha)}&inicio=${encodeURIComponent(inicio)}&fin=${encodeURIComponent(fin)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const ocupadas = (data && Array.isArray(data.telesOcupadas)) ? data.telesOcupadas : [];
 
-          btnTv1.disabled = tv1Ocupada;
-          btnTv1.classList.toggle("ocupado", tv1Ocupada);
-          estadoBtnTv1.textContent = tv1Ocupada ? "No disponible" : "";
-
-          btnTv2.disabled = tv2Ocupada;
-          btnTv2.classList.toggle("ocupado", tv2Ocupada);
-          estadoBtnTv2.textContent = tv2Ocupada ? "No disponible" : "";
-
-          if (tvSeleccionada === "TV 1" && tv1Ocupada) tvSeleccionada = "";
-          if (tvSeleccionada === "TV 2" && tv2Ocupada) tvSeleccionada = "";
-          refrescarSeleccionVisualTv();
-        })
-        .catch(() => {});
-    }
-
-    inputFecha.addEventListener("change", verificarDisponibilidadTv);
-    inputInicio.addEventListener("change", verificarDisponibilidadTv);
-    inputFin.addEventListener("change", verificarDisponibilidadTv);
-
-    function actualizarVisibilidadNuevoDocente() {
-      const esNuevo = selDocente.value === "__NUEVO__";
-      panelNuevo.style.display = esNuevo ? "block" : "none";
-      ["cedula", "nombreCompleto", "correo", "telefono", "asignatura"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.required = esNuevo;
-      });
-    }
-
-    selDocente.addEventListener("change", actualizarVisibilidadNuevoDocente);
-
-    selAsig.addEventListener("change", () => {
-      document.getElementById("campoOtraAsig").style.display =
-        selAsig.value === "Otra asignatura" ? "block" : "none";
-    });
-
-    function cargarDocentesActivos() {
-      const actual = selDocente.value;
-      fetch(`${SCRIPT_URL}?action=docentes`)
-        .then(r => r.json())
-        .then(data => {
-          selDocente.innerHTML = '<option value="">Seleccioná tu nombre...</option>';
-          if (data.ok && Array.isArray(data.docentes)) {
-            data.docentes.forEach(d => {
-              const op = document.createElement("option");
-              op.value = d.nombre;
-              op.textContent = d.asignatura ? `${d.nombre} (${d.asignatura})` : d.nombre;
-              selDocente.appendChild(op);
-            });
-          }
-          const opNuevo = document.createElement("option");
-          opNuevo.value = "__NUEVO__";
-          opNuevo.textContent = "Soy docente nuevo / No estoy en la lista (solicitar alta)";
-          selDocente.appendChild(opNuevo);
-
-          if (actual) selDocente.value = actual;
-          actualizarVisibilidadNuevoDocente();
-        })
-        .catch(() => {
-          selDocente.innerHTML = '<option value="__NUEVO__">Completar datos (modo ingreso directo)</option>';
-          actualizarVisibilidadNuevoDocente();
-        });
-    }
-
-    const horasRapidas = [
-      "07:00", "07:40", "08:25", "09:15", "10:05", "10:45", "11:30", "12:10",
-      "12:50", "13:30", "14:15", "15:05", "15:55", "16:35", "17:15", "18:00", "18:40", "19:20"
-    ];
-    const chipsInicio = document.getElementById("chipsInicio");
-    const chipsFin = document.getElementById("chipsFin");
-
-    horasRapidas.forEach(h => {
-      const bIni = document.createElement("button");
-      bIni.type = "button";
-      bIni.className = "chip";
-      bIni.textContent = h;
-      bIni.addEventListener("click", () => {
-        inputInicio.value = h;
-        chipsInicio.querySelectorAll(".chip").forEach(c => c.classList.remove("seleccionado"));
-        bIni.classList.add("seleccionado");
-        verificarDisponibilidadTv();
-      });
-      chipsInicio.appendChild(bIni);
-
-      const bFin = document.createElement("button");
-      bFin.type = "button";
-      bFin.className = "chip";
-      bFin.textContent = h;
-      bFin.addEventListener("click", () => {
-        inputFin.value = h;
-        chipsFin.querySelectorAll(".chip").forEach(c => c.classList.remove("seleccionado"));
-        bFin.classList.add("seleccionado");
-        verificarDisponibilidadTv();
-      });
-      chipsFin.appendChild(bFin);
-    });
-
-    const gruposLista = [
-      "1° EMS 1", "1° EMS 2",
-      "7°1", "7°2", "7°3", "7°4", "7°5", "7°6", "7°7", "7°8", "7°9",
-      "8°1", "8°2", "8°3", "8°4", "8°5", "8°6", "8°7",
-      "9°1", "9°2", "9°3", "9°4", "9°5", "9°6", "9°7"
-    ];
-    const chipsGrupos = document.getElementById("chipsGrupos");
-    const gruposSeleccionados = new Set();
-
-    gruposLista.forEach(g => {
-      const chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "chip";
-      chip.textContent = g;
-      chip.addEventListener("click", () => {
-        if (gruposSeleccionados.has(g)) {
-          gruposSeleccionados.delete(g);
-          chip.classList.remove("seleccionado");
-        } else {
-          gruposSeleccionados.add(g);
-          chip.classList.add("seleccionado");
+        if (ocupadas.includes("TV 1")) {
+          btn1.disabled = true;
+          if (tvSeleccionada === "TV 1") { tvSeleccionada = ""; btn1.classList.remove("seleccionada"); }
         }
-      });
-      chipsGrupos.appendChild(chip);
-    });
-
-    function obtenerClaveFechaUy(dateObj) {
-      return new Intl.DateTimeFormat("en-CA", {
-        timeZone: ZONA_HORARIA,
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit"
-      }).format(dateObj);
-    }
-
-    function parsearFechaEvento(ev) {
-      const candidatos = [ev.fechaISO, ev.fecha, ev.inicio, ev.fechaTexto];
-      for (const raw of candidatos) {
-        if (!raw) continue;
-        const s = String(raw).trim();
-
-        const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-        if (isoMatch) {
-          return new Date(Date.UTC(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]), 12, 0, 0));
+        if (ocupadas.includes("TV 2")) {
+          btn2.disabled = true;
+          if (tvSeleccionada === "TV 2") { tvSeleccionada = ""; btn2.classList.remove("seleccionada"); }
         }
 
-        const dmyMatch = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
-        if (dmyMatch) {
-          return new Date(Date.UTC(Number(dmyMatch[3]), Number(dmyMatch[2]) - 1, Number(dmyMatch[1]), 12, 0, 0));
-        }
+        estadoTv.textContent = ocupadas.length
+          ? `Ocupadas en ese horario: ${ocupadas.join(", ")}.`
+          : "TV 1 y TV 2 disponibles en ese horario.";
+      } catch (e) {
+        estadoTv.textContent = "No se pudo verificar disponibilidad de TV.";
       }
-      return null;
     }
 
-    function estiloDiaSemana(fechaObj) {
-      if (!fechaObj) return { claseDia: "", esHoy: false };
-      const diaSemanaStr = new Intl.DateTimeFormat("es-UY", {
-        timeZone: ZONA_HORARIA,
-        weekday: "long"
-      }).format(fechaObj).toLowerCase();
+    async function cargarAgenda() {
+      const cont = document.getElementById("contenedorAgenda");
+      cont.innerHTML = "Actualizando agenda...";
+      const hoyISO = obtenerHoyISO();
 
-      const hoyClave = obtenerClaveFechaUy(new Date());
-      const evClave = obtenerClaveFechaUy(fechaObj);
-      const esHoy = hoyClave === evClave;
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=agenda`);
+        const data = await res.json();
+        const eventos = (data && Array.isArray(data.eventos)) ? data.eventos : [];
 
-      if (diaSemanaStr.includes("lunes")) return { claseDia: "dia-lunes", esHoy };
-      if (diaSemanaStr.includes("martes")) return { claseDia: "dia-martes", esHoy };
-      if (diaSemanaStr.includes("miércoles") || diaSemanaStr.includes("miercoles")) return { claseDia: "dia-miercoles", esHoy };
-      if (diaSemanaStr.includes("jueves")) return { claseDia: "dia-jueves", esHoy };
-      if (diaSemanaStr.includes("viernes")) return { claseDia: "dia-viernes", esHoy };
-      return { claseDia: "dia-finde", esHoy };
-    }
+        if (!eventos.length) {
+          cont.innerHTML = "<p>No hay reservas registradas en los próximos 45 días.</p>";
+          return;
+        }
 
-    function esPedidoFueraDePlazo48h(fechaUso, horaInicio) {
-      if (!fechaUso) return false;
-      const partesF = String(fechaUso).split("-");
-      if (partesF.length !== 3) return false;
-      const [hh, mm] = String(horaInicio || "00:00").split(":").map(Number);
-      const fechaHoraSolicitada = new Date(
-        Number(partesF[0]),
-        Number(partesF[1]) - 1,
-        Number(partesF[2]),
-        hh || 0,
-        mm || 0,
-        0
-      );
-      const diffHoras = (fechaHoraSolicitada.getTime() - Date.now()) / (1000 * 60 * 60);
-      return diffHoras < 48;
-    }
+        cont.innerHTML = eventos.map(ev => {
+          const dt = new Date(`${ev.fechaISO}T12:00:00`);
+          const diaSemana = dt.getDay(); // 1=lun .. 5=vie
+          const claseDia = (diaSemana >= 1 && diaSemana <= 5) ? `dia-${diaSemana}` : "";
+          const esHoy = ev.fechaISO === hoyISO;
+          const esPendiente = String(ev.detalle || "").toUpperCase().includes("PENDIENTE");
 
-    function cargarAgenda() {
-      const cont = document.getElementById("listaAgenda");
-      cont.innerHTML = '<p style="color: var(--muted);">Consultando calendario...</p>';
-
-      fetch(SCRIPT_URL)
-        .then(r => r.json())
-        .then(data => {
-          if (!data.ok) {
-            cont.innerHTML = `<p style="color: var(--rojo);">No se pudo leer la agenda: ${data.error || "Error"}</p>`;
-            return;
-          }
-          if (!data.eventos || !data.eventos.length) {
-            cont.innerHTML = '<p style="color: var(--muted);">No hay reservas registradas en los próximos 45 días.</p>';
-            return;
-          }
-          cont.innerHTML = data.eventos.map(ev => {
-            const fechaObj = parsearFechaEvento(ev);
-            const { claseDia, esHoy } = estiloDiaSemana(fechaObj);
-            const tagHoy = esHoy ? `<span class="badge-hoy">HOY</span>` : "";
-            const textoCombinado = `${ev.detalle || ""} ${ev.docente || ""}`.toUpperCase();
-            const esPendiente = textoCombinado.includes("PENDIENTE");
-            const tagPend = esPendiente ? `<span class="badge-pendiente">PENDIENTE</span>` : "";
-
-            return `
-              <div class="agenda-item ${claseDia}">
-                <div>
-                  <span class="badge">${ev.fechaTexto || ""}</span>${tagHoy}${tagPend}
-                  ${ev.docente ? `<strong>· ${ev.docente}</strong>` : ""}<br />
-                  <small>${ev.detalle || "Reserva de laboratorio"}</small>
-                </div>
-                <div><strong>${ev.horaInicio} – ${ev.horaFin}</strong></div>
+          return `
+            <div class="evento-card ${claseDia}">
+              <div>
+                <strong>${ev.fechaTexto || ev.fechaISO}</strong>
+                ${esHoy ? `<span class="badge badge-hoy">HOY</span>` : ""}
+                ${esPendiente ? `<span class="badge badge-pendiente">PENDIENTE</span>` : ""}
+                <div style="margin-top: 4px;">${ev.detalle || ""}</div>
               </div>
-            `;
-          }).join("");
-        })
-        .catch(() => {
-          cont.innerHTML = '<p style="color: var(--muted);">No se pudo conectar con la agenda en este momento.</p>';
-        });
+              <div style="font-weight: 700; white-space: nowrap;">${ev.horaInicio} – ${ev.horaFin}</div>
+            </div>
+          `;
+        }).join("");
+      } catch (e) {
+        cont.innerHTML = "<p>Error al cargar la agenda del laboratorio.</p>";
+      }
     }
 
-    document.getElementById("btnActualizarAgenda").addEventListener("click", cargarAgenda);
-
-    document.getElementById("formPedido").addEventListener("submit", async e => {
+    document.getElementById("formPedido").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const msg = document.getElementById("mensajeEnvio");
       const btn = document.getElementById("btnEnviarPedido");
-      const box = document.getElementById("resumenPedido");
+      msg.className = "estado-msg";
+      msg.style.display = "none";
 
-      const esNuevo = selDocente.value === "__NUEVO__";
-      const gruposArr = [...gruposSeleccionados];
-      const ext = document.getElementById("grupoExterno").value.trim();
-      if (ext) gruposArr.push(ext);
+      const modoDocente = document.getElementById("modoDocente").value;
+      let nombreCompleto = "";
+      let correo = "";
+      let cedula = "";
+      let telefono = "";
+      let asignatura = "";
 
-      const asigFinal = selAsig.value === "Otra asignatura"
-        ? (document.getElementById("otraAsignatura").value.trim() || "Otra asignatura")
-        : selAsig.value;
-
-      const pideTv = Boolean(tvSeleccionada) || selEspacio.value.includes("TV");
-      const tvElegida = tvSeleccionada || "";
-      const fueraPlazo = esPedidoFueraDePlazo48h(inputFecha.value, inputInicio.value);
+      if (modoDocente === "registrado") {
+        const sel = document.getElementById("selectDocente");
+        nombreCompleto = sel.value;
+        const opt = sel.options[sel.selectedIndex];
+        asignatura = opt ? (opt.dataset.asig || "") : "";
+      } else {
+        nombreCompleto = document.getElementById("nombreNuevo").value.trim();
+        correo = document.getElementById("correoNuevo").value.trim();
+        cedula = document.getElementById("cedulaNuevo").value.trim();
+        telefono = document.getElementById("telefonoNuevo").value.trim();
+        asignatura = document.getElementById("asignaturaNuevo").value.trim();
+      }
 
       const payload = {
-        modoDocente: esNuevo ? "nuevo" : "registrado",
-        cedula: esNuevo ? document.getElementById("cedula").value.trim() : "",
-        nombreCompleto: esNuevo ? document.getElementById("nombreCompleto").value.trim() : selDocente.value,
-        correo: esNuevo ? document.getElementById("correo").value.trim() : "",
-        telefono: esNuevo ? document.getElementById("telefono").value.trim() : "",
-        asignatura: esNuevo ? asigFinal : "",
-        fechaUso: inputFecha.value,
-        horaInicio: inputInicio.value,
-        horaFin: inputFin.value,
-        grupos: gruposArr.join(", "),
-        espacio: selEspacio.value,
-        pideTv: pideTv,
-        tvElegida: tvElegida,
-        materiales: document.getElementById("materiales").value.trim(),
-        fueraDePlazo: fueraPlazo,
-        estadoSugerido: fueraPlazo ? "PENDIENTE (FUERA DE PLAZO)" : "CONFIRMADO"
+        modoDocente,
+        nombreCompleto,
+        correo,
+        cedula,
+        telefono,
+        asignatura,
+        fechaUso: document.getElementById("fechaUso").value,
+        horaInicio: document.getElementById("horaInicio").value,
+        horaFin: document.getElementById("horaFin").value,
+        grupos: document.getElementById("grupos").value.trim(),
+        espacio: document.getElementById("espacio").value,
+        tvElegida: tvSeleccionada,
+        materiales: document.getElementById("materiales").value.trim()
       };
 
       btn.disabled = true;
-      btn.textContent = "Enviando y agendando...";
-      box.style.display = "none";
-      box.classList.remove("error", "fuera-plazo");
+      btn.textContent = "Enviando...";
 
       try {
-        const resp = await fetch(SCRIPT_URL, {
+        const res = await fetch(APPS_SCRIPT_URL, {
           method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-        const res = await resp.json();
-
-        box.style.display = "block";
-        if (res.ok) {
-          if (fueraPlazo) {
-            box.classList.add("fuera-plazo");
-            box.innerHTML = `
-              <strong>Pedido registrado — PENDIENTE (FUERA DE PLAZO):</strong>
-              se realizó con menos de 48 horas de antelación. Queda ingresado el pedido, pero
-              <strong>no se asegura su ejecución</strong>: deberás hablar/coordinar personalmente con el ayudante del laboratorio.
-            `;
-          } else {
-            box.innerHTML = `<strong>¡Listo!</strong> ${res.mensaje || "Pedido guardado en la planilla y agendado en el calendario."}`;
-          }
+        const data = await res.json();
+        if (data.ok) {
+          msg.className = "estado-msg ok";
+          msg.textContent = data.mensaje || "Pedido registrado correctamente.";
+          msg.style.display = "block";
           document.getElementById("formPedido").reset();
-          gruposSeleccionados.clear();
           tvSeleccionada = "";
-          refrescarSeleccionVisualTv();
-          chipsGrupos.querySelectorAll(".chip").forEach(c => c.classList.remove("seleccionado"));
-          chipsInicio.querySelectorAll(".chip").forEach(c => c.classList.remove("seleccionado"));
-          chipsFin.querySelectorAll(".chip").forEach(c => c.classList.remove("seleccionado"));
-          document.getElementById("campoOtraAsig").style.display = "none";
-          actualizarVisibilidadNuevoDocente();
-          verificarDisponibilidadTv();
+          document.querySelectorAll(".tv-btn").forEach(b => b.classList.remove("seleccionada"));
+          document.getElementById("aviso48Horas").classList.remove("visible");
+          if (claveAyudanteGuardada) cargarPedidosAyudante(claveAyudanteGuardada);
         } else {
-          box.classList.add("error");
-          box.innerHTML = `<strong>Atención:</strong> ${res.error || "No se pudo registrar el pedido."}`;
+          msg.className = "estado-msg err";
+          msg.textContent = data.error || "No se pudo guardar el pedido.";
+          msg.style.display = "block";
         }
       } catch (err) {
-        box.style.display = "block";
-        box.classList.add("error");
-        box.innerHTML = "<strong>Error de conexión:</strong> no se pudo comunicar con el servidor de pedidos.";
+        msg.className = "estado-msg err";
+        msg.textContent = "Error de conexión al enviar el pedido.";
+        msg.style.display = "block";
       } finally {
         btn.disabled = false;
         btn.textContent = "Enviar y agendar pedido";
       }
     });
 
-    cargarDocentesActivos();
+    /* VISTA AYUDANTE */
+    async function cargarPedidosAyudante(clave) {
+      const msg = document.getElementById("mensajeAyudante");
+      const cuerpo = document.getElementById("cuerpoTablaAyudante");
+      msg.className = "estado-msg";
+      msg.style.display = "none";
+      cuerpo.innerHTML = `<tr><td colspan="6">Cargando pedidos...</td></tr>`;
+
+      try {
+        const url = `${APPS_SCRIPT_URL}?action=ayudante&clave=${encodeURIComponent(clave)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (!data.ok) {
+          msg.className = "estado-msg err";
+          msg.textContent = data.error || "Clave incorrecta.";
+          msg.style.display = "block";
+          return;
+        }
+
+        claveAyudanteGuardada = clave;
+        document.getElementById("bloqueLoginAyudante").style.display = "none";
+        document.getElementById("panelAyudanteContenido").style.display = "block";
+
+        const pedidos = Array.isArray(data.pedidos) ? data.pedidos : [];
+        if (!pedidos.length) {
+          cuerpo.innerHTML = `<tr><td colspan="6">No hay pedidos registrados en la planilla.</td></tr>`;
+          return;
+        }
+
+        cuerpo.innerHTML = pedidos.map(p => {
+          const esPendiente = (p.estadoConfirmacion || p.estadoEvento || "").toUpperCase().includes("PENDIENTE");
+          const badgeEstado = esPendiente
+            ? `<span class="badge badge-pendiente">${p.estadoEvento || "PENDIENTE"}</span>`
+            : `<span class="badge badge-confirmado">${p.estadoEvento || "CONFIRMADO"}</span>`;
+
+          return `
+            <tr>
+              <td><strong>${p.marcaTemporal || "-"}</strong><br><small style="color: var(--suave);">Fila ${p.fila}</small></td>
+              <td><strong>${p.fechaUso || "-"}</strong><br>${p.horaInicio || ""} – ${p.horaFin || ""}</td>
+              <td><strong>${p.docente || "-"}</strong><br><small>${p.asignatura || ""}${p.grupos ? " · Grupos: " + p.grupos : ""}</small></td>
+              <td>${p.espacio || "-"}</td>
+              <td>${p.materiales || "<em style='color: var(--suave);'>Sin detalle</em>"}</td>
+              <td>${p.horas ? "<strong>" + p.horas + " hs</strong><br>" : ""}${badgeEstado}</td>
+            </tr>
+          `;
+        }).join("");
+      } catch (e) {
+        msg.className = "estado-msg err";
+        msg.textContent = "Error al consultar la vista de ayudante.";
+        msg.style.display = "block";
+      }
+    }
+
+    document.getElementById("btnCargarAyudante").addEventListener("click", () => {
+      const clave = document.getElementById("claveAyudante").value.trim();
+      if (!clave) {
+        const msg = document.getElementById("mensajeAyudante");
+        msg.className = "estado-msg err";
+        msg.textContent = "Ingrese la clave de ayudante.";
+        msg.style.display = "block";
+        return;
+      }
+      cargarPedidosAyudante(clave);
+    });
+
+    document.getElementById("btnRefrescarAyudante").addEventListener("click", () => {
+      if (claveAyudanteGuardada) cargarPedidosAyudante(claveAyudanteGuardada);
+    });
+
+    document.getElementById("btnCerrarSesionAyudante").addEventListener("click", () => {
+      claveAyudanteGuardada = "";
+      document.getElementById("claveAyudante").value = "";
+      document.getElementById("panelAyudanteContenido").style.display = "none";
+      document.getElementById("bloqueLoginAyudante").style.display = "grid";
+    });
+
+    cargarDocentes();
   </script>
 </body>
 </html>
